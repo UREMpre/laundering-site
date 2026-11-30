@@ -36,6 +36,13 @@
  * field" below): a vortex from the header's top, sides and below, and a faint drift down the whole page that the
  * washer's door pulls on. Off the header only the drift runs; a hidden tab stops everything. Without
  * `data-play` (u.html, r.html) nothing of this exists and the picture is exactly as before.
+ *
+ * The ads' landing page (get.html) asks for one gag with `<canvas id="washer" data-gag="sneeze">` (founder, Dec 1: "make
+ * sure mouse sneezes or does something funny almost immediately after load"): see "the sneeze" below. Once per page load,
+ * about a second in, Mouse winds up and sneezes, the blast scatters the notes as a tap does, one note lands on her head and
+ * gets a slow blink, then it lifts off into the stream. Only with `data-gag="sneeze"`, the washer-and-Mouse picture and no
+ * `data-play`; Reduce Motion gets one still frame of the sneeze moment. Without the attribute none of it runs.
+ * Check-only switch (localhost / 127.0.0.1 only): ?gag=<seconds> holds the sneeze page at that moment of its clock.
  */
 (function () {
   'use strict';
@@ -50,6 +57,12 @@
   var flags = (/[?&]hdr=([^&#]*)/.exec(location.search) || [0, ''])[1].split(',');
   var OFF = flags.indexOf('off') >= 0, DEBUG = flags.indexOf('debug') >= 0, FORCE = flags.indexOf('force') >= 0;
   var STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GAG = !PLAY && canvas.getAttribute('data-gag') === 'sneeze';   // the sneeze (get.html only)
+  var HOLD = null;                                   // ?gag=<seconds> on localhost: the sneeze page held at that moment
+  if (GAG && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    var holdM = /[?&]gag=([0-9.]{1,6})(?:[&#]|$)/.exec(location.search);
+    if (holdM && isFinite(parseFloat(holdM[1]))) HOLD = parseFloat(holdM[1]);
+  }
 
   // ---- sizes ----------------------------------------------------------------------------------------------------
   // The picture is drawn in a 320 x 232 box (CSS px at full size); the washer is a 180 square inside it, centred on
@@ -553,7 +566,8 @@
   function dashed(c, d, fn) { c.save(); c.setLineDash(d); fn(); c.restore(); }
 
   // Mouse's head (CatPainter.head, the open-eyed or blinking face, frown, and the hat). `look` shifts the face a little to one side.
-  function catHead(c, blink, look) {
+  // `face` is the sneeze's pose (null everywhere else): the lid's height, eyes squeezed shut, the mouth open.
+  function catHead(c, blink, look, face) {
     var hh = .235;
     var parts = [], inner = [];
     [-1, 1].forEach(function (sx) {
@@ -596,12 +610,17 @@
     var er = .050;
     [-1, 1].forEach(function (sx) {
       var cx = sx * .125 + look, cy = 0;
+      if (face && face.shut) {                       // the sneeze: squeezed shut, > <
+        c.beginPath(); c.moveTo(cx + sx * er * 1.05, cy - er * .95); c.lineTo(cx - sx * er * .85, cy); c.lineTo(cx + sx * er * 1.05, cy + er * .95);
+        c.lineCap = 'round'; c.lineJoin = 'round'; strokeC(c, CAT_INK, 1, .030); c.lineCap = 'butt'; c.lineJoin = 'miter';
+        return;
+      }
       if (blink) {
         c.beginPath(); c.moveTo(cx - er * 1.1, cy - er * .2); c.quadraticCurveTo(cx, cy + er * 1.3, cx + er * 1.1, cy - er * .2);
         c.lineCap = 'round'; c.lineJoin = 'round'; strokeC(c, CAT_INK, 1, .028); c.lineCap = 'butt'; c.lineJoin = 'miter';
         return;
       }
-      var r = er * 1.42, lid = .60;
+      var r = er * 1.42, lid = face ? face.lid : .60;
       c.save(); c.beginPath(); c.rect(cx - r * 1.3, cy - r * lid, r * 2.6, r * 2); c.clip();
       circ(c, cx, cy, r); fillC(c, CO.eye);
       oval(c, cx, cy + r * .08, r * .92, r * 1.04); fillC(c, CAT_INK);
@@ -616,8 +635,14 @@
     c.quadraticCurveTo(look + .020, ny + .018, look, ny + .022); c.quadraticCurveTo(look - .020, ny + .018, look - .026, ny - .012);
     fillC(c, CO.nose); c.lineJoin = 'round'; strokeC(c, CO.nose, 1, .012); c.lineJoin = 'miter';
     var my = ny + .026;
-    c.beginPath(); c.moveTo(look - .045, my + .040); c.quadraticCurveTo(look, my + .004, look + .045, my + .040);
-    c.lineCap = 'round'; strokeC(c, CAT_INK, 1, .022); c.lineCap = 'butt';
+    if (face && face.open > .05) {                   // the sneeze: the mouth open, a little tongue
+      var ow = .045 + .055 * face.open, oh = .022 + .085 * face.open, oy = my + .008 + oh / 2;
+      oval(c, look, oy, ow, oh); fillC(c, CAT_INK);
+      c.save(); oval(c, look, oy, ow, oh); c.clip(); oval(c, look, oy + oh * .42, ow * .7, oh * .55); fillC(c, PINK); c.restore();
+    } else {
+      c.beginPath(); c.moveTo(look - .045, my + .040); c.quadraticCurveTo(look, my + .004, look + .045, my + .040);
+      c.lineCap = 'round'; strokeC(c, CAT_INK, 1, .022); c.lineCap = 'butt';
+    }
     if (P.hat) hat(c, P.hat, hh, P.bow ? BOWS[P.bow] : BOWS.red);
   }
 
@@ -790,11 +815,13 @@
   // the bow tie; rounder with girth (the body stretched as a shape, so the outline stays one width).
   // A little life: a slow blink now and then, the tail tip flicking (the app's own wag), and every so often the head
   // turns a touch towards the money.
-  function drawCat(m, t, live, feet, u) {
+  // `pose` is the sneeze's (gagPose; null everywhere else).
+  function drawCat(m, t, live, feet, u, pose) {
     var blink = live && (t % 4.7) > 4.42;            // the app blinks for 0.15 s every 3.1 s; a slower, longer one here
+    if (pose && pose.blink) blink = true;
     var wag = live ? Math.sin(t * 3) * .025 : 0;
     var look = 0;
-    if (live) {                                       // now and then: eight seconds in nine it sits square, then looks aside and back
+    if (live && !(GAG && t < 9)) {                    // now and then: eight seconds in nine it sits square, then looks aside and back (the sneeze page skips the first)
       var ph = t % 9, dir = Math.sin(Math.floor(t / 9) * 7.3) > 0 ? 1 : -1;
       if (ph < 2.2) look = dir * .04 * Math.sin(Math.PI * ph / 2.2);
     }
@@ -802,6 +829,7 @@
     m.save(); m.translate(feet.x, feet.y);
     m.fillStyle = 'rgba(0,0,0,.16)'; m.beginPath(); m.ellipse(0, 0, u * .4, u * .072, 0, 0, 6.2832); m.fill();   // CatProps.shadow
     m.scale(u, u);
+    if (pose) m.scale(pose.bx, pose.by);             // the sneeze: the breath in stretches her, the sneeze jolts her (about the feet)
     // Tail: tabby, an orange band, a dark tip; it keeps its shape and comes out of the (wider) haunch.
     var tx = .36 + wag;
     function tail(a, b, col, w) {
@@ -839,7 +867,9 @@
     union(m, [[ovalP(-pawX, -.045, .125, .095), CO.cream]]);
     union(m, [[ovalP(pawX, -.045, .125, .095), CO.cream]]);
     // Head (a little tilt with the look), then the bow tie on what neck is left.
-    m.save(); m.translate(0, -.52 + headDrop); m.rotate(look * 1.2); catHead(m, blink, look); m.restore();
+    m.save(); m.translate(0, -.52 + headDrop);
+    if (pose) { m.translate(0, pose.hy); m.rotate(pose.rot); m.scale(pose.hsx, pose.hsy); }   // the sneeze: back, then snapped forward
+    m.rotate(look * 1.2); catHead(m, blink, look, pose); m.restore();
     if (P.bow) bowTie(m, 0, -.295 + headDrop - .012 * G, 1 - .12 * G, BOWS[P.bow]);
     m.restore();
   }
@@ -849,6 +879,130 @@
     var fit = 1 - .21 * (GIRTH[P.size] || 0);
     if (P.picture === 'mouse') return { feet: { x: LW / 2, y: LH / 2 + LH * .392 }, u: LH * .672 * fit };
     return { feet: { x: OX + H_PIC * .0165, y: OY + SIZE + H_PIC * .033 }, u: H_PIC * .355 * fit };
+  }
+
+  // ---- the sneeze (data-gag="sneeze": get.html, the page the ads open) ---------------------------------------------
+  // On the picture's own clock (a hidden tab waits), seconds after GAG_AT: a wind-up (the head tips back,
+  // the lids droop, then squeeze shut, the mouth opens), the sneeze at SNEEZE (the head snaps forward, the body jolts, a
+  // flick of spray, no words), and the blast is the tap's own scatter from her nose, a bit bigger, so the notes fly off and the
+  // stream brings new ones in. Then one note drops onto her head (BILL_FALL to BILL_LAND), she gives it a slow blink, and
+  // it lifts off into the stream (BILL_OFF), where it becomes one of the notes again. Once per page load.
+  var GAG_AT = .7, SNEEZE = .62, BILL_FALL = 1.0, BILL_LAND = 1.42, BILL_OFF = 3.3, GAG_END = 3.4;
+  var gag = { blown: false, off: false }, gagC = null;
+  function smooth(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function gagS(t) {                                 // seconds into the gag, or null; Reduce Motion: the sneeze moment, held
+    if (!GAG || P.picture !== 'both') return null;
+    var s = STILL ? SNEEZE + .14 : t - GAG_AT;
+    return s >= 0 && s <= GAG_END ? s : null;
+  }
+  function gagPose(s) {
+    if (s == null) return null;
+    var p = { tip: 0, jolt: 0, dip: 0, lid: .60, shut: false, open: 0, blink: false };
+    if (s < SNEEZE) {                                // two breaths in, head back, lids drooping, then squeezed shut
+      p.tip = .55 * smooth(s / .3) + .45 * smooth((s - .34) / .26);
+      p.lid = .60 - .80 * smooth((s - .05) / .4);
+      p.shut = s > .47;
+      p.open = .6 * smooth((s - .1) / (SNEEZE - .1));
+    } else {                                         // the snap forward, then back to the stare
+      var a = s - SNEEZE;
+      p.tip = a < .06 ? 1 - 2 * smooth(a / .06) : -(1 - smooth((a - .06) / .45));
+      p.jolt = a < .32 ? Math.sin(Math.PI * a / .32) : 0;
+      p.shut = a < .3;
+      p.open = a < .16 ? 1 : 1 - smooth((a - .16) / .2);
+      var d = s - BILL_LAND;                         // the note lands: a little dip, then the slow blink
+      if (d > 0 && d < .22) p.dip = Math.sin(Math.PI * d / .22);
+      if (d > .3) p.lid = .60 - .45 * smooth((d - .3) / .12) + .45 * smooth((d - .85) / .14);
+      p.blink = d > .45 && d < .78;
+    }
+    var t = p.tip;                                   // tip: +1 head back (up, foreshortened), -1 snapped forward (down, squashed)
+    p.hy = (t > 0 ? -.075 * t : -.085 * t) + .025 * p.dip;
+    p.hsx = t < 0 ? 1 - .07 * t : 1 + .02 * t;
+    p.hsy = (t > 0 ? 1 - .13 * t : 1 + .07 * t) - .04 * p.dip;
+    p.rot = t > 0 ? -.10 * t : -.12 * t;
+    p.bx = 1 + .05 * p.jolt - .02 * Math.max(0, t);  // the body: stretched up by the breath in, jolted by the sneeze
+    p.by = 1 - .08 * p.jolt + .05 * Math.max(0, t);
+    return p;
+  }
+  function gagHead(pose) {                           // Mouse's head in the picture's units, as drawCat puts it
+    var pl = catPlace(), u = pl.u, G = clamp(GIRTH[P.size] || 0, 0, 1.5), drop = -(.39 * G) + .05 * G;
+    var jy = pose.by, cy = pl.feet.y + u * jy * (-.52 + drop + pose.hy);
+    return { x: pl.feet.x, y: cy, u: u, nose: cy + u * jy * .062 * pose.hsy, top: cy - u * jy * .235 * pose.hsy };
+  }
+  function gagBill(pose, s, h) {                     // the note that lands on her head
+    h = h || gagHead(pose);
+    var lx = h.x + h.u * .03, ly = h.top - 2;
+    if (s < BILL_LAND) {
+      var f = clamp((s - BILL_FALL) / (BILL_LAND - BILL_FALL), 0, 1);
+      return { x: lx + 26 * (1 - f) + 6 * Math.sin(f * 7), y: -14 + (ly + 14) * f * f, angle: -.22 + 2.4 * (1 - f),
+               sy: .55 + .45 * Math.abs(Math.cos(7 * (1 - f))) };
+    }
+    var d = s - BILL_LAND;
+    return { x: lx, y: ly, angle: -.22 + Math.sin(d * 18) * .14 * Math.exp(-d * 5), sy: 1 };
+  }
+  function gagTick(t) {                              // the two moments that touch the notes: the blast and the hand-off
+    var s = t - GAG_AT;
+    if (!GAG || P.picture !== 'both' || s < 0) return;
+    if (!gag.blown && s >= SNEEZE) {
+      gag.blown = true;
+      var h = gagHead(gagPose(SNEEZE + .03));
+      scatter(h.x, h.nose, 1.3);
+    }
+    if (!gag.off && s >= BILL_OFF) {
+      gag.off = true;
+      var b = gagBill(gagPose(BILL_OFF), BILL_OFF), j = -1, far = -1;
+      notes.forEach(function (n, i) {                // it takes the place of the note furthest from the door
+        if (n.coin) return;
+        var dd = Math.hypot(n.x - DOOR.x, n.y - DOOR.y);
+        if (dd > far) { far = dd; j = i; }
+      });
+      if (j >= 0) {
+        var n = born(b.x, b.y); n.angle = b.angle; n.flip = 0; n.scale = 1; n.alpha = 1; n.vx = 40; n.vy = -120; n.spin = 2;
+        notes[j] = n;
+      }
+    }
+  }
+  // A drawing faded as one piece (outlines and fills together): drawn on its own layer, then laid on the picture; with
+  // HDR, the same shape is cut out of the lift layers so nothing lit shines through it.
+  function gagLayer(l, k, alpha, draw) {
+    if (alpha <= .01) return;
+    if (!gagC) gagC = layer();
+    var g = gagC.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); setBase(g);
+    draw(g);
+    [main].concat(l ? [l, k] : []).forEach(function (c, i) {
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = alpha;
+      if (i) c.globalCompositeOperation = 'destination-out';
+      c.drawImage(gagC, 0, 0); c.restore();
+    });
+  }
+  function word(g, text, x, y, size, rot, sc) {     // sticker lettering: white, with the cat's ink round it
+    g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc);
+    g.font = '800 ' + size + 'px ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.strokeStyle = css(CAT_INK); g.lineWidth = size * .24; g.strokeText(text, 0, 0);
+    g.fillStyle = css(WHITE); g.fillText(text, 0, 0);
+    g.restore();
+  }
+  function gagOver(l, k, pose, s) {                  // over the money: the words, the puff, the note on her head
+    var h = gagHead(pose), u = h.u, a = s - SNEEZE;
+    // No words and no sneeze cloud (founder, Dec 1: "don't say achoo or the sneeze bubble, it's inferred with money
+    // blowing everywhere"): only a flick of spray lines at the snap, and the notes blown off do the rest.
+    if (a >= 0 && a < .25) {                         // the spray lines round her muzzle
+      gagLayer(l, k, 1 - smooth((a - .1) / .15), function (g) {
+        g.save(); g.translate(h.x, h.nose); g.scale(u, u);
+        var q = a / .25, r0 = .34 + .26 * smooth(q), r1 = r0 + .05 + .08 * (1 - q);
+        for (var i = 0; i < 9; i++) {
+          var an = -Math.PI / 6 + i * (Math.PI * 4 / 3) / 8;
+          seg(g, Math.cos(an) * r0, Math.sin(an) * r0, Math.cos(an) * r1, Math.sin(an) * r1, CAT_INK, 1, .024);
+        }
+        g.restore();
+      });
+    }
+    if (s >= BILL_FALL && s < BILL_OFF) {            // the note on her head, drawn as the money is
+      var b = gagBill(pose, s, h), cs = [main]; if (l) cs.push(l, k);
+      cs.forEach(function (c) { c.save(); c.translate(b.x, b.y); c.rotate(b.angle); c.scale(KNOTE, KNOTE * b.sy); });
+      piece(main, l, k, false, 1, 1);
+      cs.forEach(function (c) { c.restore(); });
+    }
   }
 
   // ---- the money (MoneyFlow) ----------------------------------------------------------------------------------
@@ -893,12 +1047,13 @@
   var finger = null;                                 // { x, y, vx, vy, seen (s), power } in field units, or null
   function nowS() { return performance.now() / 1000; }
   function touchable() { return FIELD ? FIELD.notes.concat(FIELD.drift) : notes; }
-  function scatter(px, py) {                         // MoneyFlow.scatter: a tap knocks the notes near it away
+  function scatter(px, py, more) {                   // MoneyFlow.scatter: a tap knocks the notes near it away (`more`: the sneeze's bigger blast)
+    var reach = TOUCH.tapReach * (more || 1), shove = TOUCH.tapPush * (more || 1);
     touchable().forEach(function (n) {
       var dx = n.x - px, dy = n.y - py, d = Math.max(1, Math.hypot(dx, dy));
-      if (d >= TOUCH.tapReach) return;
-      var k = Math.pow(1 - d / TOUCH.tapReach, .7), a = Math.atan2(dy, dx) + (Math.random() - .5);
-      var sp = TOUCH.tapPush * k * (.7 + .4 * Math.random());
+      if (d >= reach) return;
+      var k = Math.pow(1 - d / reach, .7), a = Math.atan2(dy, dx) + (Math.random() - .5);
+      var sp = shove * k * (.7 + .4 * Math.random());
       n.vx += Math.cos(a) * sp; n.vy += Math.sin(a) * sp; n.spin += (Math.random() * 18 - 9) * k;
     });
   }
@@ -945,7 +1100,7 @@
       n.flip += dt * (1 + closeness * closeness * 5);
       n.spin += (n.coin ? .4 : .9) * dt * (i % 2 ? -1 : 1);
       if (Math.abs(n.spin) > 2.4) n.spin *= Math.pow(.5, dt);
-      var off = PLAY && push(n, dt);
+      var off = (PLAY || (GAG && gag.blown)) && push(n, dt);   // the sneeze page: what the blast gave the notes dies away as a tap's does
       if (off || Math.hypot(DOOR.x - n.x, DOOR.y - n.y) < 5) {  // swallowed (or, in the play field, knocked off the box)
         var e = onEdge(), coin = n.coin;
         n = born(e[0], e[1]); n.coin = coin; if (coin) n.scale *= .9; notes[i] = n;
@@ -1295,11 +1450,13 @@
       cat(place, t, live, l, k);
       drawOrbit(main, l, k, ot, true);               // in front
     } else {
+      var gs = place ? gagS(t) : null, pose = gs == null ? null : gagPose(gs);   // the sneeze (data-gag only)
       [main].concat(l ? [l] : []).forEach(function (c) { c.save(); c.translate(OX, OY); });
       drawMachine(main, l, t, live);
       [main].concat(l ? [l] : []).forEach(function (c) { c.restore(); });
-      if (place) cat(place, t, live, l, k);          // Mouse: in front of the machine, under the money, never lifted
+      if (place) cat(place, t, live, l, k, pose);    // Mouse: in front of the machine, under the money, never lifted
       if (FIELD) drawField(FIELD); else drawMoney(main, l, k);   // the play field's money is on its own big canvas
+      if (pose) gagOver(l, k, pose, gs);
     }
     if (hdr) {
       try { hdr.draw(t); } catch (e) { var h = hdr; hdr = null; h.off(); info.approach = 'plain 2D canvas (HDR layer failed: ' + (e && e.message || e) + ')'; report(); return; }
@@ -1308,9 +1465,9 @@
   }
   // Mouse on the ordinary canvas; with HDR, the same shape is cut out of both lift layers so nothing behind Mouse
   // (a light, a note going round behind) shines through it.
-  function cat(place, t, live, l, k) {
-    drawCat(main, t, live, place.feet, place.u);
-    if (l) [l, k].forEach(function (c) { c.save(); c.globalCompositeOperation = 'destination-out'; drawCat(c, t, live, place.feet, place.u); c.restore(); });
+  function cat(place, t, live, l, k, pose) {
+    drawCat(main, t, live, place.feet, place.u, pose);
+    if (l) [l, k].forEach(function (c) { c.save(); c.globalCompositeOperation = 'destination-out'; drawCat(c, t, live, place.feet, place.u, pose); c.restore(); });
   }
 
   // ?hdr=debug: a magenta outline round every lifted part, so a screenshot shows what is lifted.
@@ -1456,7 +1613,7 @@
       fieldStep(FIELD, dt);
       if (FIELD.on) frame(clock, true);
       drawAmbient(FIELD);
-    } else { step(dt); frame(clock, true); }
+    } else { if (GAG) gagTick(clock); step(dt); frame(clock, true); }
     if (DEBUG) {                                     // ?hdr=debug: what a frame costs on the main thread (step + draw)
       info.frameMs = info.frameMs == null ? performance.now() - t0 : info.frameMs * .95 + (performance.now() - t0) * .05;
       if (FIELD && FIELD.frames % 60 === 0) report();
@@ -1464,7 +1621,7 @@
     rafId = requestAnimationFrame(tick);
   }
   var onScreen = true;                               // the play field pauses while it is scrolled out of view
-  function start() { if (running || STILL || !onScreen) return; running = true; last = performance.now(); rafId = requestAnimationFrame(tick); }
+  function start() { if (running || STILL || !onScreen || HOLD != null) return; running = true; last = performance.now(); rafId = requestAnimationFrame(tick); }
   function stop() { running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
 
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });   // a hidden tab stops drawing
@@ -1483,10 +1640,20 @@
 
   if (STILL) {                                       // Reduce Motion: one still frame, money caught mid-stream
     for (var w = 0; w < 75; w++) { if (FIELD) vortexStep(FIELD, 1 / 30); else step(1 / 30); }   // the drift stays scattered as born
+    if (GAG && P.picture === 'both') {               // the sneeze page: the notes already blown off by the sneeze
+      gag.blown = true;
+      var hz = gagHead(gagPose(SNEEZE + .03));
+      scatter(hz.x, hz.nose, 1.3);
+      for (var w2 = 0; w2 < 5; w2++) step(1 / 30);
+    }
     frame(0, false);
     if (FIELD) drawAmbient(FIELD);
   } else {
     frame(0, true);                                  // first picture at once, in ordinary colours
+    if (HOLD != null) {                              // ?gag=<s> on localhost: run the clock to that moment, then hold it
+      for (var hs = 1 / 60; clock + hs <= HOLD + 1e-9;) { clock += hs; gagTick(clock); step(hs); }
+      frame(clock, true);
+    }
   }
   initHDR().then(function () {
     report();

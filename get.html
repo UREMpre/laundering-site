@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Money Laundering: the budget app with a judgy cat</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Sort every charge clean or dirty. A judgy cat roasts the dirty ones. No ads, no tracking, never sells your data. Free on the App Store.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbeee6">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-itunes-app" content="app-id=6831441351">
+  <style>
+    /* Light, like the app's You page: a soft peach / lavender / mint wash, and the profile card's glass round the picture. */
+    :root { --ink: #1d1d1f; --soft: #5f5f66; --blue: #0a84ff; }
+    * { box-sizing: border-box; }
+    html { background: #f6eef4; }
+    body { margin: 0; min-height: 100svh; color: var(--ink);
+      font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background:
+        radial-gradient(120% 60% at 100% 0%, #fde3cf 0%, rgba(253, 227, 207, 0) 60%),
+        radial-gradient(90% 55% at 0% 100%, #d5f6ef 0%, rgba(213, 246, 239, 0) 65%),
+        linear-gradient(180deg, #fbeee6 0%, #efe8fa 55%, #e6f5f3 100%); }
+    main { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)); text-align: center; gap: 16px; }
+    .card { position: relative; width: min(360px, 100%); padding: 18px 8px 14px; border-radius: 30px;
+      background:
+        radial-gradient(70% 55% at 92% 6%, rgba(255, 228, 206, .85), rgba(255, 228, 206, 0) 70%),
+        radial-gradient(75% 60% at 4% 96%, rgba(196, 247, 240, .9), rgba(196, 247, 240, 0) 70%),
+        radial-gradient(60% 60% at 100% 85%, rgba(238, 222, 252, .9), rgba(238, 222, 252, 0) 70%),
+        linear-gradient(135deg, rgba(236, 250, 252, .92), rgba(255, 255, 255, .94) 50%, rgba(250, 240, 250, .92));
+      border: 1px solid rgba(255, 255, 255, .95);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 14px 36px rgba(90, 70, 140, .14), 0 2px 6px rgba(90, 70, 140, .06); }
+    .art { position: relative; width: 100%; aspect-ratio: 320 / 232; }
+    .art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    h1 { font-size: 30px; line-height: 1.15; margin: 4px 0 0; letter-spacing: -.01em; }
+    p { margin: 0; color: var(--soft); max-width: 22em; }
+    .cta { display: inline-block; margin-top: 4px; padding: 16px 30px; border-radius: 999px; background: var(--blue);
+      color: #fff; font-weight: 650; font-size: 19px; text-decoration: none; box-shadow: 0 8px 22px rgba(10, 132, 255, .28); }
+    small { color: var(--soft); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <div class="art"><canvas id="washer" width="640" height="464" data-gag="sneeze" role="img" aria-label="A washing machine with banknotes flying in, and a cat sitting beside it, who sneezes the money away"></canvas></div>
+    </div>
+    <h1>Your budget has notes.</h1>
+    <p>Sort every charge clean or dirty. A judgy cat roasts the dirty ones. No ads, no tracking, never sells your data.</p>
+    <a class="cta" id="get" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=site-get&amp;mt=8">Download free</a>
+    <small>iPhone · iOS 26 or later</small>
+  </main>
+  <script>
+    // The ad's name rides in ?ref=…: it becomes the App Store campaign token, so App Store Connect counts downloads per ad.
+    (function () {
+      try {
+        var ref = new URLSearchParams(location.search).get('ref');
+        if (ref && /^[a-z0-9-]{1,40}$/.test(ref)) {
+          document.getElementById('get').href =
+            'https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&ct=' + ref + '&mt=8';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- The header: the washer, the money and Mouse (washer.js, as on /u and /r), with the sneeze (data-gag). -->
+  <script src="/washer.js"></script>
+  <script src="/hit.js" defer></script>
+</body>
+</html>
