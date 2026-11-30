@@ -56,10 +56,18 @@
     (function () {
       try {
         var ref = new URLSearchParams(location.search).get('ref');
-        if (ref && /^[a-z0-9-]{1,40}$/.test(ref)) {
-          document.getElementById('get').href =
-            'https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&ct=' + ref + '&mt=8';
-        }
+        var ok = ref && /^[a-z0-9-]{1,40}$/.test(ref);
+        var get = document.getElementById('get');
+        if (ok) get.href = 'https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&ct=' + ref + '&mt=8';
+        // A tap on Download is counted as the page "get-download", by the same cookie-free counter as the visit (hit.js).
+        get.addEventListener('click', function () {
+          try {
+            if (location.hostname !== 'laundering.app' || navigator.webdriver) return;
+            var body = JSON.stringify({ p: 'get-download', e: 0, s: ok ? ref : 'direct' });
+            navigator.sendBeacon('https://laundering-api-35rekrtt3q-uc.a.run.app/v1/site/hit',
+                                 new Blob([body], { type: 'text/plain' }));
+          } catch (e) {}
+        });
       } catch (e) {}
     })();
   </script>
