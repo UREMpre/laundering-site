@@ -3,7 +3,7 @@
 (function () {
   try {
     if (location.hostname !== 'laundering.app' || navigator.webdriver) return;
-    var page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+    var page = window.hitPage || location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
     var entry = 1, source = 'direct';
     if (document.referrer) {
       var host = new URL(document.referrer).hostname;
