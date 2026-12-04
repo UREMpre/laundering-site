@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Money Laundering: free games in iMessage</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Food Fight and 9 more games, right in Messages. Free. No ads. Win Suds and spend them in town.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1c1a17">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-itunes-app" content="app-id=6831441351">
+  <style>
+    /* The games' look (Dec 4): the Food Fight video's dark strip, the Play list's brown, the captions' gold. */
+    :root { --ink: #fff7ea; --soft: #cbbfae; --gold: #ffdb73; --brown: #5c3d26; --bg: #1c1a17; }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body { margin: 0; min-height: 100svh; color: var(--ink);
+      font: 17px/1.4 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background:
+        radial-gradient(90% 40% at 50% 0%, rgba(255, 219, 115, .16), rgba(255, 219, 115, 0) 70%),
+        radial-gradient(80% 50% at 50% 100%, rgba(92, 61, 38, .7), rgba(92, 61, 38, 0) 70%),
+        var(--bg); }
+    main { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+      padding: max(18px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); }
+    .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(255, 219, 115, .14);
+      color: var(--gold); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { font-size: 34px; line-height: 1.08; margin: 0; font-weight: 900; letter-spacing: -.01em; text-wrap: balance; }
+    h1 span { color: var(--gold); }
+    h2 { font-size: 26px; line-height: 1.1; margin: 0; font-weight: 900; text-wrap: balance; }
+    h2 span { color: var(--gold); }
+    p { margin: 0; color: var(--soft); max-width: 22em; text-wrap: balance; }
+    .screen { height: min(56svh, 520px); aspect-ratio: 2 / 3; border-radius: 28px; overflow: hidden; background: #2a2622;
+      border: 3px solid #3a342d; box-shadow: 0 18px 40px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 219, 115, .12); }
+    .screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cta { display: inline-block; padding: 16px 34px; border-radius: 999px; background: var(--gold); color: #2a1d10;
+      font-weight: 900; font-size: 20px; text-decoration: none; box-shadow: 0 8px 24px rgba(255, 219, 115, .28), 0 2px 0 #c9a443; }
+    .cta:active { transform: translateY(1px); }
+    small { color: var(--soft); font-size: 13px; }
+    section { width: min(440px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 22px; }
+    .games { width: 100%; border-radius: 22px; padding: 10px; background: var(--brown);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .4); }
+    .games img { width: 100%; height: auto; display: block; border-radius: 14px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .pair img { width: 100%; height: auto; aspect-ratio: 460 / 697; object-fit: cover; border-radius: 18px; display: block;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .45); }
+    .also { margin-top: 8px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="pill">Games in iMessage</div>
+    <h1>Food fight.<br><span>In the group chat.</span></h1>
+    <div class="screen">
+      <video src="/img/ff-loop.mp4" poster="/img/ff-poster.jpg" autoplay muted loop playsinline preload="metadata"
+             aria-label="Food Fight: two players cook, hide behind a wall and throw food until one is knocked out"></video>
+    </div>
+    <p>Food Fight and 9 more games, right in Messages. Free. No ads.</p>
+    <a class="cta" id="get" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=site-games&amp;mt=8">Download free</a>
+    <small>iPhone · iOS 18 or later</small>
+
+    <section>
+      <h2>10 games. <span>One chat.</span></h2>
+      <div class="games"><img src="/img/games.jpg" width="900" height="450" loading="lazy"
+        alt="The games: Buttons, Four on the Line, Money Laundering, Pond Scheme, Offshore Accounts, Pocket Change, Spin Cycle, Flappy Feline, Purrm Press, Food Fight"></div>
+    </section>
+
+    <section>
+      <h2>Win Suds.<br><span>Spend them in town.</span></h2>
+      <div class="pair">
+        <img src="/img/town.jpg" width="460" height="697" loading="lazy" alt="Lint Lane, the town: a general store, a pond and a fishing dock">
+        <img src="/img/house.jpg" width="460" height="697" loading="lazy" alt="Mouse's house, filled with things bought with Suds: an aquarium, a cat tower, holiday lights">
+      </div>
+      <a class="cta get2" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=site-games&amp;mt=8">Download free</a>
+      <p class="also">Also a budget app. With a judgy cat.</p>
+    </section>
+  </main>
+  <script>
+    // The ad's name rides in ?ref=…: it becomes the App Store campaign token, so App Store Connect counts downloads per ad.
+    // A tap on Download is counted as the page "dl-<ad ref>", like /get (the visit itself is the page "games", hit.js).
+    (function () {
+      try {
+        var ref = new URLSearchParams(location.search).get('ref');
+        var ok = ref && /^[a-z0-9-]{1,40}$/.test(ref);
+        document.querySelectorAll('.cta').forEach(function (a) {
+          if (ok) a.href = 'https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&ct=' + ref + '&mt=8';
+          a.addEventListener('click', function () {
+            try {
+              if (location.hostname !== 'laundering.app' || navigator.webdriver) return;
+              var body = JSON.stringify({ p: 'dl-' + (ok ? ref.slice(0, 37) : 'games'), e: 0, s: ok ? ref : 'direct' });
+              navigator.sendBeacon('https://laundering-api-35rekrtt3q-uc.a.run.app/v1/site/hit',
+                                   new Blob([body], { type: 'text/plain' }));
+            } catch (e) {}
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <script src="/hit.js" defer></script>
+</body>
+</html>
