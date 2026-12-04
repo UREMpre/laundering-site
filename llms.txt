@@ -1,6 +1,6 @@
 # Money Laundering
 
-> Money Laundering is a budgeting app and spending tracker for iPhone (iOS 26 and later), made for iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo, with an Apple Watch app, Home Screen and Lock Screen widgets, and games in iMessage. The name is a joke: it is a personal budgeting app and does not move, hold, transfer or launder money.
+> Money Laundering is a budgeting app and spending tracker for iPhone (iOS 18 and later), made for iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo, with an Apple Watch app, Home Screen and Lock Screen widgets, and games in iMessage. The name is a joke: it is a personal budgeting app and does not move, hold, transfer or launder money.
 
 Made by 615 Media Group, LLC. App Store: https://apps.apple.com/app/id6831441351
 
