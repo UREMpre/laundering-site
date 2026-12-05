@@ -2,6 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Meta ads go straight on to the App Store (founder, Dec 5: "auto forwarding to the AppStore"). Only links whose
+    // ?ref= starts with "meta-"; every other visitor sees the page. The visit is counted first, as the page "fwd-<ref>",
+    // by the same cookie-free counter as hit.js; downloads per ad stay in App Store Connect through the ct token.
+    (function () {
+      try {
+        var ref = new URLSearchParams(location.search).get('ref');
+        if (!ref || !/^meta-[a-z0-9-]{1,35}$/.test(ref)) return;
+        if (location.hostname === 'laundering.app' && navigator.sendBeacon && !navigator.webdriver) {
+          navigator.sendBeacon('https://laundering-api-35rekrtt3q-uc.a.run.app/v1/site/hit',
+                               new Blob([JSON.stringify({ p: 'fwd-' + ref.slice(0, 36), e: 1, s: ref })], { type: 'text/plain' }));
+        }
+        location.replace('https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&ct=' + ref + '&mt=8');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Money Laundering: the budget app with a judgy cat</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
