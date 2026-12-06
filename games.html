@@ -14,7 +14,11 @@
           navigator.sendBeacon('https://laundering-api-35rekrtt3q-uc.a.run.app/v1/site/hit',
                                new Blob([JSON.stringify({ p: 'fwd-' + ref.slice(0, 36), e: 1, s: ref })], { type: 'text/plain' }));
         }
-        location.replace('https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&ct=' + ref + '&mt=8');
+        // ?pp=<page> opens that custom product page (Dec 5, the 20 approved pages; store/CPP_LINKS.md in the app repo).
+        var pages = {daily: 'da15e446-2776-4d9f-b8de-0ed59548d91d', tracker: '3ed201e7-fdf2-4b6d-9e87-178020d08e74', bills: 'b2e4b9b6-8dba-41f3-a009-f010f62eaa8a', goals: 'f07ef301-3cfb-41bd-aa7c-b12c21f9ffba', couples: 'b131392d-6eaf-41cf-9ef8-0b30f433495e', private: '4d8c7ee5-dde0-4238-96e5-87f9934d8aad', roast: '2cd47a1d-50c4-4692-958f-301fcf038266', moneygame: '3fd8edaf-fba8-4d9d-ae4c-7ae58ffc2fd1', cat: '09231844-3c2d-4764-a3d6-4029221b5206', cozy: '36b8c957-a53e-4832-9092-63c9ff338c04', fishing: '7aa6a8dd-4b12-4273-8b09-0b91ff76bd8e', garden: '39af8dd6-7fd3-4402-aa94-310b92e95a09', bugs: '6368f046-255f-4372-9c93-8270968fdb91', decorate: '11108e41-db0e-480a-b61e-3cb2266d869d', purrm: '2efb92fc-6a88-412a-87e1-38c48098fd66', flappy: 'c79bfe77-4643-4990-802b-1e8df57d5660', buttons: 'a1363666-0d27-417a-945d-8aaf2b56b1be', fourline: 'dae3521f-dcfd-46c8-a9d9-46b3928b23f3', imessage: 'db939365-f076-4faa-93fb-5737fdccd22c', foodfight: '9be99a4b-f425-4990-b804-ffdd7cfe52a6'};
+        var pp = pages[new URLSearchParams(location.search).get('pp')];
+        location.replace('https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&ct=' + ref + '&mt=8' +
+                         (pp ? '&ppid=' + pp : ''));
       } catch (e) {}
     })();
   </script>
