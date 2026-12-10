@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Creator program: $500 for every 25 people · Money Laundering</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://laundering.app/creators">
+  <meta name="description" content="Share Money Laundering, the budget app with a judgy cat. $500 for every 25 people who subscribe with your link and stay.">
+  <meta name="theme-color" content="#0f1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Money Laundering">
+  <meta property="og:url" content="https://laundering.app/creators">
+  <meta property="og:title" content="Creator program: $500 for every 25 people">
+  <meta property="og:description" content="Share the budget app with a judgy cat. $500 for every 25 people who subscribe with your link and stay.">
+  <meta property="og:image" content="https://laundering.app/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/creators.css">
+  <noscript><style>.card form { display: none; }</style></noscript>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Creator program</div>
+
+    <!-- Not signed in -->
+    <div id="out">
+      <h1>$500 for every 25 people you refer.</h1>
+      <p class="lede">Tell people about the budget app with a judgy cat. When 25 of them subscribe and stay, we send you $500.</p>
+      <div class="join">
+        <ol class="steps">
+          <li><div><b>Be a subscriber</b>We want people who use it and like it. It also keeps the counting honest.</div></li>
+          <li><div><b>Share your link</b>It's the same link as in the app, under Referrals.</div></li>
+          <li><div><b>Get paid</b>At 25 people subscribed, claim $500. Gift card or Venmo.</div></li>
+        </ol>
+        <div class="card">
+          <form id="start">
+            <h3>Join, or sign in</h3>
+            <label>Your username in the app<input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21" required placeholder="shady_sock"></label>
+            <label>Email, so we can pay you<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <button>Send me a code</button>
+            <p class="fine">The code comes as a notification from the app on your iPhone.</p>
+          </form>
+          <form id="code" hidden>
+            <h3>Check your iPhone</h3>
+            <p class="fine">Type the 6 digits from the app's notification.</p>
+            <input class="code" name="code" aria-label="The code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+            <button>Open my page</button>
+            <p class="fine">Nothing came? In the app: Referrals, then Creator program.</p>
+            <button type="button" class="text" id="again">Start over</button>
+          </form>
+          <form id="mail" hidden>
+            <h3>One thing first</h3>
+            <label>Email, so we can pay you<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <button>Open my page</button>
+          </form>
+          <p class="say" id="say" role="status"></p>
+          <noscript><p>This part needs JavaScript. Your link and your numbers are also in the app, under Referrals.</p></noscript>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signed in -->
+    <div id="in" hidden>
+      <h1 id="hello"></h1>
+      <p class="card" id="paused" hidden>Your subscription ended. Your numbers are safe, but you need to be subscribed to claim.</p>
+      <div class="card goal" id="goal">
+        <div class="n"><span id="have">0</span> <small>of <span id="need">25</span> subscribed</small></div>
+        <div class="bar" role="img" id="barlabel"><i id="bar"></i></div>
+        <p id="goalsay"></p>
+        <button id="claim" hidden>Claim $500</button>
+        <p class="say" id="claimsay" role="status" hidden></p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <h2>Your link</h2>
+      <div class="card linkrow"><code id="link"></code><button id="copy">Copy</button></div>
+      <h2>Who you brought in</h2>
+      <div class="card"><ul class="people" id="people"></ul></div>
+    </div>
+
+    <section>
+      <h2>What makes it different</h2>
+      <div class="grid">
+        <div class="card"><h3>One number a day</h3><p>What you can spend today, after bills and savings.</p></div>
+        <div class="card"><h3>Your money stays yours</h3><p>Transactions live on your iPhone and in your own iCloud. No ads. Nothing sold. <a href="/private-by-design">How</a></p></div>
+        <div class="card"><h3>It roasts you</h3><p>Swipe each charge clean or dirty. Mouse the cat has opinions.</p></div>
+        <div class="card"><h3>There's a whole town</h3><p>Good habits earn Suds. Spend them on Mouse's house, fishing, cooking and more.</p></div>
+        <div class="card"><h3>Games in iMessage</h3><p>Play your group chat. Free, no ads.</p></div>
+        <div class="card"><h3>A tiny team</h3><p>Up against the big budget apps. You'd be helping.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Things to post</h2>
+      <p>Tap to save. Or film your own: your real reaction beats ours.</p>
+      <div class="kit">
+        <a href="/kit/highlight-9x16.mp4" download><img src="/kit/highlight-9x16.jpg" loading="lazy" alt="">The highlights<small>Video, vertical</small></a>
+        <a href="/kit/food-fight-9x16.mp4" download><img src="/kit/food-fight-9x16.jpg" loading="lazy" alt="">Food Fight<small>Video, vertical</small></a>
+        <a href="/kit/legendary-surprise.mp4" download><img src="/kit/legendary-surprise.jpg" loading="lazy" alt="">A surprise for a friend<small>Video, vertical</small></a>
+        <a href="/img/shot-01.jpg" download="today.jpg"><img src="/img/shot-01.jpg" loading="lazy" alt="">Today's number<small>Picture</small></a>
+        <a href="/img/shot-02.jpg" download="sort.jpg"><img src="/img/shot-02.jpg" loading="lazy" alt="">The sort deck<small>Picture</small></a>
+        <a href="/img/shot-10.jpg" download="lint-lane.jpg"><img src="/img/shot-10.jpg" loading="lazy" alt="">Lint Lane<small>Picture</small></a>
+      </div>
+      <h2>Words to steal</h2>
+      <div class="words" id="words"></div>
+    </section>
+
+    <section>
+      <h2>The rules</h2>
+      <div class="card">
+        <p>A person counts once they pay for a subscription, and for as long as they stay subscribed. A free trial counts when it turns into a paid one.</p>
+        <p>Each $500 takes 25 more: 25, 50, 75 and so on, all subscribed at the time you claim.</p>
+        <p>You need a paid subscription of your own to join and to claim. People in your own household don't count.</p>
+        <p>Say it's an ad. Put <b>#ad</b> where people will see it: the law asks for it, and so do we.</p>
+        <p>Only say what's true, and only what you think. No fake accounts, no spam, no promises about saving money.</p>
+        <p id="ends">Claims are open through March 31, 2027.</p>
+      </div>
+    </section>
+
+    <div id="account" hidden>
+      <h2>Your account</h2>
+      <p>We pay to <b id="email"></b>.</p>
+      <button class="quiet" id="signout">Sign out</button>
+      <button class="text" id="leave">Leave the program</button>
+      <div class="card" id="sure" hidden><p>We'll delete your email and this page. Your referrals stay in the app.</p><button id="leaveyes">Leave</button> <button class="quiet" id="leaveno">Stay</button></div>
+    </div>
+
+    <footer><a href="/">laundering.app</a><a href="/links">Get the app</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+  </main>
+  <script src="/creators.js"></script>
+  <script src="/hit.js" defer></script>
+</body>
+</html>
