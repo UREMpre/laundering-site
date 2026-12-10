@@ -32,6 +32,61 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 
 ## Links
 - Home: https://laundering.app/
+- Wiki, how every part of the app works: https://laundering.app/wiki
+- Updates, release notes for every version (newest: 3.1, December 9, 2026): https://laundering.app/updates
 - Privacy policy: https://laundering.app/privacy
 - Terms: https://laundering.app/terms
 - Support: support@laundering.app
+
+## Wiki: the money side
+- Getting started: https://laundering.app/wiki/getting-started
+- Connecting a bank: https://laundering.app/wiki/connect-a-bank
+- Typing it in by hand: https://laundering.app/wiki/by-hand
+- Using your own Plaid keys: https://laundering.app/wiki/own-keys
+- Today and the daily number: https://laundering.app/wiki/today
+- The sort deck: https://laundering.app/wiki/sorting
+- Categories, rules and splitting: https://laundering.app/wiki/charges-and-rules
+- The laundry basket and the Rap Sheet: https://laundering.app/wiki/laundry-basket
+- Check-ins, streaks and the Audit: https://laundering.app/wiki/check-ins
+- Bills, pay and income that varies: https://laundering.app/wiki/bills-and-income
+- The Calendar: https://laundering.app/wiki/calendar
+- The cash chart and your runway: https://laundering.app/wiki/cash-chart
+- The Month meter: https://laundering.app/wiki/month-meter
+- Upcoming closings: https://laundering.app/wiki/closings
+- Goals and the report card: https://laundering.app/wiki/goals
+- Your subscriptions: https://laundering.app/wiki/subscriptions
+- Roasts, themes and the look: https://laundering.app/wiki/roasts-and-themes
+- Widgets, Apple Watch and alerts: https://laundering.app/wiki/widgets-and-watch
+- Sharing with a partner: https://laundering.app/wiki/household
+- Friends and public shaming: https://laundering.app/wiki/friends
+- Clean Pacts: https://laundering.app/wiki/clean-pacts
+- Privacy, iCloud backup and deleting: https://laundering.app/wiki/privacy-and-backup
+- The Family: plans and prices: https://laundering.app/wiki/plans-and-prices
+- Referrals: https://laundering.app/wiki/referrals
+
+## Wiki: Lint Lane, the game side
+- Lint Lane: getting around: https://laundering.app/wiki/lint-lane
+- Suds: the play coins: https://laundering.app/wiki/suds
+- The town score: https://laundering.app/wiki/town-score
+- Looking after Mouse: https://laundering.app/wiki/mouse
+- Homes and realty: https://laundering.app/wiki/homes-and-realty
+- The furniture store: https://laundering.app/wiki/furniture
+- The general store: https://laundering.app/wiki/general-store
+- The market: https://laundering.app/wiki/market
+- Gifts & Greens: houseplants and gifts: https://laundering.app/wiki/gifts-and-greens
+- The garden: https://laundering.app/wiki/garden
+- Trees for the green: https://laundering.app/wiki/trees
+- Fishing: https://laundering.app/wiki/fishing
+- Rods and bait: https://laundering.app/wiki/rods-and-bait
+- Aquariums and The Grand Soak: https://laundering.app/wiki/aquarium
+- Bugs, Burlap and the Bug Wing: https://laundering.app/wiki/bugs
+- Challenges, errands and visitors: https://laundering.app/wiki/weekly-jobs
+- Button Square and town projects: https://laundering.app/wiki/town-square
+- The Tumble Inn: https://laundering.app/wiki/pub
+- The arcade: Flappy Feline and Purrm Press: https://laundering.app/wiki/arcade
+- Heavy Duty: https://laundering.app/wiki/heavy-duty
+- Hair Ball: https://laundering.app/wiki/hair-ball
+- The Front: https://laundering.app/wiki/the-front
+- Games in Messages: https://laundering.app/wiki/messages-games
+- Food Fight: https://laundering.app/wiki/food-fight
+- Visiting friends: https://laundering.app/wiki/visiting-friends

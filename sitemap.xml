@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://laundering.app/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
+  <url><loc>https://laundering.app/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
   <url><loc>https://laundering.app/privacy</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
   <url><loc>https://laundering.app/terms</loc><lastmod>2026-11-25</lastmod><priority>0.3</priority></url>
   <url><loc>https://laundering.app/diy</loc><lastmod>2026-11-25</lastmod><priority>0.3</priority></url>
@@ -10,4 +10,55 @@
   <url><loc>https://laundering.app/press</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://laundering.app/private-by-design</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://laundering.app/budget-app-privacy</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://laundering.app/wiki</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://laundering.app/updates</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://laundering.app/wiki/getting-started</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/connect-a-bank</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/by-hand</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/own-keys</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/today</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/sorting</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/charges-and-rules</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/laundry-basket</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/check-ins</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/bills-and-income</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/calendar</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/cash-chart</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/month-meter</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/closings</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/goals</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/subscriptions</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/roasts-and-themes</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/widgets-and-watch</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/household</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/friends</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/clean-pacts</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/privacy-and-backup</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/plans-and-prices</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/referrals</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/lint-lane</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/suds</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/town-score</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/mouse</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/homes-and-realty</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/furniture</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/general-store</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/market</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/gifts-and-greens</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/garden</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/trees</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/fishing</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/rods-and-bait</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/aquarium</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/bugs</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/weekly-jobs</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/town-square</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/pub</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/arcade</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/heavy-duty</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/hair-ball</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/the-front</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/messages-games</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/food-fight</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://laundering.app/wiki/visiting-friends</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
 </urlset>
