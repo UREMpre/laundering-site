@@ -27,7 +27,10 @@ button.text { background: none; color: var(--dim); padding: .5rem 0; font-weight
 
 /* /links */
 .links main { width: min(27rem, 100%); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.links canvas { width: min(20rem, 82vw); height: auto; display: block; }
+.links .art { position: relative; width: min(20rem, 82vw); }
+.links .art canvas { width: 100%; height: auto; display: block; }
+/* washer.js adds a second canvas on a screen that shows brighter than white (every iPhone): the glow, over the first. */
+.links .art canvas.hdr { position: absolute; inset: 0; height: 100%; pointer-events: none; }
 .links h1 { font-size: 2rem; }
 .links nav { width: 100%; display: grid; gap: .8rem; margin-top: .8rem; }
 .pick { display: block; padding: 1.05rem 1.25rem; border-radius: 20px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
