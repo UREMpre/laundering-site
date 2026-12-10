@@ -26,15 +26,34 @@
   <meta name="twitter:image" content="https://laundering.app/card.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Bugs, Burlap and the Bug Wing", "item": "https://laundering.app/wiki/bugs"}]}</script>
   <link rel="stylesheet" href="/wiki.css">
+  <link rel="stylesheet" href="/header.css">
+  <script src="/header.js" defer></script>
 </head>
 <body class="town">
-  <a class="skip" href="#main">Skip to the page</a>
-  <nav class="top" aria-label="Site"><div class="wrap">
-    <a class="home" href="/"><img src="/icon-192.png" width="30" height="30" alt="Money Laundering home"><span aria-hidden="true">Money Laundering</span></a>
+  <!-- site header: tools/header.py -->
+  <a class="site-skip" href="#main">Skip to the page</a>
+  <nav class="site-top" aria-label="Site"><div class="site-row">
+    <a class="site-home" href="/"><img src="/icon-192.png" width="30" height="30" alt="Money Laundering home"><span aria-hidden="true">Money Laundering</span></a>
     <a href="/wiki">Wiki</a>
     <a href="/updates">Updates</a>
-    <a class="get" href="https://apps.apple.com/app/id6831441351">Get</a>
+    <a class="site-wide" href="/games">Games</a>
+    <a class="site-wide" href="/private-by-design">Privacy</a>
+    <a class="site-wide" href="/creators">Creators</a>
+    <details class="site-more">
+      <summary>More</summary>
+      <div class="site-menu">
+        <a class="site-narrow" href="/games">Games in iMessage</a>
+        <a class="site-narrow" href="/private-by-design">Private by design</a>
+        <a class="site-narrow" href="/creators">Creators</a>
+        <a href="/budget-app-privacy">Budget app privacy</a>
+        <a href="/diy">Use your own keys</a>
+        <a href="/press">Press</a>
+        <a href="mailto:support@laundering.app">Support</a>
+      </div>
+    </details>
+    <a class="site-get" href="https://apps.apple.com/app/id6831441351">Get</a>
   </div></nav>
+  <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#lint-lane">Lint Lane</a></p>
     <div class="topic">

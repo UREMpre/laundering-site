@@ -15,21 +15,7 @@ body.town { --accent: var(--amber);
 a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: min(68rem, 100%); margin: 0 auto; padding: 0 var(--gr) 0 var(--gl); }
-.skip { position: absolute; left: -999px; top: 0; z-index: 30; background: #fff; color: #0f1020; padding: .6rem 1rem; }
-.skip:focus { left: var(--gl); }
 
-/* The bar at the top */
-.top { position: sticky; top: 0; z-index: 10; background: rgba(15,16,32,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-       border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
-.top .wrap { display: flex; align-items: center; gap: 1.1rem; min-height: 56px; }
-.top a { color: var(--soft); text-decoration: none; font-size: 15px; font-weight: 600; padding: .55rem 0; }
-.top a:hover, .top a[aria-current] { color: #fff; }
-.top a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
-.top .home { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: #fff; font-weight: 700; }
-.top .home img { width: 30px; height: 30px; border-radius: 8px; display: block; }
-.top .get { background: var(--ink); color: #0f1020; padding: .35rem .95rem; border-radius: 999px; }
-.top .get:hover { background: #fff; color: #0f1020; }
-@media (max-width: 430px) { .top .home span { display: none; } }
 
 h1 { font-size: clamp(2.2rem, 6.4vw, 3.7rem); line-height: 1.04; letter-spacing: -.025em; margin: .4rem 0 .8rem; text-wrap: balance; }
 h2 { font-size: clamp(1.55rem, 4vw, 2.1rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 .5rem; }

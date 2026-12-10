@@ -1,0 +1,38 @@
+/* The bar at the top of every page (markup stamped by tools/header.py, behaviour in header.js). Self-contained: its own
+   colours and its own class names (.site-top …), so no page's styles reach it and it reaches no page's. */
+html { scroll-padding-top: 5rem; }
+.site-skip { position: absolute; left: -999px; top: 0; z-index: 40; background: #fff; color: #0f1020; padding: .6rem 1rem; }
+.site-skip:focus { left: 1.25rem; }
+.site-top { position: -webkit-sticky; position: sticky; top: 0; z-index: 30; color-scheme: dark; text-align: left;
+            font: 17px/1.55 -apple-system, system-ui, "Segoe UI", sans-serif; padding-top: env(safe-area-inset-top);
+            background: rgba(15,16,32,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+            border-bottom: 1px solid rgba(255,255,255,.12); }
+.site-top, .site-top * { box-sizing: border-box; }
+.site-top .site-row { display: flex; align-items: center; gap: 1.1rem; min-height: 56px; width: min(68rem, 100%); margin: 0 auto;
+                      padding: 0 max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left)); }
+.site-top a, .site-top summary { color: #d5d6e6; text-decoration: none; font-size: 15px; font-weight: 600; padding: .55rem 0; cursor: pointer; }
+.site-top a:hover, .site-top summary:hover, .site-more[open] summary { color: #fff; }
+.site-top a:focus-visible, .site-top summary:focus-visible { outline: 2px solid #5fe0a5; outline-offset: 3px; border-radius: 6px; }
+.site-top a[aria-current] { color: #fff; }
+.site-row > a[aria-current]:not(.site-home) { box-shadow: inset 0 -2px 0 #5fe0a5; }
+.site-top .site-home { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: #fff; font-weight: 700; }
+.site-top .site-home img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+.site-top .site-get { background: #f5f5f7; color: #0f1020; padding: .35rem .95rem; border-radius: 999px; transition: background .2s; }
+.site-top .site-get:hover { background: #fff; color: #0f1020; }
+.site-top .site-get.lit { background: #5fe0a5; }
+.site-top .site-more { position: relative; margin: 0; padding: 0; border: 0; background: none; border-radius: 0; }
+.site-top summary { list-style: none; display: flex; align-items: center; gap: .35rem; }
+.site-top summary::-webkit-details-marker { display: none; }
+.site-top summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.site-more[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.site-menu { position: absolute; right: 0; top: calc(100% + .45rem); min-width: 13rem; padding: .4rem; border-radius: 16px;
+             background: #1c1d36; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.site-top .site-menu a { display: block; padding: .7rem .8rem; border-radius: 10px; }
+.site-top .site-menu a:hover, .site-top .site-menu a[aria-current] { background: rgba(255,255,255,.07); }
+.site-top .site-menu .site-narrow { display: none; }
+@media (max-width: 760px) { .site-top .site-wide { display: none; } .site-top .site-menu .site-narrow { display: block; } }
+@media (max-width: 480px) { .site-top .site-home span { display: none; } }
+@media (max-width: 350px) { .site-top .site-row { gap: .8rem; } }
+/* The plain pages (policy, terms, own keys) are white by day: the bar stays the site's dark. */
+@media (prefers-color-scheme: light) { .site-top.solid { background: #0f1020; } }
+@media print { .site-top { display: none; } }

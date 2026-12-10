@@ -36,6 +36,12 @@ each shape is listed at the top of `washer.js`. It makes no network request and 
 Duo's camera column, a phone on its side); text stays inside `max(1.25rem, env(safe-area-inset-*))` gutters. The
 screenshot row runs to the screen's edges with its ends faded out, its first picture lined up with the text.
 
+## The header bar (`header.css`, `header.js`, `tools/header.py`)
+
+One bar on every page but the hand-over ones (get, join, friend, r, u, links). Its links live in `tools/header.py`: change them
+there and run `python3 tools/header.py`, which stamps the markup into each page (safe to run again). A new wiki topic gets
+it the same way; any other new page is added to `PAGES` first.
+
 ## The wiki (`wiki.html`, `wiki/<topic>.html`) and the updates page (`updates.html`)
 
 Plain pages sharing `wiki.css`; only the hub loads `wiki.js` (the search). Pages serves `/wiki` from `wiki.html` and

@@ -153,7 +153,7 @@
        from the html background COLOUR). So html carries only that colour, #251a57, and the page's picture is on body, with a
        soft purple glow down the right-hand edge (.edge-glow) that is exactly #251a57 at the edge: the strip reads as part of
        the page instead of a black bar (founder: "Add a soft glow"). */
-    html { -webkit-text-size-adjust: 100%; min-height: 100%; background-color: #251a57; scroll-padding-top: 5rem; }
+    html { -webkit-text-size-adjust: 100%; min-height: 100%; background-color: #251a57; }
     body { margin: 0; min-height: 100vh; font: 17px/1.55 -apple-system, system-ui, "Segoe UI", sans-serif; color: var(--ink); overflow-x: clip;
       background:
         radial-gradient(60rem 40rem at 85% -10%, #b4551f 0%, transparent 60%),
@@ -194,33 +194,6 @@
     /* The faint drift down the whole page: one canvas the size of the screen, fixed, edge to edge (safe areas included). */
     canvas.money-ambient { position: fixed; inset: 0; width: 100%; min-width: 100vw; height: 100%; z-index: 1; pointer-events: none; display: block; }
     header.hero > div:first-child, section, footer { position: relative; z-index: 2; }
-    /* The bar at the top: the wiki's own (wiki.css .top), plus a More menu. It stays up as the page scrolls; its Get button
-       turns mint once the header's App Store button is out of sight. */
-    .skip { position: absolute; left: -999px; top: 0; z-index: 30; background: #fff; color: #0f1020; padding: .6rem 1rem; }
-    .skip:focus { left: var(--gl); }
-    .top { position: sticky; top: 0; z-index: 20; background: rgba(15,16,32,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-           border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
-    .top .wrap { display: flex; align-items: center; gap: 1.1rem; min-height: 56px; }
-    .top a, .top summary { color: var(--soft); text-decoration: none; font-size: 15px; font-weight: 600; padding: .55rem 0; }
-    .top a:hover, .top summary:hover, .more[open] summary { color: #fff; }
-    .top a:focus-visible, .top summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
-    .top .home { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: #fff; font-weight: 700; }
-    .top .home img { width: 30px; height: 30px; border-radius: 8px; display: block; }
-    .top .get { background: var(--ink); color: #0f1020; padding: .35rem .95rem; border-radius: 999px; transition: background .2s; }
-    .top .get:hover { background: #fff; color: #0f1020; }
-    .top .get.lit { background: var(--mint); }
-    .top .more { position: relative; margin: 0; padding: 0; border: 0; background: none; border-radius: 0; }
-    .top summary { list-style: none; display: flex; align-items: center; gap: .35rem; }
-    .top summary::-webkit-details-marker { display: none; }
-    .top summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-    .more[open] summary::after { transform: translateY(2px) rotate(225deg); }
-    .menu { position: absolute; right: 0; top: calc(100% + .45rem); min-width: 13rem; padding: .4rem; border-radius: 16px; background: #1c1d36; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
-    .top .menu a { display: block; padding: .7rem .8rem; border-radius: 10px; }
-    .top .menu a:hover { background: var(--card); }
-    .top .menu .narrow { display: none; }
-    @media (max-width: 760px) { .top .wide { display: none; } .top .menu .narrow { display: block; } }
-    @media (max-width: 480px) { .top .home span { display: none; } }
-    @media (max-width: 350px) { .top .wrap { gap: .8rem; } }
     section { padding: 3.5rem 0; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
     .card { padding: 1.2rem 1.25rem; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
@@ -265,31 +238,35 @@
   </style>
   <link rel="stylesheet" href="/flow.css">
   <noscript><style>.hero .art { display: none; } .flow { display: none; }</style></noscript>
+  <link rel="stylesheet" href="/header.css">
+  <script src="/header.js" defer></script>
 </head>
 <body>
-  <div class="edge-glow" aria-hidden="true"></div>
-  <a class="skip" href="#money">Skip to the page</a>
-  <nav class="top" id="top" aria-label="Site"><div class="wrap">
-    <a class="home" href="/" aria-current="page"><img src="/icon-192.png" width="30" height="30" alt="Money Laundering home"><span aria-hidden="true">Money Laundering</span></a>
+  <!-- site header: tools/header.py -->
+  <a class="site-skip" href="#main">Skip to the page</a>
+  <nav class="site-top" aria-label="Site"><div class="site-row">
+    <a class="site-home" href="/" aria-current="page"><img src="/icon-192.png" width="30" height="30" alt="Money Laundering home"><span aria-hidden="true">Money Laundering</span></a>
     <a href="/wiki">Wiki</a>
     <a href="/updates">Updates</a>
-    <a class="wide" href="/games">Games</a>
-    <a class="wide" href="/private-by-design">Privacy</a>
-    <a class="wide" href="/creators">Creators</a>
-    <details class="more">
+    <a class="site-wide" href="/games">Games</a>
+    <a class="site-wide" href="/private-by-design">Privacy</a>
+    <a class="site-wide" href="/creators">Creators</a>
+    <details class="site-more">
       <summary>More</summary>
-      <div class="menu">
-        <a class="narrow" href="/games">Games in iMessage</a>
-        <a class="narrow" href="/private-by-design">Private by design</a>
-        <a class="narrow" href="/creators">Creators</a>
+      <div class="site-menu">
+        <a class="site-narrow" href="/games">Games in iMessage</a>
+        <a class="site-narrow" href="/private-by-design">Private by design</a>
+        <a class="site-narrow" href="/creators">Creators</a>
         <a href="/budget-app-privacy">Budget app privacy</a>
         <a href="/diy">Use your own keys</a>
         <a href="/press">Press</a>
         <a href="mailto:support@laundering.app">Support</a>
       </div>
     </details>
-    <a class="get" href="https://apps.apple.com/app/id6831441351">Get</a>
+    <a class="site-get" href="https://apps.apple.com/app/id6831441351">Get</a>
   </div></nav>
+  <!-- /site header -->
+  <div class="edge-glow" aria-hidden="true"></div>
   <div class="wrap">
     <header class="hero">
       <div>
@@ -307,7 +284,7 @@
   </div>
 
   <div class="wrap">
-    <section aria-labelledby="money">
+    <section id="main" aria-labelledby="money">
       <div class="eyebrow">The money side</div>
       <h2 id="money">A real budget, with opinions.</h2>
       <p>Income and bills spread across the month, so you always know what today can cost. Everything else is there to keep you honest.</p>
@@ -431,18 +408,6 @@
   <script src="washer.js"></script>
   <script src="flow-art.js"></script>
   <script src="flow.js"></script>
-  <script>
-    // The bar at the top: Get turns mint while the header's App Store button is out of sight; More closes on a press
-    // anywhere else, on Escape, and once a link in it is taken.
-    (function () {
-      var bar = document.getElementById('top'), get = bar.querySelector('.get'), more = bar.querySelector('.more'), cta = document.getElementById('get');
-      if (cta && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
-        get.classList.toggle('lit', !es[0].isIntersecting && es[0].boundingClientRect.top < 0);
-      }, { rootMargin: '-56px 0px 0px' }).observe(cta);
-      document.addEventListener('click', function (e) { if (!more.contains(e.target) || e.target.closest('.menu a')) more.open = false; });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary').focus(); } });
-    })();
-  </script>
 <script src="hit.js" defer></script>
 </body>
 </html>
