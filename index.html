@@ -153,7 +153,7 @@
        from the html background COLOUR). So html carries only that colour, #251a57, and the page's picture is on body, with a
        soft purple glow down the right-hand edge (.edge-glow) that is exactly #251a57 at the edge: the strip reads as part of
        the page instead of a black bar (founder: "Add a soft glow"). */
-    html { -webkit-text-size-adjust: 100%; min-height: 100%; background-color: #251a57; }
+    html { -webkit-text-size-adjust: 100%; min-height: 100%; background-color: #251a57; scroll-padding-top: 5rem; }
     body { margin: 0; min-height: 100vh; font: 17px/1.55 -apple-system, system-ui, "Segoe UI", sans-serif; color: var(--ink); overflow-x: clip;
       background:
         radial-gradient(60rem 40rem at 85% -10%, #b4551f 0%, transparent 60%),
@@ -194,18 +194,33 @@
     /* The faint drift down the whole page: one canvas the size of the screen, fixed, edge to edge (safe areas included). */
     canvas.money-ambient { position: fixed; inset: 0; width: 100%; min-width: 100vw; height: 100%; z-index: 1; pointer-events: none; display: block; }
     header.hero > div:first-child, section, footer { position: relative; z-index: 2; }
-    /* Our own download bar: Safari's app banner scrolls away, this one slides in once the App Store button is out of sight. */
-    .getbar { position: fixed; z-index: 20; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .75rem;
-              padding: calc(.55rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .55rem max(1rem, env(safe-area-inset-left));
-              background: rgba(15,16,32,.78); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-              border-bottom: 1px solid var(--line); transform: translateY(-110%); transition: transform .28s ease; }
-    .getbar.on { transform: none; }
-    .getbar img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
-    .getbar .t { flex: 1; min-width: 0; line-height: 1.2; }
-    .getbar .t b { display: block; font-size: 15px; }
-    .getbar .t span { display: block; font-size: 13px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .getbar a { flex: none; padding: .45rem 1.1rem; border-radius: 999px; background: var(--mint); color: #0f1020; font-weight: 800; text-decoration: none; font-size: 15px; }
-    @media (prefers-reduced-motion: reduce) { .getbar { transition: none; } }
+    /* The bar at the top: the wiki's own (wiki.css .top), plus a More menu. It stays up as the page scrolls; its Get button
+       turns mint once the header's App Store button is out of sight. */
+    .skip { position: absolute; left: -999px; top: 0; z-index: 30; background: #fff; color: #0f1020; padding: .6rem 1rem; }
+    .skip:focus { left: var(--gl); }
+    .top { position: sticky; top: 0; z-index: 20; background: rgba(15,16,32,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+           border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+    .top .wrap { display: flex; align-items: center; gap: 1.1rem; min-height: 56px; }
+    .top a, .top summary { color: var(--soft); text-decoration: none; font-size: 15px; font-weight: 600; padding: .55rem 0; }
+    .top a:hover, .top summary:hover, .more[open] summary { color: #fff; }
+    .top a:focus-visible, .top summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+    .top .home { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: #fff; font-weight: 700; }
+    .top .home img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+    .top .get { background: var(--ink); color: #0f1020; padding: .35rem .95rem; border-radius: 999px; transition: background .2s; }
+    .top .get:hover { background: #fff; color: #0f1020; }
+    .top .get.lit { background: var(--mint); }
+    .top .more { position: relative; margin: 0; padding: 0; border: 0; background: none; border-radius: 0; }
+    .top summary { list-style: none; display: flex; align-items: center; gap: .35rem; }
+    .top summary::-webkit-details-marker { display: none; }
+    .top summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+    .more[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .menu { position: absolute; right: 0; top: calc(100% + .45rem); min-width: 13rem; padding: .4rem; border-radius: 16px; background: #1c1d36; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    .top .menu a { display: block; padding: .7rem .8rem; border-radius: 10px; }
+    .top .menu a:hover { background: var(--card); }
+    .top .menu .narrow { display: none; }
+    @media (max-width: 760px) { .top .wide { display: none; } .top .menu .narrow { display: block; } }
+    @media (max-width: 480px) { .top .home span { display: none; } }
+    @media (max-width: 350px) { .top .wrap { gap: .8rem; } }
     section { padding: 3.5rem 0; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
     .card { padding: 1.2rem 1.25rem; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
@@ -253,11 +268,28 @@
 </head>
 <body>
   <div class="edge-glow" aria-hidden="true"></div>
-  <div class="getbar" id="getbar" aria-hidden="true">
-    <img src="/icon-192.png" width="40" height="40" alt="">
-    <div class="t"><b>Money Laundering</b><span>Budget, bills &amp; a judgy cat</span></div>
-    <a href="https://apps.apple.com/app/id6831441351" tabindex="-1">Get</a>
-  </div>
+  <a class="skip" href="#money">Skip to the page</a>
+  <nav class="top" id="top" aria-label="Site"><div class="wrap">
+    <a class="home" href="/" aria-current="page"><img src="/icon-192.png" width="30" height="30" alt="Money Laundering home"><span aria-hidden="true">Money Laundering</span></a>
+    <a href="/wiki">Wiki</a>
+    <a href="/updates">Updates</a>
+    <a class="wide" href="/games">Games</a>
+    <a class="wide" href="/private-by-design">Privacy</a>
+    <a class="wide" href="/creators">Creators</a>
+    <details class="more">
+      <summary>More</summary>
+      <div class="menu">
+        <a class="narrow" href="/games">Games in iMessage</a>
+        <a class="narrow" href="/private-by-design">Private by design</a>
+        <a class="narrow" href="/creators">Creators</a>
+        <a href="/budget-app-privacy">Budget app privacy</a>
+        <a href="/diy">Use your own keys</a>
+        <a href="/press">Press</a>
+        <a href="mailto:support@laundering.app">Support</a>
+      </div>
+    </details>
+    <a class="get" href="https://apps.apple.com/app/id6831441351">Get</a>
+  </div></nav>
   <div class="wrap">
     <header class="hero">
       <div>
@@ -400,16 +432,15 @@
   <script src="flow-art.js"></script>
   <script src="flow.js"></script>
   <script>
-    // The download bar: in while the header's App Store button is out of sight, out again when it's back.
+    // The bar at the top: Get turns mint while the header's App Store button is out of sight; More closes on a press
+    // anywhere else, on Escape, and once a link in it is taken.
     (function () {
-      var bar = document.getElementById('getbar'), cta = document.getElementById('get');
-      if (!bar || !cta || !('IntersectionObserver' in window)) return;
-      new IntersectionObserver(function (es) {
-        var out = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
-        bar.classList.toggle('on', out);
-        bar.setAttribute('aria-hidden', out ? 'false' : 'true');
-        bar.querySelector('a').tabIndex = out ? 0 : -1;
-      }).observe(cta);
+      var bar = document.getElementById('top'), get = bar.querySelector('.get'), more = bar.querySelector('.more'), cta = document.getElementById('get');
+      if (cta && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
+        get.classList.toggle('lit', !es[0].isIntersecting && es[0].boundingClientRect.top < 0);
+      }, { rootMargin: '-56px 0px 0px' }).observe(cta);
+      document.addEventListener('click', function (e) { if (!more.contains(e.target) || e.target.closest('.menu a')) more.open = false; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary').focus(); } });
     })();
   </script>
 <script src="hit.js" defer></script>
