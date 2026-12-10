@@ -35,3 +35,18 @@ each shape is listed at the top of `washer.js`. It makes no network request and 
 `index.html` uses `viewport-fit=cover`. The background is on `html`, so it paints under the safe areas (the iPhone
 Duo's camera column, a phone on its side); text stays inside `max(1.25rem, env(safe-area-inset-*))` gutters. The
 screenshot row runs to the screen's edges with its ends faded out, its first picture lined up with the text.
+
+## The wiki (`wiki.html`, `wiki/<topic>.html`) and the updates page (`updates.html`)
+
+Plain pages sharing `wiki.css`; only the hub loads `wiki.js` (the search). Pages serves `/wiki` from `wiki.html` and
+`/wiki/<topic>` from `wiki/<topic>.html`; `wiki/index.html` only sends `/wiki/` to `/wiki`. `body.town` gives a game page
+its dusk colours and amber accent.
+
+- The search reads the hub's own links: the title, the line and the words in `data-k`. When a topic page gains a fact,
+  add its words to that link's `data-k` in `wiki.html`, or the search will not find it.
+- A new topic: copy a page, then add it to `wiki.html`, `sitemap.xml` and `llms.txt`.
+- Visits to topic pages are counted under two names, `wiki-money` and `wiki-town` (`window.hitPage`), because the counter
+  keeps 80 page names a day and the ad links use some of them.
+- A release: add an `<article class="post">` at the top of `updates.html`, only once the version is out, and refresh the
+  "New in" section and `softwareVersion` in `index.html`.
+- Every fact comes from the app's code (`Ledger`). Hidden things are hinted at, not given away.
