@@ -37,9 +37,9 @@
                    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .44em; }
 .flow-card .tile b { font: 900 5.06em/1 ui-rounded, -apple-system, system-ui, sans-serif; }
 .flow-card .tile svg { width: 1.9em; height: 1.9em; opacity: .85; }
-/* a made-up shop's logo fills the tile; the white rim is drawn over it */
+/* the shop's logo fills the tile (a touch past it, so an icon's own lit edge stays out); the white rim is drawn over it */
 .flow-card .tile.logo { overflow: hidden; background: none; }
-.flow-card .tile.logo > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; }
+.flow-card .tile.logo > img { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; border-radius: 0; }
 .flow-card .tile.logo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .3em rgba(255,255,255,.92); }
 .flow-card .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 2em; display: flex; flex-direction: column; gap: .9em; }
 .flow-card .top { display: flex; align-items: baseline; gap: 1em; white-space: nowrap; }

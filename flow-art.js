@@ -1,149 +1,14 @@
-// Art for the Cover Flow cards (flow.js): a made-up logo per shop, and a made-up dark map behind each card, drawn
-// procedurally from the shop's name (nothing fetched). Every shop, street and mark here is invented: no real brand.
-// window.FlowArt.logo(shop) -> inline SVG string or null; window.FlowArt.map(shop, pinHex, c1, c2) -> CSS url(...).
+// Art for the Cover Flow cards (flow.js): the real shop's logo (founder, Dec 10: "use actual brands"), and a made-up dark
+// map behind each card, drawn procedurally from the shop's name. The streets are invented.
+// window.FlowArt.logo(shop) -> an <img> string or null; window.FlowArt.map(shop, pinHex, c1, c2) -> CSS url(...).
 (function () {
   "use strict";
 
-  var O = "#1b1726"; // outline ink
-  function wrap(id, bg, body) {
-    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs>' +
-      '<linearGradient id="' + id + 'Bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/>' +
-      '<stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>' +
-      '<rect width="100" height="100" fill="' + bg + '"/><rect width="100" height="100" fill="url(#' + id + 'Bg)"/>' + body + "</svg>";
-  }
-  var S = ' stroke="' + O + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
-
+  // The brands' own marks: each company's App Store icon (Target's from target.com), 360 px, in img/brands/. They name the
+  // shop on a charge, as the app does; none of them is a partner or sponsor.
   var LOGOS = {
-    // A noodle bowl on the move: chopsticks up, speed lines behind.
-    "Noodle Courier": wrap("nc", "#E2483C",
-      '<g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M5 57h13M9 66h11M5 75h13"/></g>' +
-      '<g stroke-linecap="round"><path d="M46 52 80 13M54 52 88 21" stroke="' + O + '" stroke-width="7"/>' +
-      '<path d="M46 52 80 13M54 52 88 21" stroke="#D9965A" stroke-width="3.4"/></g>' +
-      '<path d="M32 53c2-9 8-9 10 0s8 9 10 0 8-9 10 0 8 9 10 0" fill="none" stroke="' + O + '" stroke-width="8" stroke-linecap="round"/>' +
-      '<path d="M32 53c2-9 8-9 10 0s8 9 10 0 8-9 10 0 8 9 10 0" fill="none" stroke="#FFD86E" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<rect x="44" y="79" width="24" height="7" rx="2.5" fill="#fff"' + S + '/>' +
-      '<path d="M24 53h64c0 17-14 29-32 29S24 70 24 53z" fill="#fff"' + S + '/>' +
-      '<path d="M29 64h54" stroke="#E2483C" stroke-width="4.5"/><path d="M24 53h64" fill="none"' + S + '/>'),
-
-    // A potato in a sweatband, lifting a tiny dumbbell.
-    "Couch Potato Gym": wrap("cp", "#27A596",
-      '<path d="M22 20h56" stroke="' + O + '" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<rect x="14" y="10" width="10" height="20" rx="3" fill="#3B4250"' + S + '/><rect x="76" y="10" width="10" height="20" rx="3" fill="#3B4250"' + S + '/>' +
-      '<path d="M37 50Q30 35 34 21M63 50Q70 35 66 21" fill="none" stroke="' + O + '" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<circle cx="34" cy="21" r="4.5" fill="#C98B4E"' + S + '/><circle cx="66" cy="21" r="4.5" fill="#C98B4E"' + S + '/>' +
-      '<ellipse cx="41" cy="89" rx="7" ry="3.5" fill="' + O + '"/><ellipse cx="59" cy="89" rx="7" ry="3.5" fill="' + O + '"/>' +
-      '<clipPath id="cpC"><path d="M50 35c16 0 24 13 24 29s-9 24-24 24-24-8-24-24 8-29 24-29z"/></clipPath>' +
-      '<path d="M50 35c16 0 24 13 24 29s-9 24-24 24-24-8-24-24 8-29 24-29z" fill="#C98B4E"/>' +
-      '<g clip-path="url(#cpC)"><path d="M20 50c18-7 42-7 60 0" fill="none" stroke="#F2F2F2" stroke-width="7"/>' +
-      '<path d="M20 50c18-7 42-7 60 0" fill="none" stroke="#E2483C" stroke-width="3"/>' +
-      '<ellipse cx="38" cy="76" rx="2.6" ry="1.8" fill="#A16A36"/><ellipse cx="64" cy="68" rx="2.2" ry="1.6" fill="#A16A36"/>' +
-      '<ellipse cx="58" cy="81" rx="2" ry="1.4" fill="#A16A36"/><path d="M60 37c8 2 13 8 14 18" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/></g>' +
-      '<path d="M50 35c16 0 24 13 24 29s-9 24-24 24-24-8-24-24 8-29 24-29z" fill="none"' + S + '/>' +
-      '<circle cx="43.5" cy="60" r="2.6" fill="' + O + '"/><circle cx="56.5" cy="60" r="2.6" fill="' + O + '"/>' +
-      '<path d="M44 68q6 5 12 0" fill="none" stroke="' + O + '" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<path d="M80 38c-3 4-3 7 0 7s3-3 0-7z" fill="#8FD8FF" stroke="' + O + '" stroke-width="1.8"/>'),
-
-    // A shopping cart whose basket is a mouse pointer, mid-click.
-    "Clickety Mart": wrap("cm", "#2DB565",
-      '<g stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".85"><path d="M47 8l-3 6M56 14l-6 3M24 6l3 6"/></g>' +
-      '<path d="M16 20h18" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/>' +
-      '<path d="M34 66l4 13h32" fill="none" stroke="' + O + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<clipPath id="cmC"><path d="M34 18v49l12-11 8 19 9-4-8-19h17z"/></clipPath>' +
-      '<path d="M34 18v49l12-11 8 19 9-4-8-19h17z" fill="#fff"/>' +
-      '<g clip-path="url(#cmC)" stroke="#2DB565" stroke-width="2" opacity=".55"><path d="M30 32h40M30 44h40M42 14v60M52 14v60"/></g>' +
-      '<path d="M34 18v49l12-11 8 19 9-4-8-19h17z" fill="none"' + S + ' stroke-width="3.5"/>' +
-      '<circle cx="43" cy="86" r="6" fill="' + O + '"/><circle cx="43" cy="86" r="2" fill="#fff"/>' +
-      '<circle cx="66" cy="86" r="6" fill="' + O + '"/><circle cx="66" cy="86" r="2" fill="#fff"/>'),
-
-    // A waffle with a bite out of it that leaves a crescent moon, on a night sky.
-    "Midnight Waffle Co": wrap("mw", "#1F2A5E",
-      '<g fill="#fff"><circle cx="14" cy="16" r="1.6"/><circle cx="86" cy="12" r="1.2"/><circle cx="90" cy="60" r="1.6"/>' +
-      '<circle cx="10" cy="78" r="1.2"/><path d="M80 82l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>' +
-      '<path d="M24 34l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z"/></g>' +
-      '<mask id="mwM"><rect width="100" height="100" fill="#fff"/><circle cx="71" cy="36" r="25" fill="#000"/></mask>' +
-      '<clipPath id="mwC"><circle cx="50" cy="55" r="33"/></clipPath>' +
-      '<g mask="url(#mwM)"><circle cx="50" cy="55" r="33" fill="#E9A63A"/>' +
-      '<g clip-path="url(#mwC)" stroke="#B9701F" stroke-width="4.5"><path d="M16 33h70M16 44h70M16 55h70M16 66h70M16 77h70M28 20v72M39 20v72M50 20v72M61 20v72M72 20v72"/></g>' +
-      '<circle cx="50" cy="55" r="33" fill="none"' + S + '/>' +
-      '<g clip-path="url(#mwC)"><circle cx="71" cy="36" r="25" fill="none"' + S + '/></g>' +
-      '<rect x="31" y="55" width="13" height="10" rx="2.5" fill="#FFE68E" transform="rotate(-12 37 60)"' + S + ' stroke-width="2.2"/>' +
-      '<path d="M18 62c0 8 0 14 3 14s3-6 3-12" fill="#8A3F12" stroke="' + O + '" stroke-width="2.2"/></g>'),
-
-    // A parcel dropped on a doormat.
-    "Porch Drop": wrap("pd", "#D45A44",
-      '<g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M36 9v9M50 5v11M64 9v9"/></g>' +
-      '<g stroke="' + O + '" stroke-width="2.5" stroke-linecap="round"><path d="M22 89v5M30 89v5M38 89v5M46 89v5M54 89v5M62 89v5M70 89v5M78 89v5"/></g>' +
-      '<rect x="15" y="76" width="70" height="14" rx="3" fill="#6E4A2C"' + S + '/>' +
-      '<path d="M22 83h56" stroke="#9A6C43" stroke-width="2" stroke-dasharray="4 3"/>' +
-      '<path d="M8 78l5-3M92 78l-5-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>' +
-      '<path d="M25 42h50v34H25z" fill="#D9A066"' + S + '/>' +
-      '<path d="M25 42l7-11h36l7 11z" fill="#EAB97F"' + S + '/>' +
-      '<path d="M50 31v45" stroke="#F4E6C8" stroke-width="7"/><path d="M50 31v45" fill="none" stroke="' + O + '" stroke-width="1" opacity=".3"/>' +
-      '<rect x="57" y="58" width="13" height="9" rx="1.5" fill="#fff" stroke="' + O + '" stroke-width="2"/>' +
-      '<path d="M59.5 61h8M59.5 64h5" stroke="' + O + '" stroke-width="1.3"/>' +
-      '<path d="M25 42h50v34H25z" fill="none"' + S + '/>'),
-
-    // A heap of play buttons.
-    "Streamheap": wrap("sh", "#4B2C80", (function () {
-      var t = [[12, 66, "#FF5C8A", -4], [37, 67, "#FFC94A", 2], [62, 66, "#4FD1C5", 5], [24, 45, "#7CB8FF", -3], [50, 45, "#FF8A4C", 4], [37, 24, "#B88CFF", -6]];
-      return '<ellipse cx="50" cy="90" rx="40" ry="4" fill="#000" opacity=".2"/>' + t.map(function (a) {
-        var x = a[0], y = a[1];
-        return '<g transform="rotate(' + a[3] + " " + (x + 13) + " " + (y + 10) + ')"><rect x="' + x + '" y="' + y + '" width="26" height="20" rx="5" fill="' + a[2] + '"' + S + '/>' +
-          '<path d="M' + (x + 10) + " " + (y + 5) + "l8.5 5-8.5 5z" + '" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></g>';
-      }).join("");
-    })()),
-
-    // A mug with a washing-machine door, steaming in a spin cycle.
-    "Spin Cycle Coffee": wrap("sc", "#1E6C66",
-      '<path d="M46 38c-9-3-8-15 1-15s11 9 5 13-11-1-7-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>' +
-      '<path d="M66 52c13 0 13 23 0 23" fill="none" stroke="' + O + '" stroke-width="11" stroke-linecap="round"/>' +
-      '<path d="M66 52c13 0 13 23 0 23" fill="none" stroke="#F6EFE4" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<rect x="22" y="42" width="48" height="44" rx="9" fill="#F6EFE4"' + S + '/>' +
-      '<path d="M22 51h48" stroke="' + O + '" stroke-width="2"/><circle cx="29" cy="46.5" r="1.8" fill="' + O + '"/><circle cx="35" cy="46.5" r="1.8" fill="' + O + '"/>' +
-      '<rect x="56" y="45" width="9" height="3" rx="1.5" fill="#7FD1C7"/>' +
-      '<circle cx="46" cy="68" r="14" fill="#AEB5C1" stroke="' + O + '" stroke-width="2.5"/><circle cx="46" cy="68" r="10" fill="#5A3420"/>' +
-      '<path d="M46 68c0-3 4-3 4 0s-4 6-7 3-1-9 5-8" fill="none" stroke="#D29A62" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M39 63a8 8 0 0 1 5-3" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
-      '<ellipse cx="46" cy="90" rx="28" ry="3" fill="#000" opacity=".2"/>'),
-
-    // A turnip that is also a little house, its leaves growing out of the chimney.
-    "Turnip Town Grocery": wrap("tt", "#46A15B",
-      '<path d="M64 24c-6-8-4-16 2-18 2 7 0 13-2 18zM64 24c2-9 9-14 15-12-3 7-9 11-15 12zM64 24c-6-4-14-3-17 1 6 4 12 3 17-1z" fill="#7ED37F"' + S + ' stroke-width="2.4"/>' +
-      '<clipPath id="ttC"><path d="M50 38c18 0 27 14 25 28-2 13-14 19-25 26-11-7-23-13-25-26-2-14 7-28 25-28z"/></clipPath>' +
-      '<path d="M50 38c18 0 27 14 25 28-2 13-14 19-25 26-11-7-23-13-25-26-2-14 7-28 25-28z" fill="#F6F1F8"/>' +
-      '<g clip-path="url(#ttC)"><path d="M20 30h60v28c-14 6-46 6-60 0z" fill="#9C4FBA"/><path d="M64 46c6 4 9 11 8 18" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></g>' +
-      '<path d="M50 38c18 0 27 14 25 28-2 13-14 19-25 26-11-7-23-13-25-26-2-14 7-28 25-28z" fill="none"' + S + '/>' +
-      '<path d="M50 92q3 5-1 8" fill="none" stroke="' + O + '" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<rect x="60" y="22" width="9" height="16" fill="#D9493B"' + S + ' stroke-width="2.6"/>' +
-      '<path d="M18 48 50 22l32 26z" fill="#D9493B"' + S + '/><path d="M26 44h48" stroke="#A9342A" stroke-width="2"/>' +
-      '<path d="M45 86V75a5 5 0 0 1 10 0v11" fill="#6B3E2A" stroke="' + O + '" stroke-width="2.4"/>' +
-      '<rect x="57" y="60" width="9" height="9" rx="1.5" fill="#FFD66B" stroke="' + O + '" stroke-width="2.2"/>' +
-      '<rect x="33" y="60" width="9" height="9" rx="1.5" fill="#FFD66B" stroke="' + O + '" stroke-width="2.2"/>'),
-
-    // A cave mouth with a glowing chip inside.
-    "Gadget Grotto": wrap("gg", "#22303F",
-      '<radialGradient id="ggG"><stop offset="0" stop-color="#5FFFF0" stop-opacity=".85"/><stop offset="1" stop-color="#5FFFF0" stop-opacity="0"/></radialGradient>' +
-      '<path d="M6 94C8 50 27 20 50 20s42 30 44 74z" fill="#6F7786"' + S + '/>' +
-      '<path d="M22 34c4-4 8-6 12-7M70 30c4 3 7 7 9 11M14 70c1-6 2-10 4-14M84 62c1 4 2 8 2 12" fill="none" stroke="#9AA2B0" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M23 94c2-30 14-48 27-48s25 18 27 48z" fill="#0D131B"' + S + '/>' +
-      '<path d="M36 55l3 8 3-11zM55 49l3 9 3-6z" fill="#6F7786" stroke="' + O + '" stroke-width="2"/>' +
-      '<circle cx="50" cy="76" r="24" fill="url(#ggG)"/>' +
-      '<g stroke="#2BE3D0" stroke-width="2.4" stroke-linecap="round"><path d="M44 63v-4M50 63v-4M56 63v-4M44 89v-4M50 89v-4M56 89v-4M37 70h-4M37 76h-4M37 82h-4M63 70h4M63 76h4M63 82h4"/></g>' +
-      '<rect x="37" y="63" width="26" height="22" rx="3.5" fill="#20C9B8" stroke="#0D131B" stroke-width="2"/>' +
-      '<rect x="44" y="69" width="12" height="10" rx="1.5" fill="#0D6F66"/><path d="M46 74h8" stroke="#7FFFF2" stroke-width="1.6"/>'),
-
-    // A fuel nozzle dripping into a bag of chips.
-    "Gas-n-Snack": wrap("gs", "#F2B52F",
-      '<path d="M100 8C86 2 80 16 74 18" fill="none" stroke="' + O + '" stroke-width="7" stroke-linecap="round"/>' +
-      '<g transform="rotate(-35 66 22)"><rect x="46" y="18.5" width="15" height="6.5" rx="2" fill="#A9B1BF"' + S + ' stroke-width="2.6"/>' +
-      '<rect x="58" y="15" width="23" height="13" rx="3.5" fill="#4D5462"' + S + '/>' +
-      '<path d="M64 28c0 6 4 8 9 8" fill="none" stroke="' + O + '" stroke-width="3" stroke-linecap="round"/></g>' +
-      '<path d="M48 36c-3 4-4 7-1 7.5s3-3.5 1-7.5z" fill="#FF7A1A" stroke="' + O + '" stroke-width="2"/>' +
-      '<path d="M28 50l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 2 41H26z" fill="#E2483C"' + S + '/>' +
-      '<path d="M30 56h40" stroke="#B5332A" stroke-width="2.5"/>' +
-      '<ellipse cx="50" cy="73" rx="15" ry="11" fill="#FFD86E" stroke="' + O + '" stroke-width="2.4"/>' +
-      '<path d="M42 76c2-8 12-10 16-5-3 1-4 5-8 6s-6 0-8-1z" fill="#F29A2E" stroke="' + O + '" stroke-width="1.8" stroke-linejoin="round"/>' +
-      '<path d="M66 60l2 26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>')
+    "Uber Eats": "ubereats", "Sephora": "sephora", "Target": "target", "Waffle House": "wafflehouse", "DoorDash": "doordash",
+    "Netflix": "netflix", "Starbucks": "starbucks", "Kroger": "kroger", "Best Buy": "bestbuy", "7-Eleven": "7eleven"
   };
 
   // ---- maps ----
@@ -270,7 +135,7 @@
   }
 
   window.FlowArt = {
-    logo: function (shop) { return LOGOS[shop] || null; },
+    logo: function (shop) { return LOGOS[shop] ? '<img src="/img/brands/' + LOGOS[shop] + '.jpg" width="360" height="360" alt="" decoding="async">' : null; },
     map: map,
     shops: Object.keys(LOGOS)
   };

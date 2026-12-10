@@ -1,32 +1,32 @@
 // "The deck": ten of the app's sort cards in a Cover Flow. The cards are drawn from CARDS below (real text, no images).
 // Roast lines are copied exactly from the app's Ledger/Data/Shame.swift (Chill / Default only, never Unhinged), with the
-// placeholders filled as the app fills them ({amount} drops ".00" on a whole amount). Shop names are made up.
+// placeholders filled as the app fills them ({amount} drops ".00" on a whole amount). The shops are real ones, with their own logos (flow-art.js); the charges are made up.
 (function () {
   "use strict";
 
   // cat: the app's category (colour + symbol); line: the roast; quip: the washer answering back after a "clean" call.
   var CARDS = [
-    { shop: "Noodle Courier", amount: "$38.47", cat: "food", when: "Today 11:48 PM", acct: "Blue Cash ··1004", verdict: "dirty",
+    { shop: "Uber Eats", amount: "$38.47", cat: "food", when: "Today 8:48 PM", acct: "Blue Cash ··1004", verdict: "dirty",
       line: "$38.47. A fee to order, a fee to deliver, a tip, and the fries still arrived sad." },
-    { shop: "Couch Potato Gym", amount: "$30.00", cat: "care", when: "Tuesday", acct: "Blue Cash ··1004", verdict: "clean",
-      line: "Personal care: $30. You do look nice. The balance doesn't." },
-    { shop: "Clickety Mart", amount: "$43.99", cat: "shop", when: "Yesterday", acct: "Travel Rewards ··7730", verdict: "dirty",
-      line: "$43.99 at Clickety Mart. It was in the cart for nine seconds." },
-    { shop: "Midnight Waffle Co", amount: "$16.85", cat: "food", when: "Saturday 1:12 AM", acct: "Blue Cash ··1004", verdict: "dirty",
-      line: "Midnight Waffle Co at 1:12 AM. Was anyone else awake to stop you?" },
-    { shop: "Porch Drop", amount: "$31.20", cat: "food", when: "Sunday", acct: "Blue Cash ··1004", verdict: "clean",
+    { shop: "Starbucks", amount: "$6.75", cat: "food", when: "Today 8:05 AM", acct: "Blue Cash ··1004", verdict: "dirty",
+      line: "9th Starbucks this month, $61.40 total. A kettle costs less than that." },
+    { shop: "Target", amount: "$43.99", cat: "shop", when: "Yesterday", acct: "Travel Rewards ··7730", verdict: "dirty",
+      line: "Target. Went in for one thing, left with $43.99 of 'we needed that'." },
+    { shop: "Waffle House", amount: "$16.85", cat: "food", when: "Saturday 1:12 AM", acct: "Blue Cash ··1004", verdict: "dirty",
+      line: "Waffle House at 1:12 AM. Nothing was decided well at this hour." },
+    { shop: "DoorDash", amount: "$31.20", cat: "food", when: "Sunday", acct: "Blue Cash ··1004", verdict: "clean",
       line: "4th delivery this month, $112.60 total. That's a grocery run, delivered in pieces.",
       quip: "Sure. And the couch was a business expense." },
-    { shop: "Streamheap", amount: "$15.49", cat: "fun", when: "Nov 19", acct: "Travel Rewards ··7730", verdict: "dirty",
-      line: "Streamheap again. Cancel one. Just one." },
-    { shop: "Spin Cycle Coffee", amount: "$6.75", cat: "food", when: "Today 8:05 AM", acct: "Blue Cash ··1004", verdict: "dirty",
-      line: "Spin Cycle Coffee for the 9th time. At this point it's a relationship." },
-    { shop: "Turnip Town Grocery", amount: "$86.52", cat: "food", when: "Monday", acct: "Everyday Checking ··4471", verdict: "clean",
-      line: "Turnip Town Grocery, $86.52. Groceries. The washer approves, as long as you cook them." },
-    { shop: "Gadget Grotto", amount: "$249.00", cat: "shop", when: "Friday", acct: "Blue Cash ··1004", verdict: "dirty",
+    { shop: "Netflix", amount: "$15.49", cat: "fun", when: "Nov 19", acct: "Travel Rewards ··7730", verdict: "dirty",
+      line: "Netflix again. Cancel one. Just one." },
+    { shop: "Sephora", amount: "$64.00", cat: "care", when: "Tuesday", acct: "Blue Cash ··1004", verdict: "clean",
+      line: "Sephora, $64. You look great. The balance looks tired." },
+    { shop: "Kroger", amount: "$86.52", cat: "food", when: "Monday", acct: "Everyday Checking ··4471", verdict: "clean",
+      line: "Kroger, $86.52. Groceries. The washer approves, as long as you cook them." },
+    { shop: "Best Buy", amount: "$249.00", cat: "shop", when: "Friday", acct: "Blue Cash ··1004", verdict: "dirty",
       line: "A $249 charge. Retirement just felt a draft." },
-    { shop: "Gas-n-Snack", amount: "$9.64", cat: "shop", when: "Thursday 10:31 PM", acct: "Blue Cash ··1004", verdict: "dirty",
-      line: "5th Gas-n-Snack stop this month, $48.20. Snacks, at airport prices, without the airport." }
+    { shop: "7-Eleven", amount: "$9.64", cat: "shop", when: "Thursday 10:31 PM", acct: "Blue Cash ··1004", verdict: "dirty",
+      line: "5th 7-Eleven stop this month, $48.20. Snacks, at airport prices, without the airport." }
   ];
 
   // SpendingPalette (dark) and CategoryStyle's names; the symbols are drawn after the SF Symbols the app uses.
@@ -56,7 +56,7 @@
   var track = root.querySelector(".flow-track");
   var n = CARDS.length;
 
-  var art = window.FlowArt || null; // flow-art.js: made-up logos and maps (optional; without it the monogram tiles stay)
+  var art = window.FlowArt || null; // flow-art.js: the shops' logos and made-up maps (optional; without it the monogram tiles stay)
   var els = CARDS.map(function (c, i) {
     var k = CATS[c.cat];
     var logo = art && art.logo(c.shop);
