@@ -59,7 +59,6 @@
 
   var STATES = { signed_up: 'Joined', trial: 'Free trial', subscribed: 'Subscribed', counted: 'Subscribed', lapsed: 'Cancelled' };
   function money(cents) { return '$' + (cents / 100).toLocaleString('en-US'); }
-  function day(iso) { return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
 
   function draw(me) {
     $('out').hidden = true; $('in').hidden = $('account').hidden = false;
@@ -80,7 +79,6 @@
         : p.state === 'submitted' ? 'Claimed. We\'ll email you about your ' + amount + '.'
         : p.state === 'paid' ? amount + ' paid. Thank you.'
         : left + ' more to ' + amount + (p.paid_times ? '. Paid so far: ' + money(p.amount_cents * p.paid_times) + '.' : '.');
-      if (p.last_day) $('ends').textContent = 'Claims are open through ' + day(p.last_day) + '.';
     }
     $('stats').textContent = '';
     [['Joined with your link', t.joined], ['On a free trial', t.in_trial], ['Subscribed now', t.paying + t.waiting], ['Cancelled', t.left]].forEach(function (s) {
