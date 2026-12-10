@@ -53,12 +53,12 @@ p { color: var(--soft); margin: 0 0 1rem; }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 1rem; }
 .door { position: relative; display: block; min-height: 17rem; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); color: #fff; text-decoration: none; isolation: isolate; }
 .door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
-.door.money img { object-position: 50% 29%; } .door.lane img { object-position: 50% 33%; }
+/* scaled past the Cashflow tile's own edges and title */ .door.money img { object-position: 50% 32%; transform: scale(1.12); } .door.lane img { object-position: 50% 33%; }
 .door::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,12,30,.94) 8%, rgba(12,12,30,.62) 48%, rgba(12,12,30,.12)); }
 .door div { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; }
 .door b { display: block; font-size: clamp(1.2rem, 3.4vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; }
 .door span { color: var(--soft); font-size: 15px; }
-@media (hover: hover) { .door:hover img { transform: scale(1.03); } }
+@media (hover: hover) { .door:hover img { transform: scale(1.03); } .door.money:hover img { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .door img { transition: none; } }
 .half { padding: 2.6rem 0 1rem; }
 .half.lane { --accent: var(--amber); }
@@ -123,7 +123,7 @@ footer a { color: inherit; }
 }
 @media (max-width: 640px) {
   .hub-head { padding-top: 2.2rem; }
-  .doors { gap: .7rem; } .door { min-height: 12rem; } .door.money img, .door.lane img { object-position: 50% 24%; } .door div { left: .9rem; right: .9rem; bottom: .8rem; } .door span { font-size: 14px; }
+  .doors { gap: .7rem; } .door { min-height: 12rem; } .door.money img { object-position: 50% 37%; } .door.lane img { object-position: 50% 24%; } .door div { left: .9rem; right: .9rem; bottom: .8rem; } .door span { font-size: 14px; }
   .topics { grid-template-columns: 1fr; gap: .55rem; }
   .topic, .topic.plain { grid-template-columns: minmax(0, 1fr); }
   .topic aside { position: static; margin: 1.8rem auto 0; width: min(250px, 70vw); grid-row: 2; }
