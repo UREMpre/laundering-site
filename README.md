@@ -36,9 +36,22 @@ each shape is listed at the top of `washer.js`. It makes no network request and 
 Duo's camera column, a phone on its side); text stays inside `max(1.25rem, env(safe-area-inset-*))` gutters. The
 screenshot row runs to the screen's edges with its ends faded out, its first picture lined up with the text.
 
+## The question page (`verdict.html`, `verdict.js`)
+
+"Clean or dirty?" for a friend without the app: `laundering.app/verdict#v=1&i=...&s=...`, the link inside the app's Messages
+bubble. The question is after the `#`, which a browser never sends, so neither this site nor any log sees the shop.
+
+- `verdict.js` reads it as strictly as the app does (Ledger, `TownKit/Verdict/VerdictAsk.swift`): known keys once each, every
+  value held to its characters and length. Anything else shows the question with no detail. What is read reaches the page
+  through `textContent` only. It makes no request and stores nothing; a vote here changes the page and goes nowhere.
+- A format change goes into both files in the same piece of work, with a new `v`. A newer `v` says "Update to vote".
+- `node tools/verdict_test.js` checks the reader against the app's own list of bad links.
+- `img/verdict-{ask,dirty,clean}.jpg` are the app's stills (`TownKit/Verdict/Art`), `img/verdict-card.jpg` the preview card.
+- `hit.js` counts the visit as `verdict`, without the part after the `#`.
+
 ## The header bar (`header.css`, `header.js`, `tools/header.py`)
 
-One bar on every page but the hand-over ones (get, join, friend, r, u, links). Its links live in `tools/header.py`: change them
+One bar on every page but the hand-over ones (get, join, friend, r, u, links, verdict). Its links live in `tools/header.py`: change them
 there and run `python3 tools/header.py`, which stamps the markup into each page (safe to run again). A new wiki topic gets
 it the same way; any other new page is added to `PAGES` first.
 
