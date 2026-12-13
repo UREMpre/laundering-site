@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#150d2c">
   <title>You're invited to Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
@@ -20,58 +21,42 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A washing machine with banknotes flying in, and a cat sitting beside it">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    body { font: 17px -apple-system, system-ui, sans-serif; margin: 0; display: grid; place-items: center; min-height: 100vh; background: #f5f5f7; color: #1d1d1f; }
-    main { box-sizing: border-box; width: 100%; max-width: 24rem; padding: 2rem 1.25rem; text-align: center; }
-    a.button { display: block; margin-top: 0.8rem; padding: 0.8rem 1.4rem; border-radius: 999px; background: #1d1d1f; color: #fff; text-decoration: none; font-weight: 600; }
-    a.button.second { background: #e8e8ed; color: #1d1d1f; }
-    .name { font-weight: 800; }
-    ol { text-align: left; padding-left: 1.3rem; }
-    p.small { font-size: 14px; color: #6e6e73; }
-    p.gift { margin: 0.35rem 0; }
-    p.punch { margin: 0.5rem 0 1.1rem; line-height: 1.15; }
-    p.punch .lead { display: block; font-size: 21px; font-weight: 700; }
-    p.punch .cat { --ink: #047857; --hot: #34d399; position: relative; display: inline-block; margin-top: 0.2rem; white-space: nowrap; font: 800 clamp(25px, 8.4vw, 33px)/1.15 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; color: var(--ink); }
-    p.punch .cat canvas { position: absolute; left: -6px; top: -6px; pointer-events: none; }
-    @media (prefers-reduced-motion: no-preference) {
-      p.punch .cat { animation: cat-in 0.9s 0.5s linear both; }
-      @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-        p.punch .cat { background: linear-gradient(100deg, var(--ink) 40%, var(--hot) 50%, var(--ink) 60%) 100% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: cat-in 0.9s 0.5s linear both, cat-shine 6s 0.05s linear infinite; }
-      }
-      p.punch .cat.hdr { animation: none; background: none; -webkit-text-fill-color: currentColor; }
-    }
-    @keyframes cat-in { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
-    @keyframes cat-shine { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
-    .art { position: relative; width: min(320px, 100vw); aspect-ratio: 320 / 232; left: 50%; translate: -50% 0; margin-bottom: 0.2rem; }
-    .art::before { content: ""; position: absolute; inset: 4% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(52, 211, 153, 0.20), rgba(167, 139, 250, 0.10) 65%, transparent); }
-    .art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    @media (prefers-color-scheme: dark) {
-      body { background: #1c1c1e; color: #f5f5f7; }
-      a.button { background: #f5f5f7; color: #1d1d1f; }
-      a.button.second { background: #3a3a3c; color: #f5f5f7; }
-      p.small { color: #a1a1a6; }
-      p.punch .cat { --ink: #34d399; --hot: #ecfdf5; }
-      .art::before { background: radial-gradient(closest-side, rgba(52, 211, 153, 0.16), rgba(167, 139, 250, 0.10) 65%, transparent); }
-    }
-  </style>
+  <link rel="stylesheet" href="/invite.css">
 </head>
 <body>
   <main>
+    <a class="brand" href="/"><img src="/icon-192.png" alt="" width="22" height="22">Money Laundering</a>
     <div class="art"><canvas id="washer" width="640" height="464" role="img" aria-label="A washing machine with banknotes flying in, and a cat sitting beside it"></canvas></div>
     <h1><span class="name" id="who">A friend</span> invited you to Money Laundering</h1>
     <p class="punch"><span class="lead">Launder your money. Legally.</span><span class="cat" id="punch">Do it for the cat.</span></p>
-    <p class="gift"><b>You get something too:</b> a party hat for Mouse, rose gold money and 500 Suds.</p>
-    <p class="gift">The first 1,000 also get a numbered rose gold washer, while they last.</p>
-    <p class="small">This is <span id="whose">a friend's</span> referral link: they get credit if you subscribe. It doesn't make you friends, and nobody sees anyone's money.</p>
+    <div class="gifts glass">
+      <p class="title">You get something too</p>
+      <p>A party hat for Mouse, rose gold money and 500 Suds.</p>
+      <p>The first 1,000 also get a numbered rose gold washer, while they last.</p>
+      <p class="small note">This is <span id="whose">a friend's</span> referral link: they get credit if you subscribe. It doesn't make you friends, and nobody sees anyone's money.</p>
+    </div>
     <ol>
       <li>Tap <b>Copy invite &amp; get the app</b>.</li>
       <li>In the app, tap <b>Paste</b> on the invite card.</li>
     </ol>
-    <a class="button" id="get" href="https://apps.apple.com/app/id6831441351">Copy invite &amp; get the app</a>
-    <a class="button second" id="open" href="#">I have the app</a>
-    <p class="small" id="copied" hidden>Invite copied.</p>
+    <a class="get" id="get" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=invite&amp;mt=8">Copy invite &amp; get the app</a>
+    <a class="again" id="open" href="#">I have the app</a>
+    <p id="copied" hidden>Invite copied.</p>
     <p class="small">Nothing from this link is sent to this website: the username stays in the part after the <code>#</code>, and the copied invite stays on your phone.</p>
   </main>
+  <div class="more">
+    <div class="shots" aria-label="Screenshots of the app" tabindex="0">
+      <img src="/img/verdict-shots/02.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="The sorting deck: swipe every charge. Clean or dirty?">
+      <img src="/img/verdict-shots/05.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Friends: friends see what you called dirty.">
+      <img src="/img/verdict-shots/04.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Share cards: share the damage.">
+      <img src="/img/verdict-shots/01.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Today: know what you can spend today.">
+      <img src="/img/verdict-shots/03.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="The calendar: see your balance before it happens.">
+      <img src="/img/verdict-shots/06.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Lint Lane: and a whole town back there.">
+      <img src="/img/verdict-shots/09.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Mouse's house: do it for the cat.">
+      <img src="/img/verdict-shots/08.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="The fish book: 150 fish, every one on a plate.">
+    </div>
+    <p class="foot col"><a href="/privacy">Privacy</a></p>
+  </div>
   <script>
     var name = '';
     try { name = decodeURIComponent(location.hash.slice(1)); } catch (e) { name = ''; }
