@@ -116,6 +116,7 @@
   var sent = 0;          // the latest POST's number: an older answer arriving late is dropped
   var pending = false;   // a vote is on its way: a tally read meanwhile would be stale
   var memoryVoter = null;
+  var inviter = null;    // the asker's username, when the server gives one with the tally (Dec 13): copied on Get the app
 
   function voter() {
     var ok = /^[a-km-np-z2-9]{6}$/, id = null;
@@ -131,6 +132,11 @@
     return id;
   }
 
+  function inviterFrom(body) {                    // "from": the asker's username, or null (letters, digits, _ only)
+    var f = body && typeof body === 'object' ? body.from : null;
+    return typeof f === 'string' && /^[A-Za-z0-9_]{2,32}$/.test(f) ? f : null;
+  }
+
   function tallyFrom(body) {                      // {d, c} as the contract gives it, or null
     var n = function (x) { return typeof x === 'number' && x >= 0 && x <= 100000 && Math.floor(x) === x; };
     return body && typeof body === 'object' && n(body.d) && n(body.c) ? { d: body.d, c: body.c } : null;
@@ -144,7 +150,8 @@
     if (stop) options.signal = stop.signal;
     if (body) { options.headers = { 'Content-Type': 'text/plain' }; options.body = JSON.stringify(body); }   // text/plain: no preflight
     return fetch(API + path, options).then(function (r) {
-      return r.json().then(tallyFrom, function () { return null; }).then(function (t) { return { status: r.status, tally: t }; });
+      return r.json().then(function (b) { return { t: tallyFrom(b), f: inviterFrom(b) }; }, function () { return { t: null, f: null }; })
+        .then(function (x) { return { status: r.status, tally: x.t, from: x.f }; });
     }).catch(function () { return null; }).then(function (got) { clearTimeout(timer); return got; });
   }
 
@@ -153,7 +160,7 @@
     var id = ask.id;
     call('/v1/verdict/tally/' + id, null).then(function (got) {
       if (!ask || ask.id !== id) return;
-      if (got && got.status === 200 && got.tally) { server = 'ok'; if (!pending) web = got.tally; draw(); }
+      if (got && got.status === 200 && got.tally) { server = 'ok'; if (!pending) web = got.tally; inviter = got.from || inviter; draw(); }
       else if (got && got.status === 404) { server = 'off'; draw(); }
     });
   }
@@ -274,7 +281,7 @@
   function show() {
     var got = read(location.hash.slice(1));
     ask = typeof got === 'object' ? got : null;
-    mine = null; line = null; web = null; counted = false; server = 'unknown'; sent += 1; pending = false;
+    mine = null; line = null; web = null; counted = false; server = 'unknown'; sent += 1; pending = false; inviter = null;
     face('ask');
     $('file').classList.remove('slam');
     $('buttons').hidden = got === 'newer';
@@ -289,6 +296,21 @@
     if (got === 'newer') { $('verdict').hidden = false; $('tally').hidden = true; $('lines').hidden = true; after('Update to vote', 'This question came from a newer version of the app.'); }
     loadTally();
   }
+
+  // Get the app: with the asker's username known, their invite is copied first, the same line their /r# link copies, so the
+  // app's invite card pastes it and whoever joins counts for them (Data/InvitePaste.swift reads this exact line). Nothing
+  // is sent anywhere by this; without a name or a clipboard it is a plain link to the App Store.
+  Array.prototype.forEach.call(document.querySelectorAll('a.get, a.again'), function (link) {
+    link.addEventListener('click', function (event) {
+      if (!inviter || !navigator.clipboard || !navigator.clipboard.writeText) return;
+      event.preventDefault();
+      var done = false, go = function () { if (!done) { done = true; location.href = link.href; } };
+      navigator.clipboard.writeText('Money Laundering referral link: invite from @' + inviter).then(function () {
+        $('copied').hidden = false; setTimeout(go, 600);
+      }, go);
+      setTimeout(go, 1600);
+    });
+  });
 
   $('dirty').addEventListener('click', function () { vote('dirty'); });
   $('clean').addEventListener('click', function () { vote('clean'); });
