@@ -53,6 +53,9 @@ its dusk colours and amber accent.
 - A new topic: copy a page, then add it to `wiki.html`, `sitemap.xml` and `llms.txt`.
 - Visits to topic pages are counted under two names, `wiki-money` and `wiki-town` (`window.hitPage`), because the counter
   keeps 80 page names a day and the ad links use some of them.
-- A release: add an `<article class="post">` at the top of `updates.html`, only once the version is out, and refresh the
-  "New in" section and `softwareVersion` in `index.html`.
+- A release: add an `<article class="post">` at the top of `updates.html` once the version is out, and refresh the
+  "New in" section and `softwareVersion` in `index.html`. A version that is not out yet may go up early (the founder did this for
+  4.0): tag it `<span class="tag soon">Coming soon</span>` in place of "Newest", leave its date off, and put the same tag on every wiki
+  page, section and hub link that describes something new in it (`.tag.soon` in `wiki.css`). When it ships, the post's tag
+  becomes "Newest" and the date goes in, the tags come off the wiki, and `index.html` is refreshed.
 - Every fact comes from the app's code (`Ledger`). Hidden things are hinted at, not given away.
