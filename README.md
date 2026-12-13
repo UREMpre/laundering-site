@@ -39,14 +39,40 @@ screenshot row runs to the screen's edges with its ends faded out, its first pic
 ## The question page (`verdict.html`, `verdict.js`)
 
 "Clean or dirty?" for a friend without the app: `laundering.app/verdict#v=1&i=...&s=...`, the link inside the app's Messages
-bubble. The question is after the `#`, which a browser never sends, so neither this site nor any log sees the shop.
+bubble (and what a social post links to). The question is after the `#`, which a browser never sends, so neither this site
+nor any log sees the shop.
 
-- `verdict.js` reads it as strictly as the app does (Ledger, `TownKit/Verdict/VerdictAsk.swift`): known keys once each, every
-  value held to its characters and length. Anything else shows the question with no detail. What is read reaches the page
-  through `textContent` only. It makes no request and stores nothing; a vote here changes the page and goes nowhere.
+- Top to bottom: the charge card (the app's stills, the words laid over them), Dirty / Clean, then after a vote the stamp,
+  a line, the tally bar and "Add a line"; then Get the app, a swipeable row of App Store screenshots, and "Your turn."
+- `verdict.js` reads the link as strictly as the app does (Ledger, `TownKit/Verdict/VerdictAsk.swift`): known keys once each,
+  every value held to its characters and length. Anything else shows the question with no detail. What is read reaches the
+  page through `textContent` only.
+- **Votes go to the server** (`laundering-api`, routes `GET /v1/verdict/tally/<i>` and `POST /v1/verdict/votes`, behind the
+  server's `VERDICT_WEB_ENABLED` switch). The page sends ONLY the question's random id `i`, a random voter id the browser
+  made up (6 characters, `localStorage` key `verdictVoter`, the same for every question), the call (`d` / `c`) and the
+  number of the line picked (0 to 4, or null). Never the shop, count, amount or the Messages votes. The POST body is
+  `text/plain` JSON, so there is no preflight. A later vote from the same browser replaces the earlier one.
+- The tally shown = the Messages votes in the link (`w`) + the server's web votes. Before a vote the page only says how
+  many are in ("8 votes in. Yours?"); the split shows after.
+- **Fallback**: when the server says 404 (switch off, or a question an older app never registered), cannot be reached or
+  answers anything unexpected, the page behaves as it did before there was a server: the vote changes the page and it says
+  "Text it back to them." No error is shown. (The browser's own console still logs the failed request.)
+- The lines under "Add a line" are the app's `VerdictLine` lists, same words and order: only the number travels. Never
+  reorder or remove one; add at the end, in the app and in `LINES` in `verdict.js` together.
 - A format change goes into both files in the same piece of work, with a new `v`. A newer `v` says "Update to vote".
-- `node tools/verdict_test.js` checks the reader against the app's own list of bad links.
-- `img/verdict-{ask,dirty,clean}.jpg` are the app's stills (`TownKit/Verdict/Art`), `img/verdict-card.jpg` the preview card.
+- **Testing against a mock**: served from `localhost` / `127.0.0.1` only, `?api=http://127.0.0.1:PORT` (before the `#`)
+  points the two requests at a local server: `python3 -m http.server 8765 --bind 127.0.0.1`, then
+  `http://127.0.0.1:8765/verdict.html?api=http://127.0.0.1:8766#v=1&i=k3x9qzt4mb&s=Starbucks&n=3&a=1420USD&w=7pq2mx1d0,x4t9aa1c`.
+  On any other host the override is ignored.
+- `node tools/verdict_test.js` checks the reader against the app's own list of bad links. Without node, JavaScriptCore's
+  shell runs it with a five-line shim (`module`, `require`, `console`, `process`, then `load` both files):
+  `/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc`.
+- `img/verdict-{ask,dirty,clean}.jpg` are the app's stills (`TownKit/Verdict/Art`), `img/verdict-card.jpg` the preview card
+  (the same for every question: the link's data never reaches a server). `img/verdict-shots/NN.jpg` are the App Store
+  screenshots (`Ledger/store/screenshots-v4/NN.png`, 660 px wide JPEG, each under 200 KB:
+  `sips -s format jpeg -s formatOptions 80 --resampleWidth 660`, lower quality for the busy ones), lazy-loaded.
+- With `prefers-reduced-motion: reduce` nothing slams, rattles or fades.
+- The App Store links carry the campaign `ct=verdict`.
 - `hit.js` counts the visit as `verdict`, without the part after the `#`.
 
 ## The header bar (`header.css`, `header.js`, `tools/header.py`)

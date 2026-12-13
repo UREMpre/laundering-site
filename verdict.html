@@ -15,50 +15,140 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Money Laundering">
-  <meta property="og:title" content="Clean or dirty?">
-  <meta property="og:description" content="A friend wants a verdict on a charge.">
+  <meta property="og:title" content="Clean or dirty? You're the jury.">
+  <meta property="og:description" content="A friend put a charge on trial. One tap to rule.">
   <meta property="og:image" content="https://laundering.app/img/verdict-card.jpg">
   <meta property="og:image:width" content="900">
   <meta property="og:image:height" content="660">
   <meta property="og:image:alt" content="A washing machine, a cat beside it, and the words: Clean or dirty?">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@LaunderingApp">
+  <meta name="twitter:title" content="Clean or dirty? You're the jury.">
+  <meta name="twitter:description" content="A friend put a charge on trial. One tap to rule.">
+  <meta name="twitter:image" content="https://laundering.app/img/verdict-card.jpg">
+  <meta name="twitter:image:alt" content="A washing machine, a cat beside it, and the words: Clean or dirty?">
+  <meta name="description" content="A friend put a charge on trial. One tap to rule.">
   <link rel="preload" as="image" href="/img/verdict-ask.jpg">
   <style>
+    :root { --dirty: #ff5c54; --clean: #61e699; --lilac: #c7b8ff; --gutter-l: max(1.1rem, env(safe-area-inset-left)); --gutter-r: max(1.1rem, env(safe-area-inset-right)); }
     html { background: #05040c; }
-    body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: linear-gradient(#170f2c, #05040c 70%); color: #fff;
+    body { margin: 0; min-height: 100vh; min-height: 100svh; color: #fff; overflow-x: hidden;
+           background: radial-gradient(120% 60% at 50% -8%, #2a1a55 0%, #150d2c 38%, rgba(5,4,12,0) 72%) no-repeat #05040c;
            font: 17px/1.35 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    main { box-sizing: border-box; width: 100%; max-width: 27rem; padding: max(1.25rem, env(safe-area-inset-top)) max(1.1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.1rem, env(safe-area-inset-left)); }
+    /* The room's light follows the verdict: two washes laid over the purple, faded in by the call. */
+    body::before, body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .6s; }
+    body::before { background: radial-gradient(120% 60% at 50% -8%, #5a1520 0%, #2a0c14 40%, rgba(5,4,12,0) 74%); }
+    body::after { background: radial-gradient(120% 60% at 50% -8%, #0f4a3a 0%, #0a2622 40%, rgba(5,4,12,0) 74%); }
+    body.dirty::before, body.clean::after { opacity: 1; }
+    main, .more { position: relative; z-index: 1; }
+    main { box-sizing: border-box; width: 100%; max-width: 29rem; margin: 0 auto; padding: max(1rem, env(safe-area-inset-top)) var(--gutter-r) 0 var(--gutter-l); }
+    [hidden] { display: none !important; }
+    .small { font-size: 14px; color: rgba(255,255,255,.66); }
+
+    .brand { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 0 0 .9rem; color: rgba(255,255,255,.8); text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+    .brand img { width: 22px; height: 22px; border-radius: 6px; }
+
     /* The case file: the app's own still with the words laid over it, sized by the picture (cqw), so it is the same at any width. */
-    .file { position: relative; container-type: inline-size; aspect-ratio: 360 / 264; border-radius: 22px; overflow: hidden; background: #0b0718; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 18px 40px rgba(0,0,0,.5); }
-    .file img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .25s; }
+    .file { position: relative; container-type: inline-size; aspect-ratio: 360 / 264; border-radius: 24px; overflow: hidden; background: #0b0718;
+            box-shadow: 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.22), 0 24px 60px rgba(0,0,0,.6), 0 0 70px rgba(124,92,255,.18); transition: box-shadow .6s; }
+    .file.dirty { box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 24px 60px rgba(0,0,0,.6), 0 0 80px rgba(255,92,84,.22); }
+    .file.clean { box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 24px 60px rgba(0,0,0,.6), 0 0 80px rgba(97,230,153,.2); }
+    .file img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
     .file img.on { opacity: 1; }
+    .file::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,0) 30%); }
     .words { position: absolute; left: 6.1cqw; top: 5cqw; right: 6.1cqw; }
-    .label { font-size: 2.9cqw; font-weight: 800; letter-spacing: .3em; color: #c7b8ff; line-height: 1.25; }
+    .label { font-size: 2.9cqw; font-weight: 800; letter-spacing: .3em; color: var(--lilac); line-height: 1.25; }
     .store { margin: 0; font-size: 6.1cqw; font-weight: 700; line-height: 7.6cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .file.judged .store { margin-right: 27cqw; }
     .rule { height: 1px; margin: 1.3cqw 0 2.5cqw; background: linear-gradient(90deg, rgba(199,184,255,.6), rgba(199,184,255,.05)); }
     .times { font-size: 3.6cqw; font-weight: 600; color: rgba(255,255,255,.76); line-height: 1.25; }
     .punch { margin: .6cqw 0 0; width: 38cqw; font-size: 8cqw; font-weight: 800; line-height: 1.1; }
+    .quote { margin: 1.2cqw 0 0; width: 34.5cqw; font-size: 3.5cqw; font-weight: 600; font-style: italic; line-height: 1.25; color: rgba(255,255,255,.86); }
     .stamp { position: absolute; right: 5cqw; top: 6.4cqw; padding: .4cqw 2.3cqw; border: .8cqw solid; border-radius: 2cqw; font-size: 5.5cqw; font-weight: 900; letter-spacing: .08em; line-height: 1.25; }
     .file.dirty .label { color: #ff8569; } .file.clean .label { color: #78edb8; }
-    .file.dirty .stamp { color: #ff5c54; transform: rotate(8deg); } .file.clean .stamp { color: #61e699; transform: rotate(-8deg); }
+    .file.dirty .stamp { color: var(--dirty); transform: rotate(8deg); } .file.clean .stamp { color: var(--clean); transform: rotate(-8deg); }
+
+    /* The vote: the stamp comes down, the card takes the hit, the washer rattles. */
+    @keyframes slam-d { 0% { opacity: 0; transform: rotate(-6deg) scale(3.2); } 62% { opacity: 1; transform: rotate(8deg) scale(.92); } 100% { transform: rotate(8deg) scale(1); } }
+    @keyframes slam-c { 0% { opacity: 0; transform: rotate(6deg) scale(3.2); } 62% { opacity: 1; transform: rotate(-8deg) scale(.92); } 100% { transform: rotate(-8deg) scale(1); } }
+    @keyframes thud { 0%, 55% { transform: none; } 66% { transform: translateY(5px) scale(.985); } 82% { transform: translateY(-2px); } 100% { transform: none; } }
+    @keyframes rattle { 0%, 40% { transform: scale(1.05); } 50% { transform: scale(1.05) translate(-1.1cqw, .3cqw) rotate(-.6deg); } 60% { transform: scale(1.05) translate(1cqw, -.3cqw) rotate(.6deg); }
+                        70% { transform: scale(1.05) translate(-.7cqw, .2cqw) rotate(-.4deg); } 80% { transform: scale(1.05) translate(.5cqw, 0) rotate(.3deg); } 90% { transform: scale(1.04) translate(-.2cqw, 0); } 100% { transform: none; } }
+    .file.slam { animation: thud .46s cubic-bezier(.2,.8,.3,1); }
+    .file.slam.dirty .stamp { animation: slam-d .3s cubic-bezier(.5,0,.9,.5) both; }
+    .file.slam.clean .stamp { animation: slam-c .3s cubic-bezier(.5,0,.9,.5) both; }
+    .file.slam img.on { animation: rattle .8s ease-out; }
+
     .votes { display: flex; gap: .75rem; margin-top: 1rem; }
-    button { flex: 1; min-height: 58px; border-radius: 18px; border: 1.6px solid; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    #dirty { color: #ff5c54; border-color: rgba(255,92,84,.7); background: rgba(255,92,84,.14); }
-    #clean { color: #61e699; border-color: rgba(97,230,153,.7); background: rgba(97,230,153,.14); }
-    #dirty[aria-pressed="true"] { color: #000; background: #ff5c54; } #clean[aria-pressed="true"] { color: #000; background: #61e699; }
-    .after { text-align: center; min-height: 3.2rem; margin: 1rem 0 0; }
+    button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .votes button { flex: 1; min-height: 64px; border-radius: 20px; border: 1px solid; font-size: 22px; font-weight: 800; letter-spacing: .01em;
+                    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+                    transition: transform .12s, background .25s, color .25s, opacity .25s; }
+    .votes button:active { transform: scale(.96); }
+    #dirty { color: var(--dirty); border-color: rgba(255,92,84,.6); background: linear-gradient(rgba(255,92,84,.24), rgba(255,92,84,.09)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 30px rgba(255,92,84,.14); }
+    #clean { color: var(--clean); border-color: rgba(97,230,153,.6); background: linear-gradient(rgba(97,230,153,.22), rgba(97,230,153,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 30px rgba(97,230,153,.12); }
+    #dirty[aria-pressed="true"] { color: #1a0403; background: linear-gradient(#ff7a70, #ff4f47); } #clean[aria-pressed="true"] { color: #03190d; background: linear-gradient(#86f0b4, #4fdc8b); }
+    .votes.voted button[aria-pressed="false"] { opacity: .62; }
+
+    .sofar { text-align: center; margin: .9rem 0 0; min-height: 1.3rem; }
+    .after { text-align: center; margin: 1rem 0 0; }
     .after b { display: block; font-size: 20px; }
-    .small { font-size: 14px; color: rgba(255,255,255,.66); }
-    a.get { display: block; margin-top: 1rem; padding: .95rem; border-radius: 999px; background: #fff; color: #000; text-align: center; text-decoration: none; font-weight: 800; }
-    p.what { text-align: center; margin: .8rem 0 0; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #c7b8ff; outline-offset: 3px; }
-    [hidden] { display: none !important; }
-    @media (prefers-reduced-motion: reduce) { .file img { transition: none; } }
+    .after .small { display: block; min-height: 1.2rem; margin-top: .15rem; }
+
+    /* Glass: a lit top edge, a faint fill, whatever is behind it blurred. */
+    .glass { border-radius: 22px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.035));
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 14px 40px rgba(0,0,0,.35); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); }
+    .tally { margin-top: .9rem; padding: .85rem 1rem 1rem; }
+    .tally .row { display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .tally .d { color: var(--dirty); } .tally .c { color: var(--clean); }
+    .bar { display: flex; gap: 3px; height: 12px; margin-top: .55rem; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); }
+    .bar i { display: block; min-width: 0; border-radius: 999px; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1); }
+    .bar .d { background: linear-gradient(90deg, #ff4f47, #ff8a72); box-shadow: 0 0 14px rgba(255,92,84,.6); }
+    .bar .c { background: linear-gradient(90deg, #58e092, #9af5c4); box-shadow: 0 0 14px rgba(97,230,153,.5); }
+
+    .lines { margin-top: .9rem; text-align: center; }
+    .lines .title { font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.6); margin: 0 0 .55rem; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 0 -.4rem; }
+    .chips button { padding: .45rem .8rem; min-height: 42px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.04));
+                    box-shadow: inset 0 1px 0 rgba(255,255,255,.18); font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .12s, background .2s, color .2s; }
+    .chips button:active { transform: scale(.96); }
+    .chips.dirty button[aria-pressed="true"] { background: var(--dirty); border-color: var(--dirty); color: #1a0403; }
+    .chips.clean button[aria-pressed="true"] { background: var(--clean); border-color: var(--clean); color: #03190d; }
+
+    .more { padding: 1.6rem 0 max(1.75rem, env(safe-area-inset-bottom)); }
+    .col { box-sizing: border-box; width: 100%; max-width: 29rem; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+    a.get { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 60px; border-radius: 999px; background: linear-gradient(#fff, #e9e4ff); color: #0b0718; text-decoration: none;
+            font-size: 19px; font-weight: 800; box-shadow: inset 0 -2px 0 rgba(0,0,0,.08), 0 12px 36px rgba(160,140,255,.35), 0 2px 0 rgba(255,255,255,.5); transition: transform .12s; }
+    a.get:active { transform: scale(.97); }
+    a.get svg { width: 20px; height: 20px; margin-top: -3px; }
+    p.what { text-align: center; margin: .75rem 0 0; }
+
+    /* The screenshots: a row that runs to the screen's edges, its first picture lined up with the text. */
+    .shots { --edge-l: max(var(--gutter-l), calc(50vw - 14.5rem + 1.1rem)); --edge-r: max(var(--gutter-r), calc(50vw - 14.5rem + 1.1rem));
+             display: grid; grid-auto-flow: column; grid-auto-columns: min(58vw, 232px); gap: .85rem; margin-top: 1.4rem; padding: .4rem var(--edge-r) 1.6rem var(--edge-l);
+             overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--edge-l); -webkit-overflow-scrolling: touch; }
+    .shots img { display: block; width: 100%; height: auto; border-radius: 26px; scroll-snap-align: start; background: #120c26;
+                 box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 18px 40px rgba(0,0,0,.5); }
+    @media (pointer: coarse) { .shots { scrollbar-width: none; } .shots::-webkit-scrollbar { display: none; } }
+    @media (min-width: 60rem) { .shots { grid-auto-columns: 232px; justify-content: safe center; --edge-l: 2rem; --edge-r: 2rem; } }
+
+    .own { margin-top: .4rem; padding: 1.25rem 1.1rem 1.2rem; text-align: center; }
+    .own h2 { margin: 0; font-size: 24px; font-weight: 800; }
+    .own p { margin: .25rem 0 .95rem; color: rgba(255,255,255,.8); }
+    a.again { display: block; padding: .9rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.06)); color: #fff;
+              text-decoration: none; font-weight: 800; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+    .foot { text-align: center; margin: 1.3rem 0 0; font-size: 13px; color: rgba(255,255,255,.5); }
+    .foot a { color: rgba(255,255,255,.7); }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, body::before, body::after { transition: none !important; animation: none !important; }
+      .shots { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
   <main>
+    <a class="brand" href="/"><img src="/icon-192.png" alt="" width="22" height="22">Money Laundering</a>
     <div class="file" id="file">
       <img id="img-ask" class="on" src="/img/verdict-ask.jpg" alt="">
       <img id="img-dirty" alt=""><img id="img-clean" alt="">
@@ -68,6 +158,7 @@
         <div class="rule"></div>
         <div class="times" id="times" hidden></div>
         <p class="punch" id="punch">Clean or dirty?</p>
+        <p class="quote" id="quote" hidden></p>
       </div>
       <div class="stamp" id="stamp" hidden></div>
     </div>
@@ -75,11 +166,47 @@
       <button type="button" id="dirty" aria-pressed="false">Dirty</button>
       <button type="button" id="clean" aria-pressed="false">Clean</button>
     </div>
-    <p class="after" id="after" aria-live="polite"></p>
-    <a class="get" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=site-verdict&amp;mt=8">Get the app</a>
-    <p class="what small">Money Laundering. It judges your spending.</p>
+    <p class="sofar small" id="sofar"></p>
+    <div id="verdict" hidden>
+      <p class="after" id="after" aria-live="polite"></p>
+      <div class="tally glass" id="tally" hidden>
+        <div class="row"><span class="d" id="tally-d"></span><span class="c" id="tally-c"></span></div>
+        <div class="bar" id="bar" role="img"><i class="d" id="bar-d"></i><i class="c" id="bar-c"></i></div>
+      </div>
+      <div class="lines" id="lines" hidden>
+        <p class="title">Add a line</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
   </main>
-  <noscript><style>#buttons, #after { display: none; }</style></noscript>
+  <div class="more">
+    <div class="col">
+      <a class="get" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=verdict&amp;mt=8">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.75 2.25-4.07 2.35-4.13-1.28-1.87-3.27-2.13-3.98-2.16-1.69-.17-3.3 1-4.16 1-.86 0-2.18-.97-3.59-.95-1.85.03-3.55 1.07-4.5 2.72-1.92 3.33-.49 8.25 1.38 10.95.91 1.32 2 2.8 3.43 2.75 1.38-.06 1.9-.89 3.56-.89 1.66 0 2.13.89 3.59.86 1.48-.03 2.42-1.34 3.32-2.67 1.05-1.53 1.48-3.01 1.5-3.09-.03-.01-2.88-1.1-2.9-4.39zM14.31 4.47c.76-.92 1.27-2.2 1.13-3.47-1.09.04-2.42.73-3.2 1.64-.7.81-1.32 2.11-1.15 3.36 1.22.09 2.46-.62 3.22-1.53z"/></svg>
+        Get the app
+      </a>
+      <p class="what small">Money Laundering. It judges your spending.</p>
+    </div>
+    <div class="shots" aria-label="Screenshots of the app" tabindex="0">
+      <img src="/img/verdict-shots/02.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="The sorting deck: swipe every charge. Clean or dirty?">
+      <img src="/img/verdict-shots/05.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Friends: friends see what you called dirty.">
+      <img src="/img/verdict-shots/04.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Share cards: share the damage.">
+      <img src="/img/verdict-shots/01.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Today: know what you can spend today.">
+      <img src="/img/verdict-shots/03.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="The calendar: see your balance before it happens.">
+      <img src="/img/verdict-shots/06.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Lint Lane: and a whole town back there.">
+      <img src="/img/verdict-shots/09.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Mouse's house: do it for the cat.">
+      <img src="/img/verdict-shots/08.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="The fish book: 150 fish, every one on a plate.">
+    </div>
+    <div class="col">
+      <div class="own glass">
+        <h2>Your turn.</h2>
+        <p>Put your own charge on trial.</p>
+        <a class="again" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=verdict&amp;mt=8">Get Money Laundering</a>
+      </div>
+      <p class="foot">Only your vote is sent. Never the shop or the amount. <a href="/privacy">Privacy</a></p>
+    </div>
+  </div>
+  <noscript><style>#buttons, #sofar, #verdict { display: none; }</style></noscript>
   <script src="verdict.js"></script>
 <script src="hit.js" defer></script>
 </body>
