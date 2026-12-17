@@ -21,6 +21,7 @@ Made by 615 Media Group, LLC. App Store: https://apps.apple.com/app/id6831441351
 - Bank connections (United States): $5.99 a month or $49.99 a year, through Plaid. The app never sees bank passwords.
 
 ## Compared with other budgeting apps
+- The best budget apps of 2026, compared honestly (prices, platforms, privacy labels): https://laundering.app/best-budget-apps
 A budget app for people who want YNAB- or Mint-style tracking with a daily number and something fun to come back to. iPhone only.
 
 ## Privacy
