@@ -102,6 +102,7 @@ ul.notes li::before { content: ""; position: absolute; left: .2rem; top: .62rem;
 .post .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0f1020; background: var(--mint); padding: .15rem .5rem; border-radius: 6px; margin-top: .5rem; }
 .post h2 { font-size: 1.5rem; } .post h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 1.2rem 0 .6rem; }
 .post .intro { color: var(--soft); max-width: 44rem; margin: .5rem 0 0; }
+.post .intro + ul { margin-top: 1rem; }
 .post ul { margin: 0; padding: 0; list-style: none; } .post li { color: var(--soft); padding: 0 0 .6rem; max-width: 44rem; } .post li b { color: #fff; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; align-items: center; }
 .chips a { font-size: 14px; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
