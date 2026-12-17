@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A budget app for Apple Watch, with Home Screen and Lock Screen widgets · Money Laundering</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://laundering.app/apple-watch-budget-app">
+  <meta name="description" content="Money Laundering puts today&#x27;s spending number on your Apple Watch, your watch face, your Home Screen and your Lock Screen. Sort a charge clean or dirty from your wrist or a widget.">
+  <meta name="theme-color" content="#0f1020">
+  <meta name="apple-itunes-app" content="app-id=6831441351">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Money Laundering">
+  <meta property="og:url" content="https://laundering.app/apple-watch-budget-app">
+  <meta property="og:title" content="A budget app for Apple Watch, with Home Screen and Lock Screen widgets">
+  <meta property="og:description" content="Money Laundering puts today&#x27;s spending number on your Apple Watch, your watch face, your Home Screen and your Lock Screen. Sort a charge clean or dirty from your wrist or a widget.">
+  <meta property="og:image" content="https://laundering.app/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://laundering.app/card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "A budget app for Apple Watch, with Home Screen and Lock Screen widgets", "url": "https://laundering.app/apple-watch-budget-app", "dateModified": "2026-12-17"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a budget app for Apple Watch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Money Laundering has a real Apple Watch app: today's spending against your daily max as two rings, and a page to sort the newest charge clean or dirty. Its complications put the same rings, a gauge or the Month meter on your watch face."}}, {"@type": "Question", "name": "What budget widgets are there for iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Money Laundering has four: Cashflow (today and the month as two rings), the Month meter (where the month is heading), the Sort Deck (sort charges right on the Home Screen) and the Mouse clock. Cashflow and the Month meter also go on the Lock Screen."}}, {"@type": "Question", "name": "Do the widgets and watch app cost extra?", "acceptedAnswer": {"@type": "Answer", "text": "No. They come with the app, whether you type your spending in for free or connect a bank."}}]}]}</script>
+  <style>
+    :root { color-scheme: dark; --ink: #f5f5f7; --soft: #d5d6e6; --dim: #9a9cb5; --mint: #5fe0a5; --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.11); }
+    * { box-sizing: border-box; }
+    html { background: radial-gradient(60rem 40rem at 85% -10%, #b4551f 0%, transparent 60%), radial-gradient(50rem 40rem at -10% 40%, #12705f 0%, transparent 60%), radial-gradient(50rem 40rem at 100% 85%, #4a2bb0 0%, transparent 60%), #0f1020; }
+    body { margin: 0; font: 17px/1.6 -apple-system, system-ui, "Segoe UI", sans-serif; color: var(--ink); }
+    main { width: min(44rem, 100%); margin: 0 auto; padding: 3rem max(1.25rem, env(safe-area-inset-right)) 3rem max(1.25rem, env(safe-area-inset-left)); }
+    a { color: var(--mint); }
+    .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); font-weight: 700; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -.02em; margin: .4rem 0 1rem; }
+    h2 { font-size: 1.4rem; margin: 2.2rem 0 .5rem; }
+    p, li { color: var(--soft); }
+    .card { padding: 1.1rem 1.25rem; border-radius: 18px; background: var(--card); border: 1px solid var(--line); margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--dim); font-weight: 600; font-size: 13px; }
+    .button { display: inline-block; padding: .85rem 1.4rem; border-radius: 999px; background: var(--ink); color: #0f1020; font-weight: 700; text-decoration: none; margin: .5rem 0; }
+    .fine { font-size: 14px; color: var(--dim); }
+    .imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .8rem; }
+    .imgs a { display: block; } .imgs img { width: 100%; height: auto; border-radius: 16px; }
+    footer { margin-top: 3rem; font-size: 14px; color: var(--dim); border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    footer a { color: inherit; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin: 1rem 0; }
+    .shots img, .wide img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid var(--line); }
+    .shots figure, .wide figure { margin: 0; }
+    figcaption { font-size: 13px; color: var(--dim); margin-top: .35rem; text-align: center; }
+    .wide { display: grid; grid-template-columns: 1fr; gap: .9rem; margin: 1rem 0; }
+    @media (min-width: 640px) { .wide.two { grid-template-columns: 1fr 1fr; align-items: start; } }
+    ul.tight { padding-left: 1.1rem; } ul.tight li { margin: .35rem 0; }
+    ul.tight b { color: var(--ink); }
+    main details { margin: .5rem 0; padding: .7rem 1rem; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+    main summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    main details p { margin: .6rem 0 .2rem; }
+  </style>
+  <link rel="stylesheet" href="/header.css">
+  <script src="/header.js" defer></script>
+</head>
+<body>
+  <!-- site header: tools/header.py -->
+  <a class="site-skip" href="#main">Skip to the page</a>
+  <nav class="site-top" aria-label="Site"><div class="site-row">
+    <a class="site-home" href="/"><img src="/icon-192.png" width="30" height="30" alt="Money Laundering home"><span aria-hidden="true">Money Laundering</span></a>
+    <a href="/wiki">Wiki</a>
+    <a href="/updates">Updates</a>
+    <a class="site-wide" href="/games">Games</a>
+    <a class="site-wide" href="/private-by-design">Privacy</a>
+    <a class="site-wide" href="/creators">Creators</a>
+    <details class="site-more">
+      <summary>More</summary>
+      <div class="site-menu">
+        <a class="site-narrow" href="/games">Games in iMessage</a>
+        <a class="site-narrow" href="/private-by-design">Private by design</a>
+        <a class="site-narrow" href="/creators">Creators</a>
+        <a href="/budget-app-privacy">Budget app privacy</a>
+        <a href="/diy">Use your own keys</a>
+        <a href="/press">Press</a>
+        <a href="mailto:support@laundering.app">Support</a>
+      </div>
+    </details>
+    <a class="site-get" href="https://apps.apple.com/app/id6831441351">Get</a>
+  </div></nav>
+  <!-- /site header -->
+  <main id="main">
+    <div class="eyebrow">Apple Watch and widgets</div>
+    <h1>Your budget, without opening the app.</h1>
+    <p>Today's number on your wrist, your watch face, your Home Screen and your Lock Screen. Sort a charge clean or dirty from any of them.</p>
+
+    <h2>On your Apple Watch</h2>
+    <div class="shots">
+      <figure><img src="/img/watch-rings.jpg" width="416" height="496" loading="lazy" alt="The Apple Watch app: $65 of a $92 daily max, and the month as an outer ring"><figcaption>Today's rings</figcaption></figure>
+      <figure><img src="/img/watch-sort.jpg" width="416" height="496" loading="lazy" alt="Sorting a $12.40 coffee on Apple Watch, with Dirty and Clean buttons"><figcaption>Sort a charge</figcaption></figure>
+      <figure><img src="/img/watch-face.jpg" width="416" height="496" loading="lazy" alt="A watch face with the Rings, Gauge and Month meter complications"><figcaption>On your face</figcaption></figure>
+    </div>
+    <ul class="tight">
+      <li><b>The app.</b> Today against your daily max, the month around it. Swipe to the next page to sort the newest charge.</li>
+      <li><b>Rings.</b> The same two rings, on your watch face.</li>
+      <li><b>Gauge.</b> A fuel gauge of what's left for the day, the week or the month.</li>
+      <li><b>Month meter.</b> Where the month is heading. There's one with no numbers, for shared elevators.</li>
+    </ul>
+
+    <h2>On your Home Screen</h2>
+    <div class="wide two">
+      <figure><img src="/img/widgets-home.jpg" width="600" height="886" loading="lazy" alt="An iPhone Home Screen with the Sort Deck, Month meter and Cashflow widgets"><figcaption>Sort Deck, Month meter and Cashflow</figcaption></figure>
+      <figure><img src="/img/widget-mouse-clock.jpg" width="700" height="354" loading="lazy" alt="The Mouse clock widget: 6:41, Mouse is fishing, with Town and Money buttons"><figcaption>The Mouse clock</figcaption></figure>
+    </div>
+    <ul class="tight">
+      <li><b>Cashflow.</b> What you've spent today and this month, against the max.</li>
+      <li><b>Month meter.</b> A dial: left is under, red is over.</li>
+      <li><b>Sort Deck.</b> Tap Clean or Dirty right on the widget. It earns Suds.</li>
+      <li><b>Mouse clock.</b> The time, what Mouse is up to, and buttons straight to the town or your money.</li>
+    </ul>
+
+    <h2>On your Lock Screen</h2>
+    <p>Cashflow and the Month meter come in the round, wide and one-line Lock Screen sizes. A glance at your phone tells you how today is going.</p>
+
+    <h2>How to add them</h2>
+    <ul class="tight">
+      <li><b>iPhone:</b> hold the Home Screen, tap Edit, then Add Widget, and find Laundering.</li>
+      <li><b>Apple Watch:</b> install the app from the Watch app on your iPhone, then edit a face and pick Rings, Gauge or the Month meter.</li>
+    </ul>
+    <a class="button" href="https://apps.apple.com/app/apple-store/id6831441351?pt=125849053&amp;ct=site-watch&amp;mt=8">Get Money Laundering</a>
+    <p>Every setting is in the wiki: <a href="/wiki/widgets-and-watch">Widgets, Apple Watch and alerts</a>.</p>
+
+    <h2>Questions</h2>
+      <details><summary>Is there a budget app for Apple Watch?</summary><p>Yes. Money Laundering has a real Apple Watch app: today's spending against your daily max as two rings, and a page to sort the newest charge clean or dirty. Its complications put the same rings, a gauge or the Month meter on your watch face.</p></details>
+      <details><summary>What budget widgets are there for iPhone?</summary><p>Money Laundering has four: Cashflow (today and the month as two rings), the Month meter (where the month is heading), the Sort Deck (sort charges right on the Home Screen) and the Mouse clock. Cashflow and the Month meter also go on the Lock Screen.</p></details>
+      <details><summary>Do the widgets and watch app cost extra?</summary><p>No. They come with the app, whether you type your spending in for free or connect a bank.</p></details>
+    <p class="fine">Apple Watch and iPhone are trademarks of Apple Inc. The numbers in the pictures are made up.</p>
+  <footer>Money Laundering is a budgeting app. It does not move, hold or launder money.<br>&copy; 2026 615 Media Group, LLC &middot; <a href="/">Home</a> &middot; <a href="/wiki">Wiki</a> &middot; <a href="/updates">Updates</a> &middot; <a href="/creators">Creators</a> &middot; <a href="/best-budget-apps">Best budget apps</a> &middot; <a href="/ynab-alternative">YNAB alternative</a> &middot; <a href="/mint-alternative">Mint alternative</a> &middot; <a href="/press">Press</a> &middot; <a href="/private-by-design">Private by design</a> &middot; <a href="/budget-app-privacy">Budget app privacy</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:support@laundering.app">support@laundering.app</a></footer>
+  </main>
+<script src="hit.js" defer></script>
+</body>
+</html>
