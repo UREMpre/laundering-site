@@ -89,6 +89,8 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - The Tumble Inn: https://laundering.app/wiki/pub
 - Racketeering, cup pong: https://laundering.app/wiki/racketeering
 - Check Fraud, chess: https://laundering.app/wiki/check-fraud
+- Ship Happens, a ship-hunting game (coming soon in 4.2): https://laundering.app/wiki/ship-happens
+- In the Hole, cornhole (coming soon in 4.2): https://laundering.app/wiki/in-the-hole
 - The arcade: Flappy Feline and Purrm Press: https://laundering.app/wiki/arcade
 - Heavy Duty: https://laundering.app/wiki/heavy-duty
 - Hair Ball: https://laundering.app/wiki/hair-ball
