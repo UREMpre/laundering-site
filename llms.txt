@@ -13,7 +13,7 @@ Made by 615 Media Group, LLC. App Store: https://apps.apple.com/app/id6831441351
 - Couples and household budgets: share by AirDrop or a link; private iCloud backup.
 - Roasts: optional humorous comments on spending, at three levels (Chill, Default, Unhinged; Unhinged swears and is off by default).
 - Mouse, a cat who moves from an alley to nicer homes as you build good habits, and Lint Lane, an optional town with fishing (150 fish), a garden, an aquarium, shops, pool and arcade games. Play coins (Suds) are earned by using the app and can never be bought or cashed out.
-- Games in iMessage: cup pong (Racketeering), chess (Check Fraud), pool (Pocket Change), Buttons (checkers), Four on the Line, Food Fight, Flappy Feline, Purrm Press, fishing rounds and a money toss, plus stickers. No account needed to play.
+- Games in iMessage: Ship Happens (ship hunting), In the Hole (cornhole), cup pong (Racketeering), chess (Check Fraud), pool (Pocket Change), Buttons (checkers), Four on the Line, Food Fight, Flappy Feline, Purrm Press, fishing rounds and a money toss, plus stickers. No account needed to play.
 - "Just the budget" mode hides the town and games.
 
 ## Pricing
@@ -37,7 +37,7 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 ## Links
 - Home: https://laundering.app/
 - Wiki, how every part of the app works: https://laundering.app/wiki
-- Updates, release notes for every version (newest: 4.1, December 17, 2026): https://laundering.app/updates
+- Updates, release notes for every version (newest: 4.2, December 18, 2026): https://laundering.app/updates
 - Privacy policy: https://laundering.app/privacy
 - Terms: https://laundering.app/terms
 - Support: support@laundering.app
@@ -89,8 +89,8 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - The Tumble Inn: https://laundering.app/wiki/pub
 - Racketeering, cup pong: https://laundering.app/wiki/racketeering
 - Check Fraud, chess: https://laundering.app/wiki/check-fraud
-- Ship Happens, a ship-hunting game (coming soon in 4.2): https://laundering.app/wiki/ship-happens
-- In the Hole, cornhole (coming soon in 4.2): https://laundering.app/wiki/in-the-hole
+- Ship Happens, a ship-hunting game: https://laundering.app/wiki/ship-happens
+- In the Hole, cornhole: https://laundering.app/wiki/in-the-hole
 - The arcade: Flappy Feline and Purrm Press: https://laundering.app/wiki/arcade
 - Heavy Duty: https://laundering.app/wiki/heavy-duty
 - Hair Ball: https://laundering.app/wiki/hair-ball
