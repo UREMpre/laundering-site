@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Privacy, iCloud backup and deleting · Money Laundering</title>
+  <title>Privacy, iCloud backup, new phone and deleting · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/privacy-and-backup">
-  <meta name="description" content="Your money data lives on your iPhone and in your own iCloud. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Where your money data lives, what our server does and does not hold, what iCloud backs up, moving to a new iPhone and how to delete it all.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/privacy-and-backup">
-  <meta property="og:title" content="Privacy, iCloud backup and deleting">
-  <meta property="og:description" content="Your money data lives on your iPhone and in your own iCloud. How it works in Money Laundering, step by step.">
+  <meta property="og:title" content="Privacy, iCloud backup, new phone and deleting">
+  <meta property="og:description" content="Where your money data lives, what our server does and does not hold, what iCloud backs up, moving to a new iPhone and how to delete it all.">
   <meta property="og:image" content="https://laundering.app/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Privacy, iCloud backup and deleting", "item": "https://laundering.app/wiki/privacy-and-backup"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Privacy, iCloud backup and deleting", "item": "https://laundering.app/wiki/privacy-and-backup"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/privacy-and-backup#article", "headline": "Privacy, iCloud backup, new phone and deleting", "description": "Where your money data lives, what our server does and does not hold, what iCloud backs up, moving to a new iPhone and how to delete it all.", "url": "https://laundering.app/wiki/privacy-and-backup", "mainEntityOfPage": "https://laundering.app/wiki/privacy-and-backup", "image": ["https://laundering.app/img/wiki/privacy-and-backup-on-phone.jpg", "https://laundering.app/img/wiki/privacy-and-backup.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/privacy-and-backup#questions", "mainEntity": [{"@type": "Question", "name": "Does Money Laundering sell my data?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not sell or rent personal information."}}, {"@type": "Question", "name": "Do you store my transactions?", "acceptedAnswer": {"@type": "Answer", "text": "No. They stay on your iPhone and in your iCloud. With a subscription they pass through our server and are not stored."}}, {"@type": "Question", "name": "How do I move to a new iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Keep iCloud backup on, open the app on the new phone, then reconnect your banks."}}, {"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app's Settings, under About, tap Delete my account."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,44 +56,98 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Privacy, iCloud backup and deleting</h1>
         <p class="lede">Your money data lives on your iPhone and in your own iCloud.</p>
         <div class="where"><b class="l">Where to find it</b><p>Settings, <b>iCloud backup</b> and Settings, <b>About</b>.</p></div>
+        <ul class="parts">
+          <li><a href="#where">Where your data lives</a></li>
+          <li><a href="#friends-send">What friends features send</a></li>
+          <li><a href="#backup">What iCloud backs up</a></li>
+          <li><a href="#off">Turning backup off</a></li>
+          <li><a href="#delete">Erasing and deleting</a></li>
+          <li><a href="#health">Face ID and Health</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Leave iCloud backup on, and a new iPhone picks up where the old one stopped.</li>
-            <li>On the new phone, sign in to your banks again. Those connections are not copied.</li>
+            <li>Leave iCloud backup on. It is how a new iPhone picks up where the old one stopped.</li>
+            <li>On the new phone, open the app and let it look in iCloud.</li>
+            <li>Sign in with Apple, or enter your Plaid keys, to reconnect the banks.</li>
             <li>To start over, use <b>Erase all data from this iPhone</b>.</li>
             <li>To leave, use <b>Delete my account</b>.</li>
           </ol>
         </section>
+        <section aria-labelledby="where">
+          <h2 id="where">Where your data lives</h2>
+          <p>Your transactions, balances, budgets and sorting live on your iPhone and in your own iCloud. We do not keep a copy. We never see your bank username or password.</p>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">How you use it</th><th scope="col">What we receive</th></tr></thead>
+            <tbody>
+              <tr><td>By hand</td><td>Nothing about you or your money</td></tr>
+              <tr><td>Your own Plaid keys</td><td>No bank data. Your iPhone talks to Plaid</td></tr>
+              <tr><td>A subscription</td><td>The bank connection token, bank names, your Apple sign-in and subscription status. Transactions pass through and are not stored</td></tr>
+            </tbody>
+          </table></div>
+          <p>The app also sends an anonymous install count, and if one of our App Store ads brought you, Apple's answer about which ad. Other optional features, such as friends, games and notifications, send what they need. Each one is listed in the <a href="/privacy">privacy policy</a>.</p>
+          <figure class="tall"><img src="/img/wiki/privacy-and-backup-on-phone.jpg" width="1000" height="1419" loading="lazy" alt="What the subscription includes, ending with where your transactions stay."><figcaption>The last line on the plan card: transactions pass through and are not stored.</figcaption></figure>
+        </section>
+        <section aria-labelledby="friends-send">
+          <h2 id="friends-send">What friends features send</h2>
+          <p>Only if you turn on Public shaming: your username, your friends, and the charges you mark dirty from then on, with the shop, category, day and roast line. Amounts only if you switch them on. Posts are deleted after 30 days, and turning it off deletes them at once. Never balances, accounts or income. See <a href="/wiki/friends">Friends and public shaming</a>.</p>
+        </section>
+        <section aria-labelledby="backup">
+          <h2 id="backup">What iCloud backs up</h2>
+          <p>Your plan, your sorting, your goals, what you typed by hand and your settings. Also Mouse's House, the closet, Suds, what you bought, your fish and your skiing on <a href="/wiki/mount-washmore">Mount Washmore</a>. It sits in your iCloud under Apple's protections and we cannot read it.</p>
+          <p>Bank connections are not copied to a new phone as such. You reconnect them with a sign-in, or your keys.</p>
+        </section>
+        <section aria-labelledby="off">
+          <h2 id="off">Turning backup off</h2>
+          <p><b>Turn off iCloud backup?</b> offers two ways: keep the copy in iCloud as it is today, or delete it. Either way this iPhone stops sending changes and stops sharing with a partner.</p>
+        </section>
+        <section aria-labelledby="delete">
+          <h2 id="delete">Erasing and deleting</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Choice</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Delete the app</td><td>Removes the data on that iPhone</td></tr>
+              <tr><td><b>Erase all data from this iPhone</b></td><td>Disconnects banks and removes the app's data and the iCloud copy. A shared household keeps the partner's</td></tr>
+              <tr><td><b>Delete my account</b></td><td>Does that and removes you from our server</td></tr>
+            </tbody>
+          </table></div>
+          <p>Deleting the account does not cancel a subscription. Apple bills it, so cancel it first. If a subscription ends, we remove the bank connections after 14 days.</p>
+        </section>
+        <section aria-labelledby="health">
+          <h2 id="health">Face ID and Health</h2>
+          <p>Face ID is handled by iOS. The app never receives your face. Health marks are off until you turn them on, and steps and workouts never leave your iPhone.</p>
+        </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Ads and tracking</dt><dd>None</dd></div>
+            <div><dt>Ads and third-party tracking in the app</dt><dd>None</dd></div>
             <div><dt>Sold</dt><dd>Nothing</dd></div>
-            <div><dt>Health marks</dt><dd>Read on your iPhone and never leave it</dd></div>
-            <div><dt>Moves money</dt><dd>Never. It cannot.</dd></div>
+            <div><dt>Health marks</dt><dd>Read on your iPhone only</dd></div>
+            <div><dt>Moves money</dt><dd>Never</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>The plain version is on <a href="/private-by-design">Private by design</a>, and the full one is the <a href="/privacy">privacy policy</a>.</li>
-            <li>What friends can see is on the <a href="/wiki/friends">Friends and public shaming</a> page.</li>
+            <li>The plain version is on <a href="/private-by-design">Private by design</a>. The full one is the <a href="/privacy">privacy policy</a>, and if the two of us disagree, it wins.</li>
+            <li>An exported file is made on your iPhone. See <a href="/wiki/write-offs-and-export">Write-offs and export</a>.</li>
+            <li>Questions about your data go to support@laundering.app.</li>
           </ul>
         </section>
-        <section class="soon-sec" aria-labelledby="new50">
-          <h2 id="new50">New in 5.0</h2>
-          <ul class="notes">
-            <li>Your skiing on Mount Washmore is in your iCloud backup.</li>
-            <li>An exported file is made on your iPhone. See <a href="/wiki/write-offs-and-export">Write-offs and export</a>.</li>
-          </ul>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>Does Money Laundering sell my data?</summary><p>No. It does not sell or rent personal information.</p></details>
+          <details><summary>Do you store my transactions?</summary><p>No. They stay on your iPhone and in your iCloud. With a subscription they pass through our server and are not stored.</p></details>
+          <details><summary>How do I move to a new iPhone?</summary><p>Keep iCloud backup on, open the app on the new phone, then reconnect your banks.</p></details>
+          <details><summary>How do I delete my account?</summary><p>In the app's Settings, under About, tap Delete my account.</p></details>
         </section>
       </article>
+      <aside><img src="/img/wiki/privacy-and-backup.jpg" width="690" height="1500" alt="The lock screen with the washer, an Unlock button and a Demo button."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

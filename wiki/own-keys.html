@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Using your own Plaid keys · Money Laundering</title>
+  <title>Free bank sync with your own Plaid API keys · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/own-keys">
-  <meta name="description" content="For people who enjoy a developer dashboard. Free from us, and advanced. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Link banks free by bringing your own Plaid keys: how to get them, where to paste them, the Trial plan&#x27;s limits, partners and safety.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/own-keys">
-  <meta property="og:title" content="Using your own Plaid keys">
-  <meta property="og:description" content="For people who enjoy a developer dashboard. Free from us, and advanced. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Free bank sync with your own Plaid API keys">
+  <meta property="og:description" content="Link banks free by bringing your own Plaid keys: how to get them, where to paste them, the Trial plan&#x27;s limits, partners and safety.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/own-keys-where.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="502">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Using your own Plaid keys", "item": "https://laundering.app/wiki/own-keys"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/own-keys-where.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Using your own Plaid keys", "item": "https://laundering.app/wiki/own-keys"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/own-keys#article", "headline": "Free bank sync with your own Plaid API keys", "description": "Link banks free by bringing your own Plaid keys: how to get them, where to paste them, the Trial plan's limits, partners and safety.", "url": "https://laundering.app/wiki/own-keys", "mainEntityOfPage": "https://laundering.app/wiki/own-keys", "image": ["https://laundering.app/img/wiki/own-keys-where.jpg", "https://laundering.app/img/wiki/own-keys-keys.jpg", "https://laundering.app/img/wiki/own-keys.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/own-keys#questions", "mainEntity": [{"@type": "Question", "name": "Can I link my bank for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with your own Plaid account and keys. The app charges nothing for it. Plaid's terms apply to your Plaid account."}}, {"@type": "Question", "name": "Do my bank details go through your server?", "acceptedAnswer": {"@type": "Answer", "text": "No. With your own keys your iPhone talks to Plaid directly."}}, {"@type": "Question", "name": "Which keys do I need?", "acceptedAnswer": {"@type": "Answer", "text": "The client_id and the Production secret from Plaid's dashboard."}}, {"@type": "Question", "name": "How many banks does the free Plaid plan allow?", "acceptedAnswer": {"@type": "Answer", "text": "Plaid's Trial plan covers up to 10 bank logins at the time of writing."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,35 +56,87 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Using your own Plaid keys</h1>
         <p class="lede">For people who enjoy a developer dashboard. Free from us, and advanced.</p>
-        <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Banks &amp; cards</b>, then <b>Your own Plaid keys</b> at the bottom. The full walkthrough is on <a href="/diy">laundering.app/diy</a>.</p></div>
+        <div class="where"><b class="l">Where to find it</b><p><b>Use your own keys</b> on the first screen, or later under Settings, <b>Banks &amp; cards</b>, <b>Your own Plaid keys</b>. The full walkthrough is on <a href="/diy">laundering.app/diy</a>.</p></div>
+        <ul class="parts">
+          <li><a href="#cost">What it costs</a></li>
+          <li><a href="#private">Where your data goes</a></li>
+          <li><a href="#safety">Keeping the secret secret</a></li>
+          <li><a href="#same">What you get with your own keys</a></li>
+          <li><a href="#new-phone">On a new iPhone</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Open your own account with Plaid, the service that connects to banks.</li>
-            <li>Follow the guide at <a href="/diy">/diy</a> to get your keys.</li>
-            <li>Paste them into Settings, <b>Your own Plaid keys</b>.</li>
-            <li>Link your banks from <b>Banks &amp; cards</b> as usual.</li>
+            <li>Make a free account at dashboard.plaid.com. Plaid is the service banks use to share data with apps.</li>
+            <li>Ask Plaid for real bank data, which it calls Production.</li>
+            <li>In Plaid's dashboard, add the app's return address: https://ledger.615.media/plaid/oauth</li>
+            <li>Copy your <b>client_id</b> and your Production <b>secret</b>.</li>
+            <li>Paste both into <b>Your own Plaid keys</b>, leave the environment on Production and tap <b>Check &amp; save</b>.</li>
+            <li>Tap <b>Link a bank or card</b> and pick your bank.</li>
           </ol>
+          <p>Set aside about fifteen minutes, once. Plaid's approval can take from minutes to a few days, and some banks need an extra approval that Plaid handles on the same page.</p>
+          <figure><img src="/img/wiki/own-keys-where.jpg" width="1000" height="502" loading="lazy" alt="Where the keys live in Banks and cards."><figcaption>It is filed under Advanced, at the bottom of Banks & cards.</figcaption></figure>
+          <figure><img src="/img/wiki/own-keys-keys.jpg" width="1000" height="562" loading="lazy" alt="The environment, redirect address and change keys rows."><figcaption>This one is set to Sandbox, the fake test banks. For real banks, yours says Production.</figcaption></figure>
+        </section>
+        <section aria-labelledby="cost">
+          <h2 id="cost">What it costs</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Part</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr><td>The app, with your keys</td><td>Free from us</td></tr>
+              <tr><td>Plaid</td><td>Between you and Plaid. Its free Trial plan covers up to 10 bank logins</td></tr>
+              <tr><td>The Family, the other way</td><td>$5.99 a month or $49.99 a year</td></tr>
+            </tbody>
+          </table></div>
+          <p>On the Trial plan each new bank login uses one of the 10 places, and removing a bank does not give the place back. More accounts from a bank you already linked use none. Plaid sets these terms and can change them.</p>
+        </section>
+        <section aria-labelledby="private">
+          <h2 id="private">Where your data goes</h2>
+          <p>Your iPhone talks to Plaid directly. Your bank data never passes through us. The keys are kept in your iPhone's Keychain, never in iCloud. We cannot see or reset anything in your Plaid account. Plaid's own privacy policy applies to what it collects.</p>
+        </section>
+        <section aria-labelledby="safety">
+          <h2 id="safety">Keeping the secret secret</h2>
+          <p>Treat the secret like a password: anyone who has it can read the banks linked to your Plaid account. If you change it in Plaid's dashboard, enter the new one in the app.</p>
+          <p>Sharing with a partner carries the secret. Use AirDrop or a QR code, and never post the link anywhere. See <a href="/wiki/household">Sharing with a partner</a>.</p>
+        </section>
+        <section aria-labelledby="same">
+          <h2 id="same">What you get with your own keys</h2>
+          <p>A real bank on Production counts as connected: full Suds for sorting and stamping, the Clean Streak, friends and the town's rarer things. Sandbox, Plaid's practice mode with fake banks, does not count.</p>
+        </section>
+        <section aria-labelledby="new-phone">
+          <h2 id="new-phone">On a new iPhone</h2>
+          <p>iCloud brings back your plan and sorting. The keys do not travel, so the app asks you to enter them again and then reconnects.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
             <div><dt>Our price</dt><dd>Free</dd></div>
-            <div><dt>Plaid’s price</dt><dd>Between you and Plaid</dd></div>
+            <div><dt>Needs</dt><dd>A Plaid developer account</dd></div>
+            <div><dt>Keys stored</dt><dd>iPhone Keychain</dd></div>
+            <div><dt>Data path</dt><dd>Your iPhone and Plaid</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>Your iPhone talks to Plaid directly. Your bank data never passes through us.</li>
-            <li>Keys are secrets. If you share your setup with a partner, the app warns you before it sends them.</li>
+            <li>It is for people who do not mind a developer dashboard.</li>
+            <li>The subscription is sold in the United States only. Your own keys work anywhere Plaid covers your bank.</li>
+            <li>To do none of this, use <a href="/wiki/connect-a-bank">a connected bank through us</a> or <a href="/wiki/by-hand">type by hand</a>.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>Can I link my bank for free?</summary><p>Yes, with your own Plaid account and keys. The app charges nothing for it. Plaid's terms apply to your Plaid account.</p></details>
+          <details><summary>Do my bank details go through your server?</summary><p>No. With your own keys your iPhone talks to Plaid directly.</p></details>
+          <details><summary>Which keys do I need?</summary><p>The client_id and the Production secret from Plaid's dashboard.</p></details>
+          <details><summary>How many banks does the free Plaid plan allow?</summary><p>Plaid's Trial plan covers up to 10 bank logins at the time of writing.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/own-keys.jpg" width="690" height="1500" alt="The page for your own Plaid keys."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

@@ -3,31 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The sort deck · Money Laundering</title>
+  <title>Sorting charges: swipe clean or dirty · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/sorting">
-  <meta name="description" content="Every charge gets a verdict. Right for clean, left for dirty. How it works in Money Laundering, step by step.">
+  <meta name="description" content="The sort deck in Money Laundering: swipe a charge clean or dirty, undo, rename, ask a friend, and what sorting pays in Suds each day.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/sorting">
-  <meta property="og:title" content="The sort deck">
-  <meta property="og:description" content="Every charge gets a verdict. Right for clean, left for dirty. How it works in Money Laundering, step by step.">
+  <meta property="og:title" content="Sorting charges: swipe clean or dirty">
+  <meta property="og:description" content="The sort deck in Money Laundering: swipe a charge clean or dirty, undo, rename, ask a friend, and what sorting pays in Suds each day.">
   <meta property="og:image" content="https://laundering.app/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The sort deck", "item": "https://laundering.app/wiki/sorting"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The sort deck", "item": "https://laundering.app/wiki/sorting"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/sorting#article", "headline": "Sorting charges: swipe clean or dirty", "description": "The sort deck in Money Laundering: swipe a charge clean or dirty, undo, rename, ask a friend, and what sorting pays in Suds each day.", "url": "https://laundering.app/wiki/sorting", "mainEntityOfPage": "https://laundering.app/wiki/sorting", "image": ["https://laundering.app/img/wiki/sorting-sort-poster.jpg", "https://laundering.app/img/wiki/sorting-deck.jpg", "https://laundering.app/img/wiki/sorting-buttons.jpg", "https://laundering.app/img/wiki/sorting.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/sorting#questions", "mainEntity": [{"@type": "Question", "name": "What is the difference between clean and dirty?", "acceptedAnswer": {"@type": "Answer", "text": "Clean means you needed it. Dirty means it was a poor choice. You make the call with a swipe."}}, {"@type": "Question", "name": "Can I undo a swipe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Undo puts the last verdict back, and any charge can be changed later."}}, {"@type": "Question", "name": "Do my friends see everything I sort?", "acceptedAnswer": {"@type": "Answer", "text": "No. With Public shaming off they see nothing. With it on, they see only charges you mark dirty after you turned it on."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
+  <script src="/wiki-page.js" defer></script>
 </head>
 <body>
   <!-- site header: tools/header.py -->
@@ -61,47 +62,89 @@
         <h1>The sort deck</h1>
         <p class="lede">Every charge gets a verdict. Right for clean, left for dirty.</p>
         <div class="where"><b class="l">Where to find it</b><p><b>Activity</b>, then <b>Sorting</b>. Also in the Sort Deck widget and the Apple Watch app.</p></div>
+        <ul class="parts">
+          <li><a href="#meaning">What clean and dirty mean</a></li>
+          <li><a href="#memory">Remembering your answers</a></li>
+          <li><a href="#pay">What sorting pays</a></li>
+          <li><a href="#ask-friend">Ask a friend: clean or dirty?</a></li>
+          <li><a href="#share">Sharing a roast</a></li>
+          <li><a href="#audit">The quiz card</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
             <li>Swipe right, or tap the check, if you needed it. That is <b>clean</b>.</li>
             <li>Swipe left, or tap the cross, if it was a poor choice. That is <b>dirty</b>.</li>
-            <li>Tap the card to rename it.</li>
+            <li>Tap the card to rename it or change its details.</li>
             <li>Wrong way? Undo puts the last one back.</li>
           </ol>
+          <figure class="tall"><video data-loop muted loop playsinline preload="none" width="480" height="582" poster="/img/wiki/sorting-sort-poster.jpg" aria-label="A charge card swiped left and stamped Dirty, then the next card comes up."><source src="/img/wiki/sorting-sort.mp4" type="video/mp4"></video><figcaption>Left is dirty. The count goes down by one.</figcaption></figure>
+        </section>
+        <section aria-labelledby="meaning">
+          <h2 id="meaning">What clean and dirty mean</h2>
+          <p>Clean is what you needed. Dirty is a poor choice. You decide. The app has opinions but no vote.</p>
+          <p>Either way the money came off your day. The verdict decides which pile it goes in, on the month chart, in <a href="/wiki/laundry-basket">the laundry basket</a> and on your report card. A mixed trip can be split, with <b>Split receipt between Clean &amp; Dirty</b>.</p>
+          <p>Bills do not get roasted. They get paid.</p>
+          <div class="shots">
+            <figure class="square"><img src="/img/wiki/sorting-deck.jpg" width="1000" height="1072" loading="lazy" alt="A charge card with its store, amount, card and a one line roast."><figcaption>Bills get no roast.</figcaption></figure>
+            <figure class="square"><img src="/img/wiki/sorting-buttons.jpg" width="1000" height="852" loading="lazy" alt="The undo, dirty, clean and share buttons with the swipe instructions."><figcaption>Cross, check and share, with undo waiting on the left.</figcaption></figure>
+          </div>
+        </section>
+        <section aria-labelledby="memory">
+          <h2 id="memory">Remembering your answers</h2>
+          <p><b>Remember my sorting</b> is on to begin with, under Settings, <b>Sorting</b>. A bill you have sorted is not asked about again, and the same shop at about the same price keeps your answer for 30 days. Turn it off to be asked about every charge.</p>
+          <p>A charge sorted while pending stays sorted when it posts.</p>
+        </section>
+        <section aria-labelledby="pay">
+          <h2 id="pay">What sorting pays</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Charges from</th><th scope="col">Suds each</th></tr></thead>
+            <tbody>
+              <tr><td>A connected bank</td><td class="n">10</td></tr>
+              <tr><td>Typed by hand</td><td class="n">3</td></tr>
+            </tbody>
+          </table></div>
+          <p>Only the first 10 charges a day pay, and each charge pays once. After that you are sorting for the love of it. <a href="/wiki/suds">Suds</a> are play coins and are spent in town.</p>
+        </section>
+        <section aria-labelledby="ask-friend">
+          <h2 id="ask-friend">Ask a friend: clean or dirty?</h2>
+          <p>Tap the round mark at the card's bottom right, or <b>Ask a friend</b> on a charge, and pick a chat in Messages. The question carries the shop (or only the kind of place, if you hide it) and how many times you went that week. The amount goes only if you switch it on. Friends vote, and the vote never sorts anything for you.</p>
+          <p>Your first three questions a day to get a vote pay 50 Suds each. Asking needs a connected bank. Answering does not.</p>
+        </section>
+        <section aria-labelledby="share">
+          <h2 id="share">Sharing a roast</h2>
+          <p>The blue <b>Share</b> button beside the check turns the roast into a card. Amounts stay off it unless you turn them on. See <a href="/wiki/roasts-and-themes">Roasts, themes and the look</a>.</p>
+        </section>
+        <section aria-labelledby="audit">
+          <h2 id="audit">The quiz card</h2>
+          <p>Now and then a card asks you a question about your own spending instead of showing a charge. That is The Audit. See <a href="/wiki/check-ins">Check-ins, streaks and the Audit</a>.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>With a connected bank</dt><dd>10 Suds a charge</dd></div>
-            <div><dt>Without</dt><dd>3 Suds a charge</dd></div>
-            <div><dt>Daily limit</dt><dd>The first 10 charges each day pay</dd></div>
+            <div><dt>Right</dt><dd>Clean, you needed it</dd></div>
+            <div><dt>Left</dt><dd>Dirty, a poor choice</dd></div>
+            <div><dt>Undo</dt><dd>Puts the last one back</dd></div>
+            <div><dt>Also on</dt><dd>Widget, Apple Watch</dd></div>
+            <div><dt>Weekly grade</dt><dd>Sorting is 10 of its 100 points</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li><b>Remember my sorting</b> lets a bill keep its verdict, and the same shop at about the same price keep it for 30 days.</li>
-            <li>Dirty charges from then on are what friends can see, if you turned <a href="/wiki/friends">friends</a> on. Clean and unsorted ones are never shared.</li>
-            <li>Bills do not get roasted. They get paid.</li>
+            <li>Dirty charges from then on are what <a href="/wiki/friends">friends</a> can see, only if you turned Public shaming on. Clean and unsorted ones are never shared.</li>
+            <li>You can change a verdict later. The recent charges under the deck and the laundry basket both let you.</li>
+            <li>Today can alert you to new charges to sort. Off unless you turn it on.</li>
           </ul>
         </section>
-        <section class="soon-sec" aria-labelledby="new50">
-          <h2 id="new50">New in 5.0</h2>
-          <ul class="notes">
-            <li>Sort a charge while it is pending and it stays sorted.</li>
-          </ul>
-        </section>
-        <section class="soon-sec" aria-labelledby="soon">
-          <h2 id="soon">New in 4.0</h2>
-          <ul class="notes">
-            <li>A blue <b>Share</b> button sits beside the check in the deck. It turns the roast into a card.</li>
-            <li><b>Clean or dirty?</b> Tap the round mark at the card's bottom right, or <b>Ask a friend</b> on a charge, and pick a chat in Messages. Friends vote, and the card keeps score. Needs a connected bank.</li>
-            <li>When a sort ends, Today offers a note at 8 each morning with your number. See <a href="/wiki/today">Today</a>.</li>
-          </ul>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>What is the difference between clean and dirty?</summary><p>Clean means you needed it. Dirty means it was a poor choice. You make the call with a swipe.</p></details>
+          <details><summary>Can I undo a swipe?</summary><p>Yes. Undo puts the last verdict back, and any charge can be changed later.</p></details>
+          <details><summary>Do my friends see everything I sort?</summary><p>No. With Public shaming off they see nothing. With it on, they see only charges you mark dirty after you turned it on.</p></details>
         </section>
       </article>
-      <aside><img src="/img/wiki/deck.jpg" width="460" height="1000" alt="A charge for coffee on the sort deck, with a cross for dirty and a check for clean"></aside>
+      <aside><img src="/img/wiki/sorting.jpg" width="690" height="1500" alt="The sort deck with a charge card on top and the dirty and clean buttons under it."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

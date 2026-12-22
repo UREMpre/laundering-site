@@ -106,3 +106,14 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Snowmen: https://laundering.app/wiki/snowmen
 - The holiday season: https://laundering.app/wiki/holiday
 - Name your town: https://laundering.app/wiki/name-your-town
+- Common questions: https://laundering.app/wiki/questions
+- Category limits: https://laundering.app/wiki/category-limits
+- Debt payoff: https://laundering.app/wiki/debt-payoff
+- Write-offs and export: https://laundering.app/wiki/write-offs-and-export
+- The Clean Streak: https://laundering.app/wiki/clean-streak
+- Who’s who on Lint Lane: https://laundering.app/wiki/who-is-who
+- Every plant: https://laundering.app/wiki/plant-list
+- Every fish: https://laundering.app/wiki/fish-list
+- Every bug: https://laundering.app/wiki/bug-list
+- Every cooking level: https://laundering.app/wiki/cooking-levels
+- The stickers: https://laundering.app/wiki/stickers

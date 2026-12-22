@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Your subscriptions · Money Laundering</title>
+  <title>Subscription tracker: find what you pay monthly · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/subscriptions">
-  <meta name="description" content="Every little monthly charge in one list, with its history. How it works in Money Laundering, step by step.">
+  <meta name="description" content="A list of your subscriptions with monthly and yearly cost, price increases, total paid, and a warning if something canceled charges again.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/subscriptions">
-  <meta property="og:title" content="Your subscriptions">
-  <meta property="og:description" content="Every little monthly charge in one list, with its history. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Subscription tracker: find what you pay monthly">
+  <meta property="og:description" content="A list of your subscriptions with monthly and yearly cost, price increases, total paid, and a warning if something canceled charges again.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/subscriptions-total.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="597">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Your subscriptions", "item": "https://laundering.app/wiki/subscriptions"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/subscriptions-total.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Your subscriptions", "item": "https://laundering.app/wiki/subscriptions"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/subscriptions#article", "headline": "Subscription tracker: find what you pay monthly", "description": "A list of your subscriptions with monthly and yearly cost, price increases, total paid, and a warning if something canceled charges again.", "url": "https://laundering.app/wiki/subscriptions", "mainEntityOfPage": "https://laundering.app/wiki/subscriptions", "image": ["https://laundering.app/img/wiki/subscriptions-tiles.jpg", "https://laundering.app/img/wiki/subscriptions-total.jpg", "https://laundering.app/img/wiki/subscriptions-one.jpg", "https://laundering.app/img/wiki/subscriptions.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/subscriptions#questions", "mainEntity": [{"@type": "Question", "name": "How do I find all my subscriptions?", "acceptedAnswer": {"@type": "Answer", "text": "Open Your subscriptions. The app looks through your charges for payments that repeat and lists them with their cost."}}, {"@type": "Question", "name": "Can the app cancel a subscription for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. You cancel with the company, then mark it canceled so the app can watch for another charge."}}, {"@type": "Question", "name": "Does it notice price increases?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each subscription keeps its price history."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,33 +56,86 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Your subscriptions</h1>
         <p class="lede">Every little monthly charge in one list, with its history.</p>
         <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Your subscriptions</b>, or the subscriptions tile on <b>Today</b>.</p></div>
+        <ul class="parts">
+          <li><a href="#counts">What counts as a subscription</a></li>
+          <li><a href="#detail">What each one shows</a></li>
+          <li><a href="#ended">Canceled, ended, still charging</a></li>
+          <li><a href="#tile">The tile on Today</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
+            <li>Open the list. It fills in once a few charges from each are in.</li>
             <li>Read the totals for a month and a year. Sit down first.</li>
-            <li>Tap one for its price history, or to rename it.</li>
-            <li>Canceled it? Tap <b>I canceled this</b> and it will tell you if they charge you again.</li>
-            <li>Not one at all? <b>Not a subscription</b> takes it off the list.</li>
+            <li>Tap one for its history.</li>
+            <li>Canceled it? Tap <b>I canceled this</b>.</li>
+            <li>Not one at all? <b>Not a subscription</b> takes it off.</li>
           </ol>
+        </section>
+        <section aria-labelledby="counts">
+          <h2 id="counts">What counts as a subscription</h2>
+          <p>Money going out to the same place on a steady rhythm, for something you could cancel: streaming, music, software, storage, news, apps, gyms, memberships and boxes. It catches weekly, every two weeks, monthly, quarterly and yearly. Never rent, a mortgage, a loan, a card payment, a utility, insurance or tax.</p>
+          <p>Two things billed under one name, as app stores like to do, are listed separately when the amounts differ.</p>
+          <figure class="square"><img src="/img/wiki/subscriptions-tiles.jpg" width="1000" height="1142" loading="lazy" alt="Subscription tiles with their price and any price change."><figcaption>One tile each. A price that went up says so.</figcaption></figure>
+        </section>
+        <section aria-labelledby="detail">
+          <h2 id="detail">What each one shows</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Line</th><th scope="col">What it tells you</th></tr></thead>
+            <tbody>
+              <tr><td>A month, A year</td><td>The price now, both ways</td></tr>
+              <tr><td>Paid so far</td><td>Everything since the first charge</td></tr>
+              <tr><td>Last 12 months</td><td>What it took this past year</td></tr>
+              <tr><td>Next charge</td><td>When to expect it</td></tr>
+              <tr><td>Price history</td><td>Every step up or down</td></tr>
+              <tr><td>Every charge</td><td>The receipts</td></tr>
+            </tbody>
+          </table></div>
+          <p>You can <b>Rename</b> one, which also renames it in your plan.</p>
+          <div class="shots">
+            <figure><img src="/img/wiki/subscriptions-total.jpg" width="1000" height="597" loading="lazy" alt="The monthly and yearly cost of all subscriptions with a remark."><figcaption>The total by month and by year, with a comment.</figcaption></figure>
+            <figure class="tall"><img src="/img/wiki/subscriptions-one.jpg" width="1000" height="1211" loading="lazy" alt="One subscription opened: cost, next charge and the canceled button."><figcaption>One subscription, and the button for having canceled it.</figcaption></figure>
+          </div>
+        </section>
+        <section aria-labelledby="ended">
+          <h2 id="ended">Canceled, ended, still charging</h2>
+          <p>One with no charge for about a cycle and a half moves to <b>Ended</b> and leaves the totals. If you tapped <b>I canceled this</b> and it bills you again, it says <b>Still charging you</b>. <b>Not canceled after all</b> puts it back.</p>
+          <p>The app cannot cancel anything for you. That still happens with the company, usually after three screens asking if you are sure.</p>
+        </section>
+        <section aria-labelledby="tile">
+          <h2 id="tile">The tile on Today</h2>
+          <p>It shows the count and the monthly cost. <b>Hide from Today</b> in its options removes it, and <b>Show on Today</b> brings it back.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Tracks</dt><dd>Price changes over time</dd></div>
+            <div><dt>Works with</dt><dd>A bank or charges typed by hand</dd></div>
+            <div><dt>Totals</dt><dd>A month and a year</dd></div>
+            <div><dt>Shared</dt><dd>Your answers sync with a partner</dd></div>
+            <div><dt>Cancels for you</dt><dd>No</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>The app cannot cancel anything for you. That still happens with the company, usually after three screens asking if you are sure.</li>
+            <li>A yearly one needs enough history to show a rhythm.</li>
+            <li>A bill you added by hand that is a subscription is listed too.</li>
+            <li>The list is about your subscriptions. The app's own plan is under <a href="/wiki/plans-and-prices">plans and prices</a>.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How do I find all my subscriptions?</summary><p>Open Your subscriptions. The app looks through your charges for payments that repeat and lists them with their cost.</p></details>
+          <details><summary>Can the app cancel a subscription for me?</summary><p>No. You cancel with the company, then mark it canceled so the app can watch for another charge.</p></details>
+          <details><summary>Does it notice price increases?</summary><p>Yes. Each subscription keeps its price history.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/subscriptions.jpg" width="690" height="1500" alt="Every subscription as a tile under the monthly total."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

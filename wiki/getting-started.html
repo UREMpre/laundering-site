@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Getting started · Money Laundering</title>
+  <title>Getting started: set up your daily spending number · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/getting-started">
-  <meta name="description" content="One number to live by each day, and three ways to feed it. How it works in Money Laundering, step by step.">
+  <meta name="description" content="How to set up Money Laundering: the first questions, a username, bank or by hand, your bills, and the daily spending number you get at the end.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/getting-started">
-  <meta property="og:title" content="Getting started">
-  <meta property="og:description" content="One number to live by each day, and three ways to feed it. How it works in Money Laundering, step by step.">
+  <meta property="og:title" content="Getting started: set up your daily spending number">
+  <meta property="og:description" content="How to set up Money Laundering: the first questions, a username, bank or by hand, your bills, and the daily spending number you get at the end.">
   <meta property="og:image" content="https://laundering.app/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Getting started", "item": "https://laundering.app/wiki/getting-started"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Getting started", "item": "https://laundering.app/wiki/getting-started"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/getting-started#article", "headline": "Getting started: set up your daily spending number", "description": "How to set up Money Laundering: the first questions, a username, bank or by hand, your bills, and the daily spending number you get at the end.", "url": "https://laundering.app/wiki/getting-started", "mainEntityOfPage": "https://laundering.app/wiki/getting-started", "image": ["https://laundering.app/img/wiki/getting-started-purpose.jpg", "https://laundering.app/img/wiki/getting-started-pay.jpg", "https://laundering.app/img/wiki/getting-started.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/getting-started#questions", "mainEntity": [{"@type": "Question", "name": "Is Money Laundering free?", "acceptedAnswer": {"@type": "Answer", "text": "Typing in your own spending is free, with the daily number and the Calendar. Having the app connect your banks is a subscription, or you can bring your own Plaid keys."}}, {"@type": "Question", "name": "Do I need to link a bank to use the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can type everything in by hand. Some rewards and the friend features need a connected bank, because typed numbers cannot be checked."}}, {"@type": "Question", "name": "Can I change my username later?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is permanent, and it is also your invite link."}}, {"@type": "Question", "name": "Does the app launder money?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a budgeting app with a washing machine theme. It does not move, hold or launder money."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -60,16 +60,56 @@
       <article>
         <h1>Getting started</h1>
         <p class="lede">One number to live by each day, and three ways to feed it.</p>
-        <div class="where"><b class="l">Where to find it</b><p>The first screen of the app. Every answer can be changed later in Settings, except your username.</p></div>
+        <div class="where"><b class="l">Where to find it</b><p>The first screen of the app. Most answers can be changed later in Settings. Your username cannot.</p></div>
+        <ul class="parts">
+          <li><a href="#questions">What the first questions change</a></li>
+          <li><a href="#ways">Bank, by hand or your own keys</a></li>
+          <li><a href="#number">How the daily number is worked out</a></li>
+          <li><a href="#tour">The demo and the tour</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Open the app and answer the short questions: how you get paid, what you are here for, and how mean the roasts should be.</li>
-            <li>Pick a username from the list it offers. It is permanent, so pick one you can live with.</li>
-            <li>Choose how charges get in: <b>connect a bank</b>, <b>Add by hand, free</b>, or bring <b>your own keys</b>.</li>
-            <li>Check what it found under Settings, <b>Recurring income &amp; bills</b>. Your daily number is only as honest as that list.</li>
+            <li>Open the app and tap <b>Go forth</b>, or <b>Just looking? Try the demo</b>.</li>
+            <li>Answer the short questions: <b>How do you get paid?</b>, <b>What are you here for?</b> and <b>How hard should we roast you?</b></li>
+            <li>Pick a username from the ones offered. <b>Five more</b> gets you five more. Nobody types one.</li>
+            <li>Choose how charges get in: connect a bank, <b>Add by hand, free</b>, or your own Plaid keys.</li>
+            <li>Read <b>Here's your setup</b>, then tap <b>Looks right</b>.</li>
+            <li>Check <b>Recurring income &amp; bills</b> in Settings. Your daily number is only as honest as that list.</li>
             <li>Sort your first charges on the <b>Activity</b> tab. Right is clean, left is dirty.</li>
           </ol>
+        </section>
+        <section aria-labelledby="questions">
+          <h2 id="questions">What the first questions change</h2>
+          <p>How you get paid tells the app what to plan around. Answer yes to <b>Real estate agent?</b> and you get <a href="/wiki/closings">Upcoming closings</a>, for money that arrives by the deal.</p>
+          <p><b>What are you here for?</b> has two answers. <b>The games are on</b> brings Mouse, the town and the play coins. <b>Just the budget</b> means no cat and no town, numbers only. There is also a button that says <b>I hate cats</b>. She takes it personally.</p>
+          <p>The roast level is <b>Delicate cycle</b>, <b>A little mean</b> or <b>No mercy</b>. It changes the words, never the numbers. See <a href="/wiki/roasts-and-themes">Roasts, themes and the look</a>.</p>
+          <div class="shots tall">
+            <figure class="square"><img src="/img/wiki/getting-started-purpose.jpg" width="1000" height="1090" loading="lazy" alt="Three choices for what you are here for, with a switch for people who hate cats."><figcaption>The second question. The cat switch is at the bottom, where she can see it.</figcaption></figure>
+            <figure class="square"><img src="/img/wiki/getting-started-pay.jpg" width="1000" height="1176" loading="lazy" alt="The question about how you get paid, with three answers."><figcaption>How you get paid. All three are allowed.</figcaption></figure>
+          </div>
+        </section>
+        <section aria-labelledby="ways">
+          <h2 id="ways">Bank, by hand or your own keys</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Way</th><th scope="col">Cost</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td>By hand</td><td>Free</td><td>You type what you spend and what comes in</td></tr>
+              <tr><td>The Family</td><td>$5.99 a month or $49.99 a year</td><td>Links up to 6 US banks and cards for you</td></tr>
+              <tr><td>Your own Plaid keys</td><td>Free from us</td><td>Links banks with a Plaid developer account you run</td></tr>
+            </tbody>
+          </table></div>
+          <p>You can start by hand and connect later. Matching charges fold together, so nothing is counted twice. Details are in <a href="/wiki/by-hand">Typing it in by hand</a>, <a href="/wiki/connect-a-bank">Connecting a bank</a> and <a href="/wiki/own-keys">Using your own Plaid keys</a>.</p>
+        </section>
+        <section aria-labelledby="number">
+          <h2 id="number">How the daily number is worked out</h2>
+          <p>Take what comes in during the month. Take off the fixed bills. Take off what your savings goals need. What is left is split over the days of the month.</p>
+          <p>Food, fun, shopping, personal care and travel come off today's number as they arrive. Rent, loans and transfers do not, because they were already counted. The full story is in <a href="/wiki/today">Today and the daily number</a>.</p>
+        </section>
+        <section aria-labelledby="tour">
+          <h2 id="tour">The demo and the tour</h2>
+          <p>The demo is a made-up household with one bank, two cards and a year of spending. <b>Clear the demo</b> removes it, and so does linking a real bank. Later, <b>Show the demo</b> locks your own money away and opens the made-up one, for showing the app to someone without showing them your month.</p>
+          <p>Settings can also <b>Play the tour again</b>, if the first time went by while you were doing something else.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
@@ -78,19 +118,27 @@
             <div><dt>Needs</dt><dd>iPhone on iOS 18 or later</dd></div>
             <div><dt>Watch app</dt><dd>Apple Watch on watchOS 27 or later</dd></div>
             <div><dt>Cost</dt><dd>Free by hand. Bank connections are a subscription.</dd></div>
+            <div><dt>Money moved</dt><dd>None, ever</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>Not sure yet? Tap <b>Just looking? Try the demo</b> on the first screen. It is a made-up month with a made-up salary.</li>
             <li>The gear for Settings is in the top corner of every tab.</li>
-            <li>Only here for the budget? Settings, <b>Fun and games</b>, then <b>Just the budget</b> hides the cat, the town and the play coins. Nothing is lost if you change your mind.</li>
+            <li>Changed your mind about the cat? Settings, <b>Fun and games</b>, then <b>Just the budget</b> hides Mouse, the house, the town, the play coins and the weekly challenge. It all keeps counting quietly and comes back as it was.</li>
+            <li>With iCloud backup on, a new iPhone looks for your plan and sorting before it asks you anything twice. See <a href="/wiki/privacy-and-backup">Privacy, backup and deleting</a>.</li>
             <li>The app never moves money. It reads, it counts, it comments.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>Is Money Laundering free?</summary><p>Typing in your own spending is free, with the daily number and the Calendar. Having the app connect your banks is a subscription, or you can bring your own Plaid keys.</p></details>
+          <details><summary>Do I need to link a bank to use the app?</summary><p>No. You can type everything in by hand. Some rewards and the friend features need a connected bank, because typed numbers cannot be checked.</p></details>
+          <details><summary>Can I change my username later?</summary><p>No. It is permanent, and it is also your invite link.</p></details>
+          <details><summary>Does the app launder money?</summary><p>No. It is a budgeting app with a washing machine theme. It does not move, hold or launder money.</p></details>
+        </section>
       </article>
-      <aside><img src="/img/wiki/today.jpg" width="460" height="1000" alt="The Today tab, with the washer of rings and the number left to spend today"></aside>
+      <aside><img src="/img/wiki/getting-started.jpg" width="690" height="1500" alt="The welcome screen with the washer and Mouse above the Go forth button."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Write-offs and export · Money Laundering</title>
+  <title>Export transactions to CSV and track write-offs · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/write-offs-and-export">
-  <meta name="description" content="Mark business charges, see the year add up, and take your charges with you. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Mark business expenses, see the year by kind and by month, and export your transactions as a CSV spreadsheet file from your iPhone.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/write-offs-and-export">
-  <meta property="og:title" content="Write-offs and export">
-  <meta property="og:description" content="Mark business charges, see the year add up, and take your charges with you. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Export transactions to CSV and track write-offs">
+  <meta property="og:description" content="Mark business expenses, see the year by kind and by month, and export your transactions as a CSV spreadsheet file from your iPhone.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/write-offs-and-export-total.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="657">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Write-offs and export", "item": "https://laundering.app/wiki/write-offs-and-export"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/write-offs-and-export-total.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Write-offs and export", "item": "https://laundering.app/wiki/write-offs-and-export"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/write-offs-and-export#article", "headline": "Export transactions to CSV and track write-offs", "description": "Mark business expenses, see the year by kind and by month, and export your transactions as a CSV spreadsheet file from your iPhone.", "url": "https://laundering.app/wiki/write-offs-and-export", "mainEntityOfPage": "https://laundering.app/wiki/write-offs-and-export", "image": ["https://laundering.app/img/wiki/write-offs-and-export-total.jpg", "https://laundering.app/img/wiki/write-offs-and-export-categories.jpg", "https://laundering.app/img/wiki/write-offs-and-export-export.jpg", "https://laundering.app/img/wiki/write-offs-and-export.jpg"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/write-offs-and-export#questions", "mainEntity": [{"@type": "Question", "name": "Can I export my transactions to a spreadsheet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Settings, Export makes a CSV file of all charges or only write-offs for the dates you choose."}}, {"@type": "Question", "name": "How do I track business expenses?", "acceptedAnswer": {"@type": "Answer", "text": "Open a charge, turn on Business expense and pick a kind. Write-offs adds up the year."}}, {"@type": "Question", "name": "Is the export free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,39 +56,88 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Write-offs and export</h1>
         <p class="lede">Mark business charges, see the year add up, and take your charges with you.</p>
         <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Write-offs</b> and Settings, <b>Export</b>.</p></div>
+        <ul class="parts">
+          <li><a href="#kinds">The kinds</a></li>
+          <li><a href="#total">The year on one page</a></li>
+          <li><a href="#export">What is in the file</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
             <li>Open a charge and turn on <b>Business expense</b>.</li>
             <li>Pick a <b>Kind</b>.</li>
-            <li>Open <b>Write-offs</b> for the year’s total, by kind and by month.</li>
+            <li>Open <b>Write-offs</b> for the year's total.</li>
             <li>For a file, open <b>Export</b>, choose <b>What</b> and <b>When</b>, then tap <b>Export</b>.</li>
           </ol>
+        </section>
+        <section aria-labelledby="kinds">
+          <h2 id="kinds">The kinds</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Kind</th><th scope="col">Think</th></tr></thead>
+            <tbody>
+              <tr><td>Advertising</td><td>Ads and printing</td></tr>
+              <tr><td>Car</td><td>Fuel and repairs for work</td></tr>
+              <tr><td>Meals</td><td>Work meals</td></tr>
+              <tr><td>Office</td><td>Rent and software for the desk</td></tr>
+              <tr><td>Supplies</td><td>Things you use up</td></tr>
+              <tr><td>Travel</td><td>Flights and hotels</td></tr>
+              <tr><td>Fees and licenses</td><td>Dues and filings</td></tr>
+              <tr><td>Other</td><td>The rest</td></tr>
+            </tbody>
+          </table></div>
+          <p>The examples are ours, not a ruling. Whether something is deductible is a question for someone who does this for a living.</p>
+        </section>
+        <section aria-labelledby="total">
+          <h2 id="total">The year on one page</h2>
+          <p><b>Write-offs</b> shows the total for the year, broken down by kind and by month, with a switch for other years. A shared bill counts your share. A refund takes the total down. It has its own <b>Export</b> button for the year on screen.</p>
+          <div class="shots">
+            <figure><img src="/img/wiki/write-offs-and-export-total.jpg" width="1000" height="657" loading="lazy" alt="The year total with an export button."><figcaption>The year's total, with its own export button.</figcaption></figure>
+            <figure><img src="/img/wiki/write-offs-and-export-categories.jpg" width="1000" height="605" loading="lazy" alt="Write-offs totalled by category."><figcaption>The same year, split by kind.</figcaption></figure>
+          </div>
+        </section>
+        <section aria-labelledby="export">
+          <h2 id="export">What is in the file</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Choice</th><th scope="col">Options</th></tr></thead>
+            <tbody>
+              <tr><td><b>What</b></td><td>All charges, or Write-offs only</td></tr>
+              <tr><td><b>When</b></td><td>This month, Last month, This year, Last year, Everything</td></tr>
+            </tbody>
+          </table></div>
+          <p>The file is CSV, which any spreadsheet opens. Each row has the date, name, amount, direction, currency, account, category, how you sorted it, your share, whether it is business and which kind, your note, your tags and whether it was pending. It is made on your iPhone and goes where you send it.</p>
+          <figure><img src="/img/wiki/write-offs-and-export-export.jpg" width="1000" height="623" loading="lazy" alt="The export page with what and when to export."><figcaption>Two choices and a button.</figcaption></figure>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Kinds</dt><dd>Advertising, Car, Meals, Office, Supplies, Travel, Fees and licenses, Other</dd></div>
-            <div><dt>What</dt><dd>All charges, or Write-offs only</dd></div>
-            <div><dt>When</dt><dd>This month, Last month, This year, Last year, Everything</dd></div>
-            <div><dt>The file</dt><dd>A spreadsheet file (CSV), made on your iPhone</dd></div>
+            <div><dt>Format</dt><dd>CSV</dd></div>
+            <div><dt>Made</dt><dd>On your iPhone</dd></div>
+            <div><dt>Cost</dt><dd>Free</dd></div>
+            <div><dt>Changes your budget</dt><dd>No</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li><b>Write-offs</b> has its own <b>Export</b> button for the year on screen.</li>
-            <li>A shared bill counts your share. A refund takes the total down.</li>
             <li>Marking a charge changes nothing else about your numbers.</li>
+            <li>Tags are a second way to group things, like a single trip. See <a href="/wiki/charges-and-rules">Categories, rules and splitting</a>.</li>
+            <li>The app can only export what it has. Load full history on Activity first if you want older charges.</li>
             <li>For your records. Not tax advice.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>Can I export my transactions to a spreadsheet?</summary><p>Yes. Settings, Export makes a CSV file of all charges or only write-offs for the dates you choose.</p></details>
+          <details><summary>How do I track business expenses?</summary><p>Open a charge, turn on Business expense and pick a kind. Write-offs adds up the year.</p></details>
+          <details><summary>Is the export free?</summary><p>Yes.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/write-offs-and-export.jpg" width="690" height="1500" alt="The year&#x27;s business write-offs by category and by month."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

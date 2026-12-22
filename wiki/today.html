@@ -3,31 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Today and the daily number · Money Laundering</title>
+  <title>Daily spending limit app: the Today number explained · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/today">
-  <meta name="description" content="What you can spend today after bills and savings are accounted for. How it works in Money Laundering, step by step.">
+  <meta name="description" content="What the number on the Today tab means, what counts against it, how it moves during the month, and what every tile on the screen shows.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/today">
-  <meta property="og:title" content="Today and the daily number">
-  <meta property="og:description" content="What you can spend today after bills and savings are accounted for. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Daily spending limit app: the Today number explained">
+  <meta property="og:description" content="What the number on the Today tab means, what counts against it, how it moves during the month, and what every tile on the screen shows.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/today-stamp.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="346">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Today and the daily number", "item": "https://laundering.app/wiki/today"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/today-stamp.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Today and the daily number", "item": "https://laundering.app/wiki/today"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/today#article", "headline": "Daily spending limit app: the Today number explained", "description": "What the number on the Today tab means, what counts against it, how it moves during the month, and what every tile on the screen shows.", "url": "https://laundering.app/wiki/today", "mainEntityOfPage": "https://laundering.app/wiki/today", "image": ["https://laundering.app/img/wiki/today-washer-poster.jpg", "https://laundering.app/img/wiki/today-cashflow.jpg", "https://laundering.app/img/wiki/today-day.jpg", "https://laundering.app/img/wiki/today-stamp.jpg", "https://laundering.app/img/wiki/today.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/today#questions", "mainEntity": [{"@type": "Question", "name": "How does the app work out how much I can spend today?", "acceptedAnswer": {"@type": "Answer", "text": "It takes the month's income, subtracts fixed bills and savings goals, and spreads the rest over the days. By default it re-splits what is left every morning."}}, {"@type": "Question", "name": "Does rent count against my daily number?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rent is a fixed bill, so it comes off before the month is divided."}}, {"@type": "Question", "name": "Why did my number go down?", "acceptedAnswer": {"@type": "Answer", "text": "You spent more than the number on an earlier day, or your bills or income changed. With Adjust with the month on, the days left share what is left."}}, {"@type": "Question", "name": "Do credit card purchases count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on the day you make them. Paying the card later does not count a second time."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
+  <script src="/wiki-page.js" defer></script>
 </head>
 <body>
   <!-- site header: tools/header.py -->
@@ -60,48 +61,101 @@
       <article>
         <h1>Today and the daily number</h1>
         <p class="lede">What you can spend today after bills and savings are accounted for.</p>
-        <div class="where"><b class="l">Where to find it</b><p>The <b>Today</b> tab.</p></div>
+        <div class="where"><b class="l">Where to find it</b><p>The <b>Today</b> tab, the first one.</p></div>
+        <ul class="parts">
+          <li><a href="#math">How the daily number is worked out</a></li>
+          <li><a href="#counts">What counts against it</a></li>
+          <li><a href="#rings">The two rings and the month bar</a></li>
+          <li><a href="#tiles">What the other tiles show</a></li>
+          <li><a href="#bad">What happens after a bad month</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Read the big tile. It shows what you have spent today out of today’s most, and the same for the month.</li>
-            <li>Scroll for the next 7 days of bills and pay, your goals, accounts and where the month went.</li>
+            <li>Read the big tile. It shows what you spent today against today's most, and the same for the month.</li>
+            <li>Tap <b>Set up income &amp; bills</b> if it asks. It cannot do the sum without them.</li>
+            <li>Scroll for the other tiles.</li>
             <li>Press and hold any tile to lift them all, then drag one where you want it. <b>Reset order</b> puts them back.</li>
-            <li>In Settings, <b>Appearance</b>, pick which washer the big tile wears.</li>
           </ol>
+        </section>
+        <section aria-labelledby="math">
+          <h2 id="math">How the daily number is worked out</h2>
+          <p>Monthly income, minus monthly fixed bills, minus what your <a href="/wiki/goals">goals</a> need, divided over the month. That is the whole trick.</p>
+          <p><b>Adjust with the month</b> is on to begin with. Each morning the number is what the month has left, split over the days left. Spend less and tomorrow's goes up. Go over and it comes down. It never goes below zero.</p>
+          <p>Turn it off in Settings, <b>Calendar &amp; daily cashflow</b>, and every day gets the same amount. Going over one day then does not change the next.</p>
+        </section>
+        <section aria-labelledby="counts">
+          <h2 id="counts">What counts against it</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Counts by default</th><th scope="col">Does not count by default</th></tr></thead>
+            <tbody>
+              <tr><td>Food and drink</td><td>Rent and utilities</td></tr>
+              <tr><td>Entertainment</td><td>Loan and card payments</td></tr>
+              <tr><td>Shopping</td><td>Transfers</td></tr>
+              <tr><td>Personal care</td><td>Medical</td></tr>
+              <tr><td>Travel</td><td>Anything uncategorized</td></tr>
+            </tbody>
+          </table></div>
+          <p>Change the categories in Settings, <b>Calendar &amp; daily cashflow</b>. Pending charges count. Charges you type in always count. To overrule one charge, open it and change <b>Counts toward daily cashflow</b>.</p>
+        </section>
+        <section aria-labelledby="rings">
+          <h2 id="rings">The two rings and the month bar</h2>
+          <p>The inner ring is today. The outer ring is the month. A notch on the month ring marks where spending has to stop for your goals to be met.</p>
+          <p>The bar under them says where the month is heading, from what you have spent, the bills still due and your usual everyday pace. It uses the same forecast as the <a href="/wiki/month-meter">Month meter</a>.</p>
+          <figure class="square"><video data-loop muted loop playsinline preload="none" width="480" height="486" poster="/img/wiki/today-washer-poster.jpg" aria-label="The washer on Today rocking while money flies around it."><source src="/img/wiki/today-washer.mp4" type="video/mp4"></video><figcaption>The big tile. Today on the inside ring, the month on the outside.</figcaption></figure>
+          <figure class="tall"><img src="/img/wiki/today-cashflow.jpg" width="1000" height="1211" loading="lazy" alt="The Cashflow tile: washer in rings, spending today and this month, and a roast line."><figcaption>Past the daily max, and the washer has noticed.</figcaption></figure>
+        </section>
+        <section aria-labelledby="tiles">
+          <h2 id="tiles">What the other tiles show</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Tile</th><th scope="col">What is on it</th></tr></thead>
+            <tbody>
+              <tr><td>Next 7 days</td><td>Bills and income coming up</td></tr>
+              <tr><td>Cash</td><td>A running balance, 14 days back and 16 ahead</td></tr>
+              <tr><td>Buffer</td><td>Income a day, less bills a day, less what you spent</td></tr>
+              <tr><td>Cash flow</td><td>The month's money in and out, and the month-end forecast</td></tr>
+              <tr><td>Goals</td><td>Each goal and whether it is ahead or behind</td></tr>
+              <tr><td>Limits</td><td>Up to three <a href="/wiki/category-limits">category limits</a>, fullest first</td></tr>
+              <tr><td>Subscriptions</td><td>What they cost a month, see <a href="/wiki/subscriptions">Your subscriptions</a></td></tr>
+              <tr><td>Accounts</td><td>Your banks and cards, with anything that needs reconnecting</td></tr>
+            </tbody>
+          </table></div>
+          <p>Some tiles appear only once there is something to put in them. The check-in stamp, the week's grade and last month's <a href="/wiki/goals">report card</a> turn up near the top when they are due. See <a href="/wiki/check-ins">Check-ins</a>.</p>
+          <div class="shots">
+            <figure class="tall"><img src="/img/wiki/today-day.jpg" width="1000" height="1271" loading="lazy" alt="Today&#x27;s day card with the start and end balance and each charge."><figcaption>The day's card: what came in, what went out, and the balance at both ends.</figcaption></figure>
+            <figure><img src="/img/wiki/today-stamp.jpg" width="1000" height="346" loading="lazy" alt="The card offering to stamp a day with no spending."><figcaption>The check-in stamp, on a morning after nothing was spent.</figcaption></figure>
+          </div>
+        </section>
+        <section aria-labelledby="bad">
+          <h2 id="bad">What happens after a bad month</h2>
+          <p>Nothing, unless you ask. <b>Carry over a bad month</b> takes what you overspent off next month's spending money, never off your goals' share. It works from what actually came in and went out. A good month pays it down but never inflates the next one. <b>Start fresh from this month</b> wipes the slate.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Counts by default</dt><dd>Food, entertainment, shopping, personal care, travel</dd></div>
-            <div><dt>Does not count by default</dt><dd>Rent, loans, transfers, medical, anything uncategorized</dd></div>
-            <div><dt>Change that</dt><dd>Settings, <b>Calendar &amp; daily cashflow</b></dd></div>
+            <div><dt>Resets</dt><dd>Each day, with the month starting over on the 1st</dd></div>
+            <div><dt>Daily or fixed</dt><dd><b>Adjust with the month</b>, on to begin with</dd></div>
+            <div><dt>Morning alert</dt><dd><b>Today's number at 8:00</b>, if you turn it on</dd></div>
+            <div><dt>Elsewhere</dt><dd><a href="/wiki/widgets-and-watch">Widgets and Apple Watch</a></dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li><b>Adjust with the month</b> is on to begin with: overspend today and the days left shrink a little; underspend and they grow. Turn it off for a fixed number.</li>
-            <li>A charge counted by mistake? Open it and change <b>Counts toward daily cashflow</b>.</li>
+            <li>A charge you are splitting, spreading over months or paying from a goal counts less. See <a href="/wiki/charges-and-rules">Categories, rules and splitting</a>.</li>
+            <li>The washer on the big tile is yours to pick under Settings, <b>Appearance</b>.</li>
             <li>The number is an estimate from what the app knows. It is not a bank balance.</li>
           </ul>
         </section>
-        <section class="soon-sec" aria-labelledby="new50">
-          <h2 id="new50">New in 5.0</h2>
-          <ul class="notes">
-            <li>A <b>Limits</b> tile, once you set one. See <a href="/wiki/category-limits">Category limits</a>.</li>
-          </ul>
-        </section>
-        <section class="soon-sec" aria-labelledby="soon">
-          <h2 id="soon">New in 4.0</h2>
-          <ul class="notes">
-            <li><b>Tomorrow’s number.</b> A note at 8 each morning with your number for the day. It is never turned on without your tap.</li>
-            <li><b>Your week, graded.</b> Every Sunday at 6, a letter grade for the week. It shows on Today until Wednesday, and every past week is kept in the Rap Sheet.</li>
-            <li>Share the grade as a card. No amounts are on it.</li>
-          </ul>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How does the app work out how much I can spend today?</summary><p>It takes the month's income, subtracts fixed bills and savings goals, and spreads the rest over the days. By default it re-splits what is left every morning.</p></details>
+          <details><summary>Does rent count against my daily number?</summary><p>No. Rent is a fixed bill, so it comes off before the month is divided.</p></details>
+          <details><summary>Why did my number go down?</summary><p>You spent more than the number on an earlier day, or your bills or income changed. With <b>Adjust with the month</b> on, the days left share what is left.</p></details>
+          <details><summary>Do credit card purchases count?</summary><p>Yes, on the day you make them. Paying the card later does not count a second time.</p></details>
         </section>
       </article>
-      <aside><img src="/img/wiki/today.jpg" width="460" height="1000" alt="The Today tab: spent today and this month, in rings around a washing machine"></aside>
+      <aside><img src="/img/wiki/today.jpg" width="690" height="1500" alt="The Today tab with the washer inside two rings above today and month spending."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

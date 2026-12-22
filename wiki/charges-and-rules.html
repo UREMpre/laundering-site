@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Categories, rules and splitting · Money Laundering</title>
+  <title>Recategorize, rename and split transactions · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/charges-and-rules">
-  <meta name="description" content="Open any charge and make it tell the truth. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Rename a charge, change its category, make a rule for a shop, add tags, split it with someone, or spread a big one over several months.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/charges-and-rules">
-  <meta property="og:title" content="Categories, rules and splitting">
-  <meta property="og:description" content="Open any charge and make it tell the truth. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Recategorize, rename and split transactions">
+  <meta property="og:description" content="Rename a charge, change its category, make a rule for a shop, add tags, split it with someone, or spread a big one over several months.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/charges-and-rules-roast.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="519">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Categories, rules and splitting", "item": "https://laundering.app/wiki/charges-and-rules"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/charges-and-rules-roast.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Categories, rules and splitting", "item": "https://laundering.app/wiki/charges-and-rules"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/charges-and-rules#article", "headline": "Recategorize, rename and split transactions", "description": "Rename a charge, change its category, make a rule for a shop, add tags, split it with someone, or spread a big one over several months.", "url": "https://laundering.app/wiki/charges-and-rules", "mainEntityOfPage": "https://laundering.app/wiki/charges-and-rules", "image": ["https://laundering.app/img/wiki/charges-and-rules-edit.jpg", "https://laundering.app/img/wiki/charges-and-rules-roast.jpg", "https://laundering.app/img/wiki/charges-and-rules.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/charges-and-rules#questions", "mainEntity": [{"@type": "Question", "name": "How do I change the category of a transaction?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the charge, pick a category and save. Turn on Always rename & categorize to do the same for that shop from then on."}}, {"@type": "Question", "name": "How do I split a bill with a friend or roommate?", "acceptedAnswer": {"@type": "Answer", "text": "Open the charge, set Budget treatment to My share and enter your part. Only that counts toward your spending."}}, {"@type": "Question", "name": "Can I spread an annual payment over the year?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set Budget treatment to Spread months and choose 3, 6 or 12."}}, {"@type": "Question", "name": "Can I add my own categories?", "acceptedAnswer": {"@type": "Answer", "text": "You can type your own subcategory under one of the main categories."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,45 +56,89 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Categories, rules and splitting</h1>
         <p class="lede">Open any charge and make it tell the truth.</p>
         <div class="where"><b class="l">Where to find it</b><p>Tap a charge anywhere it appears: <b>Today</b>, the <b>Calendar</b> or <b>Activity</b>.</p></div>
+        <ul class="parts">
+          <li><a href="#categories">Categories of your own</a></li>
+          <li><a href="#treatment">Split it, spread it or take it from a goal</a></li>
+          <li><a href="#dirty-split">Splitting clean from dirty</a></li>
+          <li><a href="#search">Finding it again</a></li>
+          <li><a href="#work">Business charges</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Rename it, or pick a category. You can type a subcategory of your own.</li>
+            <li>Tap the charge.</li>
+            <li>Change the name or pick a category.</li>
             <li>Turn on <b>Always rename &amp; categorize</b> to make it a rule for that shop from now on.</li>
-            <li>Add a note or a #tag. Both can be found from the search on <b>Activity</b>.</li>
-            <li>Under <b>Budget treatment</b>, choose how it counts.</li>
-            <li>For work, turn on <b>Business expense</b> and pick a <b>Kind</b>.</li>
+            <li>Add a note or a #tag.</li>
+            <li>Set <b>Budget treatment</b> if it should not count in full.</li>
+            <li>Tap <b>Save</b>.</li>
           </ol>
+          <figure class="tall"><img src="/img/wiki/charges-and-rules-edit.jpg" width="1000" height="1211" loading="lazy" alt="The name, amount, date, category, tags and rename switch of one charge."><figcaption>The bank's name stays on the line marked Original.</figcaption></figure>
+          <figure><img src="/img/wiki/charges-and-rules-roast.jpg" width="1000" height="519" loading="lazy" alt="The washer&#x27;s remark on a single charge with a share button."><figcaption>The washer also has a remark, and a button to share it.</figcaption></figure>
+        </section>
+        <section aria-labelledby="categories">
+          <h2 id="categories">Categories of your own</h2>
+          <p>The list covers groceries to veterinary bills. Under most of them you can type a subcategory of your own, like HOA. It shows under its parent in the spending chart, and your pick stays through every sync. <b>Back to Plaid's</b> puts the bank's answer back.</p>
+          <p>Choosing a category also decides whether the charge counts toward the daily number. <b>Counts toward daily cashflow</b> overrules that for one charge.</p>
+        </section>
+        <section aria-labelledby="treatment">
+          <h2 id="treatment">Split it, spread it or take it from a goal</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Treatment</th><th scope="col">What counts</th></tr></thead>
+            <tbody>
+              <tr><td><b>Full charge</b></td><td>All of it, on the day it happened</td></tr>
+              <tr><td><b>My share</b></td><td>Only your part, when someone is paying back the rest</td></tr>
+              <tr><td><b>All paid back</b></td><td>None of it</td></tr>
+              <tr><td><b>Spread months</b></td><td>A part each month, over 3, 6 or 12 months</td></tr>
+              <tr><td><b>From a goal</b></td><td>Nothing: it was already set aside</td></tr>
+            </tbody>
+          </table></div>
+          <p>Spreading is for the annual bill that would otherwise flatten one Tuesday. The later parts come off each following month's spending money, not off a single day.</p>
+        </section>
+        <section aria-labelledby="dirty-split">
+          <h2 id="dirty-split">Splitting clean from dirty</h2>
+          <p><b>Split receipt between Clean &amp; Dirty</b> is for the trip that was mostly groceries. Set the <b>Dirty portion</b> and the rest is clean. It comes off the day either way. The split only decides which pile it lands in.</p>
+        </section>
+        <section aria-labelledby="search">
+          <h2 id="search">Finding it again</h2>
+          <p>Search <b>Activity</b> by merchant, category or #tag. The list shows recent months to start, search covers everything it has, and <b>Load full history</b> goes further back.</p>
+          <p>From the same list you can rename a charge, let the category decide again, or <b>Add as recurring</b> to make it a bill on the <a href="/wiki/calendar">Calendar</a>.</p>
+        </section>
+        <section aria-labelledby="work">
+          <h2 id="work">Business charges</h2>
+          <p><b>Business expense</b> marks a charge as a write-off and asks for a <b>Kind</b>. The year adds up under <a href="/wiki/write-offs-and-export">Write-offs and export</a>.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Full charge</dt><dd>All of it, the day it happened</dd></div>
-            <div><dt>My share</dt><dd>Only your part of a shared bill</dd></div>
-            <div><dt>Spread months</dt><dd>Over 3, 6 or 12 months</dd></div>
-            <div><dt>From a goal</dt><dd>Paid out of money you had set aside</dd></div>
+            <div><dt>Rule</dt><dd><b>Always rename &amp; categorize</b></dd></div>
+            <div><dt>Tags</dt><dd>#trip, #reimburse, or whatever you like</dd></div>
+            <div><dt>Spread</dt><dd>3, 6 or 12 months</dd></div>
+            <div><dt>Typed charges</dt><dd>Everything about them can be changed</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li><b>Split receipt between Clean &amp; Dirty</b> is for the trip that was mostly groceries.</li>
-            <li><b>Add as recurring</b> turns a charge into a bill on the Calendar.</li>
-            <li>Search <b>Activity</b> by merchant, category or #tag. <b>Load full history</b> goes further back.</li>
+            <li>Leave the name blank to keep the bank's.</li>
+            <li>A paid-back share still shows the full charge. Only your part counts.</li>
+            <li>Changing a category moves the charge in <a href="/wiki/category-limits">category limits</a> too.</li>
           </ul>
         </section>
-        <section class="soon-sec" aria-labelledby="new50">
-          <h2 id="new50">New in 5.0</h2>
-          <ul class="notes">
-            <li><b>Business expense</b> marks a charge as a write-off. See <a href="/wiki/write-offs-and-export">Write-offs and export</a>.</li>
-          </ul>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How do I change the category of a transaction?</summary><p>Tap the charge, pick a category and save. Turn on Always rename &amp; categorize to do the same for that shop from then on.</p></details>
+          <details><summary>How do I split a bill with a friend or roommate?</summary><p>Open the charge, set Budget treatment to My share and enter your part. Only that counts toward your spending.</p></details>
+          <details><summary>Can I spread an annual payment over the year?</summary><p>Yes. Set Budget treatment to Spread months and choose 3, 6 or 12.</p></details>
+          <details><summary>Can I add my own categories?</summary><p>You can type your own subcategory under one of the main categories.</p></details>
         </section>
       </article>
+      <aside><img src="/img/wiki/charges-and-rules.jpg" width="690" height="1500" alt="One transaction opened for editing, with its category, tags and a rename switch."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

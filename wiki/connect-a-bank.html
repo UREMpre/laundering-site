@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Connecting a bank · Money Laundering</title>
+  <title>Connect a bank: link US banks and cards with Plaid · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/connect-a-bank">
-  <meta name="description" content="Link your US banks and cards and charges arrive on their own. How it works in Money Laundering, step by step.">
+  <meta name="description" content="How to link a US bank or credit card to Money Laundering through Plaid, what the app can see, how to reconnect, and what happens when you cancel.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/connect-a-bank">
-  <meta property="og:title" content="Connecting a bank">
-  <meta property="og:description" content="Link your US banks and cards and charges arrive on their own. How it works in Money Laundering, step by step.">
+  <meta property="og:title" content="Connect a bank: link US banks and cards with Plaid">
+  <meta property="og:description" content="How to link a US bank or credit card to Money Laundering through Plaid, what the app can see, how to reconnect, and what happens when you cancel.">
   <meta property="og:image" content="https://laundering.app/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Connecting a bank", "item": "https://laundering.app/wiki/connect-a-bank"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Connecting a bank", "item": "https://laundering.app/wiki/connect-a-bank"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/connect-a-bank#article", "headline": "Connect a bank: link US banks and cards with Plaid", "description": "How to link a US bank or credit card to Money Laundering through Plaid, what the app can see, how to reconnect, and what happens when you cancel.", "url": "https://laundering.app/wiki/connect-a-bank", "mainEntityOfPage": "https://laundering.app/wiki/connect-a-bank", "image": ["https://laundering.app/img/wiki/connect-a-bank-linked.jpg", "https://laundering.app/img/wiki/connect-a-bank-subscription.jpg", "https://laundering.app/img/wiki/connect-a-bank.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/connect-a-bank#questions", "mainEntity": [{"@type": "Question", "name": "Does Money Laundering see my bank password?", "acceptedAnswer": {"@type": "Answer", "text": "No. You sign in on your bank's or Plaid's screen, and the password never reaches the app's makers."}}, {"@type": "Question", "name": "How many banks can I connect?", "acceptedAnswer": {"@type": "Answer", "text": "Up to six banks and cards per household with The Family."}}, {"@type": "Question", "name": "Does it work outside the United States?", "acceptedAnswer": {"@type": "Answer", "text": "The subscription is sold in the United States only. Your own Plaid keys work anywhere Plaid covers your bank, and typing by hand works everywhere."}}, {"@type": "Question", "name": "Can the app move money out of my account?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reads balances and transactions. It cannot send, move or hold money."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,40 +56,93 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Connecting a bank</h1>
         <p class="lede">Link your US banks and cards and charges arrive on their own.</p>
-        <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Banks &amp; cards</b>, then <b>Link a bank or card</b>. It needs The Family subscription.</p></div>
+        <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Banks &amp; cards</b>, then <b>Link a bank or card</b>. Today has the same button under <b>Accounts</b>. Linking through us needs <a href="/wiki/plans-and-prices">The Family</a>.</p></div>
+        <ul class="parts">
+          <li><a href="#sees">What the app can see</a></li>
+          <li><a href="#manage">Add, choose, reconnect or remove</a></li>
+          <li><a href="#sync">When new charges arrive</a></li>
+          <li><a href="#cash">Checking, savings and cards</a></li>
+          <li><a href="#cancel">If you stop paying</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
             <li>Start the subscription, or the 7-day free trial if you are new.</li>
-            <li>Sign in with Apple. That is the only account you need.</li>
-            <li>Tap <b>Link a bank or card</b> and sign in to your bank in the Plaid window. The app never sees your bank password.</li>
+            <li>Sign in with Apple. That is the only account you need with us.</li>
+            <li>Tap <b>Link a bank or card</b> and sign in to your bank in the Plaid window.</li>
             <li>Choose which accounts to share.</li>
-            <li>Wait for the first load, then check <b>Recurring income &amp; bills</b> for anything it found.</li>
+            <li>Wait for the first load. Older history can take a few minutes.</li>
+            <li>Check <b>Recurring income &amp; bills</b> for anything it found.</li>
           </ol>
+        </section>
+        <section aria-labelledby="sees">
+          <h2 id="sees">What the app can see</h2>
+          <p>You give your bank username and password to Plaid or to your bank, never to us. Plaid sends back accounts, balances and transactions.</p>
+          <p>With a subscription, your iPhone asks our server, our server asks Plaid, and the answer goes straight back to your iPhone. We do not store your transactions or balances or read them. What we hold is the connection itself (a token, stored encrypted), the name of the bank, your Apple sign-in and your subscription status. The <a href="/privacy">privacy policy</a> has the full list.</p>
+          <p>Plaid has its own privacy policy, and you can see and revoke its connections at my.plaid.com.</p>
+        </section>
+        <section aria-labelledby="manage">
+          <h2 id="manage">Add, choose, reconnect or remove</h2>
+          <p>Swipe a bank in <b>Banks &amp; cards</b>, or press and hold it.</p>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><b>Add accounts</b></td><td>Brings in more accounts from a bank you already linked</td></tr>
+              <tr><td><b>Choose accounts</b></td><td>Leaves one out, like a business account that came along</td></tr>
+              <tr><td><b>Reconnect</b></td><td>Signs you in again when the bank asks</td></tr>
+              <tr><td><b>Remove</b></td><td>Deletes its accounts and transactions from this iPhone and disconnects it</td></tr>
+            </tbody>
+          </table></div>
+          <p>Removing a bank in a shared household removes it from your partner's iPhone too.</p>
+          <figure class="square"><img src="/img/wiki/connect-a-bank-linked.jpg" width="1000" height="1142" loading="lazy" alt="Two linked sample banks with account counts and history dates."><figcaption>Each bank with its accounts and how far back its history goes.</figcaption></figure>
+        </section>
+        <section aria-labelledby="sync">
+          <h2 id="sync">When new charges arrive</h2>
+          <p>The app pulls from the bank through Plaid. <b>Sync banks now</b> asks again when you are impatient. A pending charge can show before it posts, and it counts toward today's number. Sort it while pending and it stays sorted when it posts.</p>
+          <p>Banks ask you to sign in again now and then. The bank shows <b>Needs reconnecting</b>, and you can turn on an alert for it under <a href="/wiki/widgets-and-watch">Widgets, Watch and alerts</a>.</p>
+        </section>
+        <section aria-labelledby="cash">
+          <h2 id="cash">Checking, savings and cards</h2>
+          <p>Cash accounts drive the <a href="/wiki/calendar">Calendar</a>. Credit cards are never counted as cash, but every card charge still comes off the daily number. Paying the card off is a move between your own accounts, so it is not counted again.</p>
+          <p>You can set the day a card is due and the day its statement closes. The bank does not tell the app the statement balance, so the card payment on the Calendar is an estimate.</p>
+        </section>
+        <section aria-labelledby="cancel">
+          <h2 id="cancel">If you stop paying</h2>
+          <p>Your banks stop updating when you leave The Family. The connections are removed 14 days after that. What is already on your iPhone stays there, and you can keep going <a href="/wiki/by-hand">by hand</a>.</p>
+          <figure class="square"><img src="/img/wiki/connect-a-bank-subscription.jpg" width="1000" height="847" loading="lazy" alt="The subscription rows and the advanced row for your own keys."><figcaption>The subscription, and under it the do-it-yourself way in.</figcaption></figure>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Limit</dt><dd>Up to 6 banks and cards</dd></div>
+            <div><dt>Limit</dt><dd>Up to 6 banks and cards in a household</dd></div>
             <div><dt>Where</dt><dd>Banks in the United States</dd></div>
-            <div><dt>Refresh</dt><dd><b>Sync banks now</b> on the same page</dd></div>
-            <div><dt>Remove</dt><dd>Swipe or hold a bank, then <b>Remove</b></dd></div>
+            <div><dt>Sign in</dt><dd>Sign in with Apple</dd></div>
+            <div><dt>Refresh</dt><dd><b>Sync banks now</b></dd></div>
+            <div><dt>Free route</dt><dd><a href="/wiki/own-keys">Your own Plaid keys</a></dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>Swipe or hold a bank for <b>Add accounts</b>, <b>Choose accounts</b>, <b>Reconnect</b> and <b>Remove</b>.</li>
-            <li>Banks ask you to sign in again now and then. The app says so, and <b>Reconnect</b> fixes it.</li>
+            <li>Adding more accounts from a bank you already linked does not take another of your six places.</li>
             <li>If both of you link the same joint account, it is counted once.</li>
-            <li>If you end the subscription, connections are removed 14 days later. What is already on your iPhone stays there.</li>
+            <li>A charge you typed by hand folds into the bank's copy if the amount matches and the dates are within three days.</li>
+            <li>Friends, the Clean Streak and rare fish count a connected bank. A by-hand account does not.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>Does Money Laundering see my bank password?</summary><p>No. You sign in on your bank's or Plaid's screen, and the password never reaches the app's makers.</p></details>
+          <details><summary>How many banks can I connect?</summary><p>Up to six banks and cards per household with The Family.</p></details>
+          <details><summary>Does it work outside the United States?</summary><p>The subscription is sold in the United States only. Your own Plaid keys work anywhere Plaid covers your bank, and typing by hand works everywhere.</p></details>
+          <details><summary>Can the app move money out of my account?</summary><p>No. It reads balances and transactions. It cannot send, move or hold money.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/connect-a-bank.jpg" width="690" height="1500" alt="Banks and cards in Settings with two sample banks linked."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

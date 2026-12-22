@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The cash chart and your runway · Money Laundering</title>
+  <title>Cash flow chart and runway: how long money lasts · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/cash-chart">
-  <meta name="description" content="Your cash as a line you can scroll, and how long it lasts. How it works in Money Laundering, step by step.">
+  <meta name="description" content="A scrollable chart of your cash balance and spending, with card payments, deposits, low points and how long the money lasts.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/cash-chart">
-  <meta property="og:title" content="The cash chart and your runway">
-  <meta property="og:description" content="Your cash as a line you can scroll, and how long it lasts. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Cash flow chart and runway: how long money lasts">
+  <meta property="og:description" content="A scrollable chart of your cash balance and spending, with card payments, deposits, low points and how long the money lasts.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/cash-chart-headline.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="412">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The cash chart and your runway", "item": "https://laundering.app/wiki/cash-chart"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/cash-chart-headline.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The cash chart and your runway", "item": "https://laundering.app/wiki/cash-chart"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/cash-chart#article", "headline": "Cash flow chart and runway: how long money lasts", "description": "A scrollable chart of your cash balance and spending, with card payments, deposits, low points and how long the money lasts.", "url": "https://laundering.app/wiki/cash-chart", "mainEntityOfPage": "https://laundering.app/wiki/cash-chart", "image": ["https://laundering.app/img/wiki/cash-chart-chart.jpg", "https://laundering.app/img/wiki/cash-chart-headline.jpg", "https://laundering.app/img/wiki/cash-chart.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/cash-chart#questions", "mainEntity": [{"@type": "Question", "name": "How long will my money last?", "acceptedAnswer": {"@type": "Answer", "text": "Open the cash chart full screen. It says the date your cash runs out or drops under your minimum, or that it lasts past the window."}}, {"@type": "Question", "name": "What does After cards mean?", "acceptedAnswer": {"@type": "Answer", "text": "Your bank balance minus what your credit cards already owe."}}, {"@type": "Question", "name": "Why is there nothing to chart?", "acceptedAnswer": {"@type": "Answer", "text": "Link a checking account, or set a starting balance in Settings, and add your pay and bills."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,36 +56,80 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>The cash chart and your runway</h1>
         <p class="lede">Your cash as a line you can scroll, and how long it lasts.</p>
         <div class="where"><b class="l">Where to find it</b><p>On the <b>Calendar</b> tab, under the month.</p></div>
+        <ul class="parts">
+          <li><a href="#lines">The lines on it</a></li>
+          <li><a href="#runway">How long your cash lasts</a></li>
+          <li><a href="#stats">The numbers around it</a></li>
+          <li><a href="#today-card">The smaller one on Today</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
             <li>Scroll it sideways to look back or ahead.</li>
             <li>Press and hold to read a single day.</li>
             <li>Use <b>Show</b> to switch between cash balance, spending, or both.</li>
-            <li>Tap <b>Full screen</b>, then pick 1, 3 or 6 months or a year. Turn the phone sideways if you like.</li>
-            <li>Slide your spending down and watch the runway get longer.</li>
+            <li>Tap <b>Full screen</b> and pick 1, 3 or 6 months or a year. Turn the phone sideways if you like.</li>
+            <li>Pinch to change how many days are on screen.</li>
           </ol>
+        </section>
+        <section aria-labelledby="lines">
+          <h2 id="lines">The lines on it</h2>
+          <p><b>In the bank</b> is what your bank shows. <b>After cards</b> is what is really yours once the cards are paid. It is off to begin with, and it is the humbling one.</p>
+          <p>Spending view splits the bars into <b>Clean</b> and <b>Dirty</b>, with <b>Income</b> and what is still <b>Projected</b>. Marks show card due days, card payments and the low points.</p>
+          <figure class="tall"><img src="/img/wiki/cash-chart-chart.jpg" width="1000" height="1352" loading="lazy" alt="The balance line: solid for money in the bank, dashed for projected, with the low point marked."><figcaption>Solid is what happened, dashed is what is expected. The dotted floor is your minimum.</figcaption></figure>
+        </section>
+        <section aria-labelledby="runway">
+          <h2 id="runway">How long your cash lasts</h2>
+          <p>The full screen says it in words: cash lasts past a date, runs out on one, or goes under your minimum. It also gives the answer at your usual pace, so you can compare it with the pace on the <a href="/wiki/calendar">Calendar</a> slider.</p>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Words you may see</th><th scope="col">What they mean</th></tr></thead>
+            <tbody>
+              <tr><td><b>Cash lasts past</b></td><td>No day in view drops under zero</td></tr>
+              <tr><td><b>Under your minimum</b></td><td>A day goes below the floor you set</td></tr>
+              <tr><td><b>Short of cards</b></td><td>The cash would not cover what the cards are owed</td></tr>
+              <tr><td><b>Runs out</b></td><td>The balance reaches zero</td></tr>
+            </tbody>
+          </table></div>
+          <figure><img src="/img/wiki/cash-chart-headline.jpg" width="1000" height="412" loading="lazy" alt="The chart headline and the range buttons."><figcaption>The answer in one line, with the window buttons under it.</figcaption></figure>
+        </section>
+        <section aria-labelledby="stats">
+          <h2 id="stats">The numbers around it</h2>
+          <p><b>Lowest ahead</b> is the worst day coming. <b>In 30 days</b> and the month-end figure say where you land. <b>Card due</b> counts the days to the next payment.</p>
+        </section>
+        <section aria-labelledby="today-card">
+          <h2 id="today-card">The smaller one on Today</h2>
+          <p>The <b>Cash</b> tile on <a href="/wiki/today">Today</a> is the short version: 14 days back and 16 ahead, with the projected part dashed.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Runway</dt><dd>How long your cash lasts at the pace on the slider</dd></div>
-            <div><dt>Dots</dt><dd>Days a card is paid or a deposit lands</dd></div>
-            <div><dt>After cards</dt><dd>Takes off what your cards already owe. Off to begin with.</dd></div>
+            <div><dt>Windows</dt><dd>1, 3 or 6 months, or a year</dd></div>
+            <div><dt>Needs</dt><dd>A checking account, or a starting balance from Settings</dd></div>
+            <div><dt>Runway</dt><dd>At the pace on the Calendar slider</dd></div>
+            <div><dt>After cards</dt><dd>Off to begin with</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
+            <li>Slide your spending down and watch the runway get longer.</li>
+            <li>Card payments on the line are estimates from your recent payments. See <a href="/wiki/debt-payoff">Debt payoff</a> for when a card reaches zero.</li>
             <li>It is arithmetic on what the app knows today, not a promise about next spring.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How long will my money last?</summary><p>Open the cash chart full screen. It says the date your cash runs out or drops under your minimum, or that it lasts past the window.</p></details>
+          <details><summary>What does After cards mean?</summary><p>Your bank balance minus what your credit cards already owe.</p></details>
+          <details><summary>Why is there nothing to chart?</summary><p>Link a checking account, or set a starting balance in Settings, and add your pay and bills.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/cash-chart.jpg" width="690" height="1500" alt="The full screen cash balance chart for three months with projected days."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bills, pay and income that varies · Money Laundering</title>
+  <title>Track bills, paychecks and irregular income · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/bills-and-income">
-  <meta name="description" content="Tell it what is coming so the daily number can be trusted. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Add recurring bills and paychecks, confirm what the app found, plan for amounts that vary and income that is uneven, and get bill reminders.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/bills-and-income">
-  <meta property="og:title" content="Bills, pay and income that varies">
-  <meta property="og:description" content="Tell it what is coming so the daily number can be trusted. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Track bills, paychecks and irregular income">
+  <meta property="og:description" content="Add recurring bills and paychecks, confirm what the app found, plan for amounts that vary and income that is uneven, and get bill reminders.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/bills-and-income-income.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="761">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Bills, pay and income that varies", "item": "https://laundering.app/wiki/bills-and-income"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/bills-and-income-income.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Bills, pay and income that varies", "item": "https://laundering.app/wiki/bills-and-income"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/bills-and-income#article", "headline": "Track bills, paychecks and irregular income", "description": "Add recurring bills and paychecks, confirm what the app found, plan for amounts that vary and income that is uneven, and get bill reminders.", "url": "https://laundering.app/wiki/bills-and-income", "mainEntityOfPage": "https://laundering.app/wiki/bills-and-income", "image": ["https://laundering.app/img/wiki/bills-and-income-income.jpg", "https://laundering.app/img/wiki/bills-and-income-bills.jpg", "https://laundering.app/img/wiki/bills-and-income.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/bills-and-income#questions", "mainEntity": [{"@type": "Question", "name": "How do I budget with irregular income?", "acceptedAnswer": {"@type": "Answer", "text": "Turn on Income that varies and let it plan with a typical month, the middle of your last six finished months."}}, {"@type": "Question", "name": "Can the app remind me before a bill is due?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Turn on Bills coming out tomorrow in Notifications and it alerts you at 9:00 the day before."}}, {"@type": "Question", "name": "What if my electric bill changes every month?", "acceptedAnswer": {"@type": "Answer", "text": "Turn on Amount varies. The Calendar plans with the average of the last three matching charges."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -61,32 +61,83 @@
         <h1>Bills, pay and income that varies</h1>
         <p class="lede">Tell it what is coming so the daily number can be trusted.</p>
         <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Recurring income &amp; bills</b>.</p></div>
+        <ul class="parts">
+          <li><a href="#found">What the app finds by itself</a></li>
+          <li><a href="#fields">What you can set on an item</a></li>
+          <li><a href="#uneven">Income that varies</a></li>
+          <li><a href="#remind">Bill reminders</a></li>
+          <li><a href="#why">Why it matters</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Look over what was found in your history and confirm it. <b>Today</b> also offers it under <b>Review and add</b>.</li>
-            <li>Tap + for anything missing: name, amount, how often, and whether it ends.</li>
-            <li>Turn on <b>Amount varies</b> for bills like electricity. It plans with the average of the last three.</li>
-            <li>Paid unevenly? Open <b>Income that varies</b> and let it plan with a typical month.</li>
+            <li>Open the page. The top shows <b>Income</b>, <b>Bills</b> and <b>Left / month</b>.</li>
+            <li>Look over <b>Found in your history</b> and tap + on what is real. <b>Today</b> also offers it for review.</li>
+            <li>Add anything missing: name, amount, how often, and whether it ends.</li>
+            <li>Remove or edit anything that is wrong. Check again when something big changes.</li>
           </ol>
+          <div class="shots">
+            <figure class="square"><img src="/img/wiki/bills-and-income-income.jpg" width="1000" height="761" loading="lazy" alt="The income section with a paycheck and the income that varies row."><figcaption>Income, with the switch for money that will not hold still.</figcaption></figure>
+            <figure class="square"><img src="/img/wiki/bills-and-income-bills.jpg" width="1000" height="830" loading="lazy" alt="Recurring bills with their day of the month and amount."><figcaption>A varying bill says so, and plans with its recent average.</figcaption></figure>
+          </div>
+        </section>
+        <section aria-labelledby="found">
+          <h2 id="found">What the app finds by itself</h2>
+          <p>It looks for payments that repeat in your own transactions, and with a connected bank it also lists what the bank's side detects under <b>Detected by your banks</b>. Amounts are the typical or recent charge. More history gives it more to work with.</p>
+          <p>If both phones in a household add the same bill, the page lists it under <b>Listed twice</b> and offers to keep one.</p>
+        </section>
+        <section aria-labelledby="fields">
+          <h2 id="fields">What you can set on an item</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Field</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><b>Amount varies</b></td><td>Plans with the average of the last three matching charges</td></tr>
+              <tr><td><b>Repeats</b></td><td>How often, and on which day</td></tr>
+              <tr><td><b>Ends</b></td><td>A last date, for loans and things you are quitting</td></tr>
+              <tr><td><b>Matches bank text (optional)</b></td><td>Spots the real charge so it is not counted twice</td></tr>
+            </tbody>
+          </table></div>
+          <p>A day that a short month does not have, like the 31st in November, lands on the last day. Any item can be skipped once on the Calendar without deleting it.</p>
+        </section>
+        <section aria-labelledby="uneven">
+          <h2 id="uneven">Income that varies</h2>
+          <p>Self-employed, tips or commission: open <b>Income that varies</b>. The app can plan with a typical month, which is the middle one of your last six finished months. It needs three finished months of history, and until then it uses your figure.</p>
+          <p>The Calendar expects that money in even parts each Friday and takes off what has already come in. You can set aside a share for taxes at a rate you pick. The app suggests none.</p>
+          <p>Paid by the deal instead? Turn on <b>Real estate agent</b> under <b>How you get paid</b> and use <a href="/wiki/closings">Upcoming closings</a>.</p>
+        </section>
+        <section aria-labelledby="remind">
+          <h2 id="remind">Bill reminders</h2>
+          <p>Turn on <b>Bills coming out tomorrow</b> under Settings, <b>Notifications</b>. It arrives at 9:00 the day before. <b>Show names and amounts</b> decides whether your lock screen says which bill and how much.</p>
+        </section>
+        <section aria-labelledby="why">
+          <h2 id="why">Why it matters</h2>
+          <p>Bills come off the month before the daily number is split. A missing rent payment makes every day look generous right up until it does not. See <a href="/wiki/today">Today and the daily number</a>.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>A typical month</dt><dd>The middle one of your last 6 finished months</dd></div>
+            <div><dt>Varying bills</dt><dd>Average of the last three</dd></div>
+            <div><dt>A typical month</dt><dd>Middle of your last 6 finished months</dd></div>
             <div><dt>Tax set-aside</dt><dd>A percentage you choose</dd></div>
-            <div><dt>Reminder</dt><dd>9:00 the morning before a bill, if you turn it on</dd></div>
+            <div><dt>Reminder</dt><dd>9:00 the day before, if on</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>Paid by the deal? Turn on <b>Real estate agent</b> under <b>How you get paid</b> and see <a href="/wiki/closings">Upcoming closings</a>.</li>
-            <li>Any item can be skipped once on the Calendar without deleting it.</li>
+            <li>Two paychecks from one employer are two items. The app asks before adding a second with the same name.</li>
+            <li>Card payments are estimated on the <a href="/wiki/calendar">Calendar</a> from your recent payments, not from a statement.</li>
+            <li>Looking for streaming and apps? <a href="/wiki/subscriptions">Your subscriptions</a> keeps that list.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How do I budget with irregular income?</summary><p>Turn on Income that varies and let it plan with a typical month, the middle of your last six finished months.</p></details>
+          <details><summary>Can the app remind me before a bill is due?</summary><p>Yes. Turn on Bills coming out tomorrow in Notifications and it alerts you at 9:00 the day before.</p></details>
+          <details><summary>What if my electric bill changes every month?</summary><p>Turn on Amount varies. The Calendar plans with the average of the last three matching charges.</p></details>
+        </section>
       </article>
-      <aside><img src="/img/wiki/bills.jpg" width="460" height="1000" alt="The Recurring page, with a paycheck and a list of monthly bills"></aside>
+      <aside><img src="/img/wiki/bills-and-income.jpg" width="690" height="1500" alt="Recurring income and bills with monthly totals and each item."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Friends and public shaming · Money Laundering</title>
+  <title>Friends and public shaming: share only dirty charges · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/friends">
-  <meta name="description" content="Let people you trust see your worst purchases. Only those. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Add friends who see only the charges you mark dirty, comment, react and group chat, choose what each sees, and block or switch it off.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/friends">
-  <meta property="og:title" content="Friends and public shaming">
-  <meta property="og:description" content="Let people you trust see your worst purchases. Only those. How it works in Money Laundering, step by step.">
+  <meta property="og:title" content="Friends and public shaming: share only dirty charges">
+  <meta property="og:description" content="Add friends who see only the charges you mark dirty, comment, react and group chat, choose what each sees, and block or switch it off.">
   <meta property="og:image" content="https://laundering.app/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Friends and public shaming", "item": "https://laundering.app/wiki/friends"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Friends and public shaming", "item": "https://laundering.app/wiki/friends"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/friends#article", "headline": "Friends and public shaming: share only dirty charges", "description": "Add friends who see only the charges you mark dirty, comment, react and group chat, choose what each sees, and block or switch it off.", "url": "https://laundering.app/wiki/friends", "mainEntityOfPage": "https://laundering.app/wiki/friends", "image": ["https://laundering.app/img/wiki/friends-invite.jpg", "https://laundering.app/img/wiki/friends-list.jpg", "https://laundering.app/img/wiki/friends-posts.jpg", "https://laundering.app/img/wiki/friends.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/friends#questions", "mainEntity": [{"@type": "Question", "name": "Can my friends see my bank balance?", "acceptedAnswer": {"@type": "Answer", "text": "No. Balances, accounts and income are never sent."}}, {"@type": "Question", "name": "Do friends see how much I spent?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you turn on Show amounts to friends."}}, {"@type": "Question", "name": "How do I add a friend?", "acceptedAnswer": {"@type": "Answer", "text": "On the Friends page tap Add a friend, send the invite, then let them in when they use it."}}, {"@type": "Question", "name": "How do I block someone?", "acceptedAnswer": {"@type": "Answer", "text": "Open the menu on their post or profile and tap Block. They are not told."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -61,35 +61,94 @@
         <h1>Friends and public shaming</h1>
         <p class="lede">Let people you trust see your worst purchases. Only those.</p>
         <div class="where"><b class="l">Where to find it</b><p><b>Lint Trap</b>, then <b>Friends</b>. Off until you turn it on.</p></div>
+        <ul class="parts">
+          <li><a href="#sees">What friends see</a></li>
+          <li><a href="#choose">Town or shaming, per friend</a></li>
+          <li><a href="#talk">Comments, reactions and group chats</a></li>
+          <li><a href="#profile">Your public profile</a></li>
+          <li><a href="#rules">Rules, reports and blocking</a></li>
+          <li><a href="#off">Switching it off</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Turn on <b>Public shaming</b>. It needs a connected bank; without one you can look at a sample.</li>
-            <li>Send an invite link or code. Each works once, and you <b>Let in</b> whoever used it.</li>
-            <li>For each friend, choose what they get: your town, your shame, or both.</li>
-            <li>React, comment, or start a <b>Group chat</b>.</li>
+            <li>Tap <b>Turn on Public shaming</b> and sign in with Apple.</li>
+            <li>Pick a username, if you do not have one.</li>
+            <li>Agree to the rules.</li>
+            <li>Tap <b>Add a friend</b> and send the invite, or enter a code you were given.</li>
+            <li>When your invite is used, tap <b>Let in</b>.</li>
+            <li>Choose what each friend gets.</li>
           </ol>
+          <p>It needs a connected bank, because typed numbers cannot be checked. Without one you can look at a sample with made-up people.</p>
+          <figure class="square"><img src="/img/wiki/friends-invite.jpg" width="1000" height="1194" loading="lazy" alt="The invite card with a one time code and waiting requests."><figcaption>One code, one friend. There is a box for a code you were given.</figcaption></figure>
+        </section>
+        <section aria-labelledby="sees">
+          <h2 id="sees">What friends see</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Shared</th><th scope="col">Never shared</th></tr></thead>
+            <tbody>
+              <tr><td>The shop, category and day of a dirty charge</td><td>Balances, accounts, income</td></tr>
+              <tr><td>The washer's line about it</td><td>Anything marked clean</td></tr>
+              <tr><td>The amount, only with <b>Show amounts to friends</b></td><td>Anything unsorted</td></tr>
+            </tbody>
+          </table></div>
+          <p>Only charges you mark dirty from the moment you turn it on. Nothing sorted before is posted. <b>Un-share</b> takes back any single post. Posts stay 30 days.</p>
+        </section>
+        <section aria-labelledby="choose">
+          <h2 id="choose">Town or shaming, per friend</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Switch</th><th scope="col">What it allows</th></tr></thead>
+            <tbody>
+              <tr><td><b>Town</b></td><td>Visit your house, see you online, fish and play with you</td></tr>
+              <tr><td><b>Shaming</b></td><td>See the charges you mark dirty, react and comment</td></tr>
+            </tbody>
+          </table></div>
+          <p>Both start on for a new friend. Fishing and games need Town from both of you. What a visitor can do is on <a href="/wiki/visiting-friends">Visiting friends</a>.</p>
+          <figure class="square"><img src="/img/wiki/friends-list.jpg" width="1000" height="1159" loading="lazy" alt="A friend request, your posts, Clean Pacts and three friends."><figcaption>A request to let in on top, friends below. A partner is marked Household.</figcaption></figure>
+        </section>
+        <section aria-labelledby="talk">
+          <h2 id="talk">Comments, reactions and group chats</h2>
+          <p>Leave a comment of up to 280 characters or react to a post. <b>Defend yourself</b> on your own. A group chat holds up to 12 people, takes a name from our list, and can share a dirty charge of yours. Messages go after 30 days. Alerts for comments and chats are yours to switch.</p>
+          <figure class="tall"><img src="/img/wiki/friends-posts.jpg" width="1000" height="1885" loading="lazy" alt="A friend chat where charges are posted with roasts and replies."><figcaption>Dirty charges, comments and reactions. Somebody calls guac a vegetable.</figcaption></figure>
+        </section>
+        <section aria-labelledby="profile">
+          <h2 id="profile">Your public profile</h2>
+          <p>A profile is separate: <b>Off</b>, <b>Friends only</b> or <b>Anyone with the link</b>. It can show your washer, Clean Streak steps, share of charges called clean, fish, plants and Mouse. It never shows an amount. It is off until you turn it on.</p>
+        </section>
+        <section aria-labelledby="rules">
+          <h2 id="rules">Rules, reports and blocking</h2>
+          <p>Roast the spending, not the person. No hate, threats, harassment or anything sexual. Report any post, comment, message or person. Reports are looked at within 24 hours. <b>Block</b> is silent: you stop seeing each other everywhere.</p>
+        </section>
+        <section aria-labelledby="off">
+          <h2 id="off">Switching it off</h2>
+          <p><b>Turn off Public shaming</b> deletes your posts, comments and friends list. Your username stays with your account. Friends on Lint Lane has its own single switch.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Friends can see</dt><dd>Charges you mark dirty from then on: the shop, the category, the day, and the washer’s comment</dd></div>
-            <div><dt>Only if you allow it</dt><dd>The amount</dd></div>
-            <div><dt>Never</dt><dd>Balances, accounts, income, or anything clean or unsorted</dd></div>
-            <div><dt>Posts last</dt><dd>30 days</dd></div>
+            <div><dt>Where</dt><dd>Lint Trap, Friends</dd></div>
+            <div><dt>Needs</dt><dd>A connected bank and Sign in with Apple</dd></div>
+            <div><dt>Posts</dt><dd>30 days</dd></div>
+            <div><dt>Invite</dt><dd>Works once, for one friend</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>Take a post back from one chat or from everyone.</li>
-            <li>You can report or block anyone. Reports are looked at within 24 hours, and a block is silent.</li>
-            <li>Turning it off deletes your posts.</li>
-            <li>A public profile is separate: <b>Off</b>, <b>Friends only</b> or <b>Anyone with the link</b>. It never shows an amount.</li>
+            <li>A shared household becomes friends automatically when both join.</li>
+            <li>Nobody types a chat's name, which has saved several friendships already.</li>
+            <li>For a challenge with stakes, see <a href="/wiki/clean-pacts">Clean Pacts</a>.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>Can my friends see my bank balance?</summary><p>No. Balances, accounts and income are never sent.</p></details>
+          <details><summary>Do friends see how much I spent?</summary><p>Only if you turn on Show amounts to friends.</p></details>
+          <details><summary>How do I add a friend?</summary><p>On the Friends page tap Add a friend, send the invite, then let them in when they use it.</p></details>
+          <details><summary>How do I block someone?</summary><p>Open the menu on their post or profile and tap Block. They are not told.</p></details>
+        </section>
       </article>
-      <aside><img src="/img/wiki/friends.jpg" width="460" height="1000" alt="The Friends page, with a person asking to be let in and friends below"></aside>
+      <aside><img src="/img/wiki/friends.jpg" width="690" height="1500" alt="The Friends page with three friends, their posts and Clean Pacts."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

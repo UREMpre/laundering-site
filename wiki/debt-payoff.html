@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Debt payoff · Money Laundering</title>
+  <title>Credit card payoff calculator at your own pace · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/debt-payoff">
-  <meta name="description" content="When a card or loan is paid off at your pace, and what an extra payment does. How it works in Money Laundering, step by step.">
+  <meta name="description" content="See the month each card or loan would be paid off at the pace you actually pay, and what adding $25, $50 or $100 a month does to it.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/debt-payoff">
-  <meta property="og:title" content="Debt payoff">
-  <meta property="og:description" content="When a card or loan is paid off at your pace, and what an extra payment does. How it works in Money Laundering, step by step.">
+  <meta property="og:title" content="Credit card payoff calculator at your own pace">
+  <meta property="og:description" content="See the month each card or loan would be paid off at the pace you actually pay, and what adding $25, $50 or $100 a month does to it.">
   <meta property="og:image" content="https://laundering.app/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Debt payoff", "item": "https://laundering.app/wiki/debt-payoff"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Debt payoff", "item": "https://laundering.app/wiki/debt-payoff"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/debt-payoff#article", "headline": "Credit card payoff calculator at your own pace", "description": "See the month each card or loan would be paid off at the pace you actually pay, and what adding $25, $50 or $100 a month does to it.", "url": "https://laundering.app/wiki/debt-payoff", "mainEntityOfPage": "https://laundering.app/wiki/debt-payoff", "image": ["https://laundering.app/img/wiki/debt-payoff-card.jpg", "https://laundering.app/img/wiki/debt-payoff-total.jpg", "https://laundering.app/img/wiki/debt-payoff.jpg"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/debt-payoff#questions", "mainEntity": [{"@type": "Question", "name": "When will my credit card be paid off?", "acceptedAnswer": {"@type": "Answer", "text": "The app takes what you usually pay and charge each month and shows the month the balance would reach zero."}}, {"@type": "Question", "name": "How much sooner if I pay $50 extra a month?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the +50 button. It shows the new date and, if you entered an APR, the interest saved."}}, {"@type": "Question", "name": "Why does it say not going down at this pace?", "acceptedAnswer": {"@type": "Answer", "text": "Your new charges and interest are as large as your payments, or larger."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,40 +56,76 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Debt payoff</h1>
         <p class="lede">When a card or loan is paid off at your pace, and what an extra payment does.</p>
         <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Debt payoff</b>, or <b>Payoff plan</b> on the <b>Card due days</b> page.</p></div>
+        <ul class="parts">
+          <li><a href="#pace">Where your pace comes from</a></li>
+          <li><a href="#extra">What an extra payment does</a></li>
+          <li><a href="#answers">What the answers mean</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
             <li>Open <b>Debt payoff</b>. Each linked card or loan with money owed gets its own panel.</li>
-            <li>Read the month it is paid off at your pace.</li>
+            <li>Read the month it is paid off.</li>
             <li>Type the <b>APR</b> to count interest.</li>
             <li>Add an <b>Extra a month</b> to see how much sooner.</li>
             <li>On a card, turn on <b>Stop using it</b> to leave out new charges.</li>
           </ol>
         </section>
+        <section aria-labelledby="pace">
+          <h2 id="pace">Where your pace comes from</h2>
+          <p><b>You pay about</b> is the middle of your last three finished months of payments onto that account. <b>You charge about</b> is the middle of the new charges in those months, cards only. Refunds come off. The bank's interest charges are not counted as your charges, because the APR covers them.</p>
+        </section>
+        <section aria-labelledby="extra">
+          <h2 id="extra">What an extra payment does</h2>
+          <p>The quick buttons add $25, $50 or $100 a month. The panel shows the new month, how much sooner that is, and with an APR, how much less interest.</p>
+          <figure class="square"><img src="/img/wiki/debt-payoff-card.jpg" width="1000" height="883" loading="lazy" alt="One card with what you owe, pay and charge, the payoff month and an extra payment field."><figcaption>The old date, the new date, and what the extra saves.</figcaption></figure>
+        </section>
+        <section aria-labelledby="answers">
+          <h2 id="answers">What the answers mean</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">What it says</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>A month and year</td><td>Paid off then, at this pace</td></tr>
+              <tr><td>You pay it off each month</td><td>Nothing carries over</td></tr>
+              <tr><td>Not going down at this pace</td><td>Payments are not keeping up with charges and interest</td></tr>
+              <tr><td>More than 50 years</td><td>It goes down, technically</td></tr>
+              <tr><td>Not enough history yet</td><td>It needs finished months to work from</td></tr>
+            </tbody>
+          </table></div>
+          <p>With two or more debts there is a total owed, and when it could all be paid off.</p>
+          <figure class="square"><img src="/img/wiki/debt-payoff-total.jpg" width="1000" height="977" loading="lazy" alt="The total owed across cards above the first card."><figcaption>The total on top, then one panel for each debt.</figcaption></figure>
+        </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Your pace</dt><dd>From up to your last three finished months</dd></div>
+            <div><dt>Your pace</dt><dd>From the last three finished months</dd></div>
             <div><dt>Quick extras</dt><dd>+25, +50 and +100</dd></div>
-            <div><dt>With an APR</dt><dd>Shows the interest an extra saves</dd></div>
-            <div><dt>Two or more</dt><dd>A total, and when it could all be paid off</dd></div>
+            <div><dt>APR</dt><dd>Optional, and you type it</dd></div>
+            <div><dt>Changes your plan</dt><dd>No</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li><b>Not going down at this pace</b> means the balance does not shrink as things stand.</li>
             <li>It is a calculator. It moves no money and changes none of your other numbers.</li>
+            <li>Sharing with a partner? What you type here is shared too.</li>
+            <li>It needs a linked card or loan, so it has nothing to do by hand only.</li>
             <li>An estimate from your own numbers. Your statement has the real ones.</li>
-            <li>Sharing the app with a partner? What you type here is shared too.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>When will my credit card be paid off?</summary><p>The app takes what you usually pay and charge each month and shows the month the balance would reach zero.</p></details>
+          <details><summary>How much sooner if I pay $50 extra a month?</summary><p>Tap the +50 button. It shows the new date and, if you entered an APR, the interest saved.</p></details>
+          <details><summary>Why does it say not going down at this pace?</summary><p>Your new charges and interest are as large as your payments, or larger.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/debt-payoff.jpg" width="690" height="1500" alt="Debt payoff with the total owed and a payoff date for each card."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

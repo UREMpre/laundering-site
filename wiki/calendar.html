@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Calendar · Money Laundering</title>
+  <title>Bill calendar with projected balance, 12 months · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/calendar">
-  <meta name="description" content="Every bill and paycheck on its day, with the balance you should have left. How it works in Money Laundering, step by step.">
+  <meta name="description" content="The Calendar puts every bill and paycheck on its day with the balance you should have left, warns of low days and scores each month.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/calendar">
-  <meta property="og:title" content="The Calendar">
-  <meta property="og:description" content="Every bill and paycheck on its day, with the balance you should have left. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Bill calendar with projected balance, 12 months">
+  <meta property="og:description" content="The Calendar puts every bill and paycheck on its day with the balance you should have left, warns of low days and scores each month.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/calendar-summary.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="364">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The Calendar", "item": "https://laundering.app/wiki/calendar"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/calendar-summary.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The Calendar", "item": "https://laundering.app/wiki/calendar"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/calendar#article", "headline": "Bill calendar with projected balance, 12 months", "description": "The Calendar puts every bill and paycheck on its day with the balance you should have left, warns of low days and scores each month.", "url": "https://laundering.app/wiki/calendar", "mainEntityOfPage": "https://laundering.app/wiki/calendar", "image": ["https://laundering.app/img/wiki/calendar-summary.jpg", "https://laundering.app/img/wiki/calendar-grid.jpg", "https://laundering.app/img/wiki/calendar.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/calendar#questions", "mainEntity": [{"@type": "Question", "name": "How can I see my future bank balance?", "acceptedAnswer": {"@type": "Answer", "text": "Each day on the Calendar tab shows the balance projected for that night from your bills, pay and spending pace."}}, {"@type": "Question", "name": "Why is a day amber or red?", "acceptedAnswer": {"@type": "Answer", "text": "Amber means the balance is below your minimum. Red means below zero."}}, {"@type": "Question", "name": "Can I see what happens if I spend less?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drag the discretionary slider and the future balances update."}}, {"@type": "Question", "name": "How far ahead does it forecast?", "acceptedAnswer": {"@type": "Answer", "text": "The calendar goes 12 months, and the daily discipline view goes up to 5 years."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -61,34 +61,80 @@
         <h1>The Calendar</h1>
         <p class="lede">Every bill and paycheck on its day, with the balance you should have left.</p>
         <div class="where"><b class="l">Where to find it</b><p>The <b>Calendar</b> tab.</p></div>
+        <ul class="parts">
+          <li><a href="#colors">What the colors mean</a></li>
+          <li><a href="#day">Inside a day</a></li>
+          <li><a href="#slider">The discretionary slider</a></li>
+          <li><a href="#score">The month score</a></li>
+          <li><a href="#cards">Credit cards</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Read a day: the figure is your projected balance that night.</li>
-            <li>Tap a day for what is due. Skip an item, or add a one-off charge or deposit.</li>
-            <li>Tap <b>In</b> or <b>Out</b> at the top for the month’s deposits or charges.</li>
-            <li>Drag the <b>Discretionary</b> slider to see another pace. <b>Clean only</b> shows life without the poor choices.</li>
-            <li>Open <b>See how daily discipline stacks up</b> for 3 months to 5 years ahead.</li>
+            <li>Read a day. The figure is your projected balance that night.</li>
+            <li>Tap a day for what is due.</li>
+            <li>Skip an item, or add a one-off charge or deposit.</li>
+            <li>Tap <b>In</b> or <b>Out</b> at the top for the month's deposits or charges.</li>
+            <li>Swipe ahead. It looks 12 months out.</li>
           </ol>
+          <figure><img src="/img/wiki/calendar-summary.jpg" width="1000" height="364" loading="lazy" alt="The five figures above the calendar: over, month end, low, in and out."><figcaption>The month in five numbers. Low is the one to watch.</figcaption></figure>
+        </section>
+        <section aria-labelledby="colors">
+          <h2 id="colors">What the colors mean</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Color</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>Amber</td><td>The day ends below the minimum balance you set</td></tr>
+              <tr><td>Red</td><td>The day ends below zero</td></tr>
+            </tbody>
+          </table></div>
+          <p>Set the minimum in Settings, <b>Calendar &amp; daily cashflow</b>. You can also get a <b>Low balance ahead</b> alert.</p>
+          <figure class="square"><img src="/img/wiki/calendar-grid.jpg" width="1000" height="951" loading="lazy" alt="The month grid: past days solid, days ahead greyed, dots for money in and out."><figcaption>A balance on every day. Green dots bring money, red dots take it.</figcaption></figure>
+        </section>
+        <section aria-labelledby="day">
+          <h2 id="day">Inside a day</h2>
+          <p>A day lists its items and what state each is in: pending, planned, skipped, or not seen in the bank. <b>Skip this one</b> leaves the series alone. <b>Edit series</b> changes all of them. A one-off can be a <b>Charge</b> or a <b>Deposit</b>, with a note. Past days use what the bank reported, so adding to the past shows but does not change the balance.</p>
+        </section>
+        <section aria-labelledby="slider">
+          <h2 id="slider">The discretionary slider</h2>
+          <p>Bills are only half of life. Drag the <b>Discretionary</b> slider to choose a daily spending pace and watch the future balances move. <b>Your usual</b> is how you have actually been spending. <b>Clean only</b> shows life without the poor choices. You can hide discretionary spending entirely and see planned bills and income only.</p>
+          <p><b>See how daily discipline stacks up</b> carries the pace out over 3 months, 6 months, 1 year, 2 years or 5 years.</p>
+        </section>
+        <section aria-labelledby="score">
+          <h2 id="score">The month score</h2>
+          <p>Under the calendar, the month shows how much of your income you kept. Open it to see the sum: income, less bills, less everything else. While the month is running it also says where it is heading. Moves between your own accounts are left out.</p>
+        </section>
+        <section aria-labelledby="cards">
+          <h2 id="cards">Credit cards</h2>
+          <p>Each card's payment comes out of cash on its due day, about the size of your recent payments, or the whole balance when there are none on record. Set the due day and <b>Statement closes</b> so spending lands in the right payment. It is an estimate. The bank does not tell the app the statement balance.</p>
+          <p>The line chart under the month has <a href="/wiki/cash-chart">its own page</a>.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
             <div><dt>Looks ahead</dt><dd>12 whole months</dd></div>
-            <div><dt>Amber day</dt><dd>Below the minimum balance you set</dd></div>
-            <div><dt>Red day</dt><dd>Below zero</dd></div>
-            <div><dt>Cards</dt><dd>Set the due day and the day the <b>Statement closes</b></dd></div>
+            <div><dt>Built from</dt><dd><a href="/wiki/bills-and-income">Bills, pay</a>, one-offs, card payments and your balances</dd></div>
+            <div><dt>Starting point</dt><dd>Your cash accounts, or a balance you type</dd></div>
+            <div><dt>Bad month</dt><dd><b>Carry over a bad month</b>, off unless you turn it on</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li><b>Carry over a bad month</b> (Settings, <b>Calendar &amp; daily cashflow</b>) takes what you overspent off next month’s spending money. Off unless you turn it on. <b>Start fresh from this month</b> wipes the slate.</li>
             <li>A forecast is only as good as your bills list. Check it when something big changes.</li>
+            <li><a href="/wiki/closings">Upcoming closings</a> sit on the Calendar as deposits once you count them.</li>
+            <li>No bank? Set a manual starting balance and it works the same.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How can I see my future bank balance?</summary><p>Each day on the Calendar tab shows the balance projected for that night from your bills, pay and spending pace.</p></details>
+          <details><summary>Why is a day amber or red?</summary><p>Amber means the balance is below your minimum. Red means below zero.</p></details>
+          <details><summary>Can I see what happens if I spend less?</summary><p>Yes. Drag the discretionary slider and the future balances update.</p></details>
+          <details><summary>How far ahead does it forecast?</summary><p>The calendar goes 12 months, and the daily discipline view goes up to 5 years.</p></details>
+        </section>
       </article>
-      <aside><img src="/img/wiki/calendar.jpg" width="460" height="1000" alt="The Calendar tab for December, with a projected balance on every day"></aside>
+      <aside><img src="/img/wiki/calendar.jpg" width="690" height="1500" alt="December as a calendar with the expected balance on every day."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

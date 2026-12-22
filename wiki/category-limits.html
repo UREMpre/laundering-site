@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Category limits · Money Laundering</title>
+  <title>Category spending limits: monthly budget by category · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/category-limits">
-  <meta name="description" content="A monthly cap on a category, and a bar that fills. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Set a monthly cap on groceries, restaurants or any category, watch the bar fill, and see how far over you are. It never changes your daily number.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/category-limits">
-  <meta property="og:title" content="Category limits">
-  <meta property="og:description" content="A monthly cap on a category, and a bar that fills. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Category spending limits: monthly budget by category">
+  <meta property="og:description" content="Set a monthly cap on groceries, restaurants or any category, watch the bar fill, and see how far over you are. It never changes your daily number.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/category-limits-today-tile.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="502">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Category limits", "item": "https://laundering.app/wiki/category-limits"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/category-limits-today-tile.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Category limits", "item": "https://laundering.app/wiki/category-limits"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/category-limits#article", "headline": "Category spending limits: monthly budget by category", "description": "Set a monthly cap on groceries, restaurants or any category, watch the bar fill, and see how far over you are. It never changes your daily number.", "url": "https://laundering.app/wiki/category-limits", "mainEntityOfPage": "https://laundering.app/wiki/category-limits", "image": ["https://laundering.app/img/wiki/category-limits-bars.jpg", "https://laundering.app/img/wiki/category-limits-today-tile.jpg", "https://laundering.app/img/wiki/category-limits.jpg"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/category-limits#questions", "mainEntity": [{"@type": "Question", "name": "Can I set a grocery budget in Money Laundering?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add a category limit for groceries with a monthly amount, and the bar fills as you shop."}}, {"@type": "Question", "name": "What happens if I go over a category limit?", "acceptedAnswer": {"@type": "Answer", "text": "The bar says how much over. Your daily number does not change."}}, {"@type": "Question", "name": "Are refunds counted?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A refund comes off what the category has spent that month."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,41 +56,80 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Category limits</h1>
         <p class="lede">A monthly cap on a category, and a bar that fills.</p>
         <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Category limits</b>, or the <b>Limits</b> tile on <b>Today</b> once you have one.</p></div>
+        <ul class="parts">
+          <li><a href="#bar">Reading the bar</a></li>
+          <li><a href="#counts">What counts toward a limit</a></li>
+          <li><a href="#usual">Picking a number</a></li>
+          <li><a href="#not">What a limit does not do</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
             <li>In Settings, <b>Category limits</b>, tap <b>Add a limit</b>.</li>
             <li>Pick a <b>Category</b>: a whole one, or one part of it.</li>
-            <li>Type the amount under <b>Each month</b>, then tap <b>Save</b>.</li>
-            <li>Tap a limit to change it, or to <b>Remove limit</b>.</li>
+            <li>Type the amount under <b>Each month</b>.</li>
+            <li>Tap <b>Save</b>.</li>
           </ol>
+          <p>You can also open a category in the Calendar's month spending and tap <b>Set a limit</b>.</p>
+        </section>
+        <section aria-labelledby="bar">
+          <h2 id="bar">Reading the bar</h2>
+          <p>Each limit shows what has been spent of the amount, like groceries so far of the month's cap. The dot on the bar is where today falls in the month, so you can see whether you are ahead of the calendar. Past the limit it says how much over.</p>
+          <p>The page lists them fullest first. The Today tile shows up to three. Tap one to change the amount or <b>Remove limit</b>.</p>
+          <figure class="square"><img src="/img/wiki/category-limits-bars.jpg" width="1000" height="864" loading="lazy" alt="Limit bars for shopping, groceries and restaurants with a marker for today."><figcaption>Over is red. The dot is today's place in the month.</figcaption></figure>
+          <figure><img src="/img/wiki/category-limits-today-tile.jpg" width="1000" height="502" loading="lazy" alt="The Limits tile on Today."><figcaption>The same limits on Today, fullest first.</figcaption></figure>
+        </section>
+        <section aria-labelledby="counts">
+          <h2 id="counts">What counts toward a limit</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Counts</th><th scope="col">Does not count</th></tr></thead>
+            <tbody>
+              <tr><td>This month's spending in that category</td><td>Transfers between your own accounts</td></tr>
+              <tr><td>Your share of a split charge</td><td>Card payments</td></tr>
+              <tr><td>Refunds, taken off</td><td>Charges paid from a goal</td></tr>
+            </tbody>
+          </table></div>
+          <p>A charge you move to another category counts in the new one.</p>
+        </section>
+        <section aria-labelledby="usual">
+          <h2 id="usual">Picking a number</h2>
+          <p>Under the amount, the app says what you usually spend there a month, when there is finished history to go on. It does not fill it in for you, and it does not tell you what the number should be.</p>
+        </section>
+        <section aria-labelledby="not">
+          <h2 id="not">What a limit does not do</h2>
+          <p>A limit is a view of spending. It does not change the daily number, the month forecast or the roasts. It does not stop a card from working. Nothing can, short of a freezer and a block of ice.</p>
+          <p>If you want one number for everything that is not a bill, that is <a href="/wiki/today">the daily number</a>.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>Counts</dt><dd>This month’s spending, less refunds</dd></div>
-            <div><dt>Does not count</dt><dd>Transfers between your accounts and card payments</dd></div>
-            <div><dt>Shared bills</dt><dd>Your share</dd></div>
-            <div><dt>The dot on the bar</dt><dd>Where today falls in the month</dd></div>
-            <div><dt>Past the limit</dt><dd>It says how much over</dd></div>
+            <div><dt>Period</dt><dd>Calendar month</dd></div>
+            <div><dt>Level</dt><dd>A whole category or one subcategory</dd></div>
             <div><dt>On Today</dt><dd>Up to three, fullest first</dd></div>
+            <div><dt>Cost</dt><dd>Free, by hand or with a bank</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>Under the amount, the app says what you usually spend there. It does not fill it in for you.</li>
-            <li>On the Calendar, open a category in the month’s spending and tap <b>Set a limit</b>.</li>
-            <li>A limit does not change your daily number.</li>
-            <li>Sharing the app with a partner? Limits are shared too.</li>
+            <li>Limits are shared with a partner on a shared budget, and the later edit wins.</li>
+            <li>A subcategory you typed yourself can have a limit too.</li>
+            <li>For what was dirty rather than how much, see <a href="/wiki/laundry-basket">the laundry basket</a>.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>Can I set a grocery budget in Money Laundering?</summary><p>Yes. Add a category limit for groceries with a monthly amount, and the bar fills as you shop.</p></details>
+          <details><summary>What happens if I go over a category limit?</summary><p>The bar says how much over. Your daily number does not change.</p></details>
+          <details><summary>Are refunds counted?</summary><p>Yes. A refund comes off what the category has spent that month.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/category-limits.jpg" width="690" height="1500" alt="Three category limits, one of them over."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

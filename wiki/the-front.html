@@ -3,31 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Front · Money Laundering</title>
+  <title>The Front: the cooking game in the diner · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/the-front">
-  <meta name="description" content="A totally legitimate diner. Poplin would like that on record. How it works in Money Laundering, step by step.">
+  <meta name="description" content="A cooking game on Lint Lane: three minute shifts, deliveries, tips in Suds, upgrades, a chef’s outfit, and co-op kitchens with a friend.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/the-front">
-  <meta property="og:title" content="The Front">
-  <meta property="og:description" content="A totally legitimate diner. Poplin would like that on record. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="The Front: the cooking game in the diner">
+  <meta property="og:description" content="A cooking game on Lint Lane: three minute shifts, deliveries, tips in Suds, upgrades, a chef’s outfit, and co-op kitchens with a friend.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/the-front-to-go.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="746">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The Front", "item": "https://laundering.app/wiki/the-front"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/the-front-to-go.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "The Front", "item": "https://laundering.app/wiki/the-front"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/the-front#article", "headline": "The Front: the cooking game in the diner", "description": "A cooking game on Lint Lane: three minute shifts, deliveries, tips in Suds, upgrades, a chef’s outfit, and co-op kitchens with a friend.", "url": "https://laundering.app/wiki/the-front", "mainEntityOfPage": "https://laundering.app/wiki/the-front", "image": ["https://laundering.app/img/wiki/the-front-loop.jpg", "https://laundering.app/img/wiki/the-front-to-go.jpg", "https://laundering.app/img/wiki/the-front-booths.jpg", "https://laundering.app/img/wiki/the-front-counter.jpg", "https://laundering.app/img/wiki/the-front-kitchen.jpg", "https://laundering.app/img/wiki/the-front-upgrades.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/the-front#questions", "mainEntity": [{"@type": "Question", "name": "How do you get more Suds at The Front?", "acceptedAnswer": {"@type": "Answer", "text": "Earn more stars, deliver to-go orders warm and serve the garden special."}}, {"@type": "Question", "name": "Can you play the cooking game with a friend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, any kitchen you have opened, plus 12 double shifts made for two. It needs The Family."}}, {"@type": "Question", "name": "How do you unlock the travel levels?", "acceptedAnswer": {"@type": "Answer", "text": "Earn 18 stars at The Front and Poplin hands Mouse a passport."}}, {"@type": "Question", "name": "How long is a shift?", "acceptedAnswer": {"@type": "Answer", "text": "Three minutes."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
+  <script src="/wiki-page.js" defer></script>
 </head>
 <body class="town">
   <!-- site header: tools/header.py -->
@@ -61,59 +62,162 @@
         <h1>The Front</h1>
         <p class="lede">A totally legitimate diner. Poplin would like that on record.</p>
         <div class="where"><b class="l">Where to find it</b><p>On the beach at the sea end of the lane.</p></div>
+        <ul class="parts">
+          <li><a href="#shift">A shift</a></li>
+          <li><a href="#controls">Controls</a></li>
+          <li><a href="#menu">The menu</a></li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="#upgrades">Upgrades</a></li>
+          <li><a href="#outfit">Chef’s outfit</a></li>
+          <li><a href="#coop">Cooking with a friend</a></li>
+          <li><a href="#holiday">Holiday kitchens</a></li>
+          <li><a href="#glance">At a glance</a></li>
+          <li><a href="#ask">Questions</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
             <li>Take the first lesson. It is a burger.</li>
             <li>Read the ticket. Fetch, chop, cook and plate what it shows.</li>
-            <li>Serve it at the pass. Bag the to-go orders at the hatch and run them down the lane while they are warm.</li>
+            <li>Serve it at the pass.</li>
+            <li>Bag the to-go orders at the hatch and run them down the lane while they are warm.</li>
             <li>Wash the plates. There are 4.</li>
-            <li>Hold on Mouse and pull back to throw food to a friend, or into the bin.</li>
           </ol>
+          <figure class="tall"><video data-loop muted loop playsinline preload="none" width="480" height="1044" poster="/img/wiki/the-front-loop.jpg" aria-label="Mouse runs between the stations of The Front&#x27;s kitchen."><source src="/img/wiki/the-front-loop.mp4" type="video/mp4"></video><figcaption>A shift: tickets, clock and score at the top.</figcaption></figure>
+        </section>
+        <section aria-labelledby="shift">
+          <h2 id="shift">What happens in a shift</h2>
+          <p>A shift is 3 minutes, with the last orders 20 seconds before closing. Tickets come in, customers wait for a while and then stop waiting, and you score points for what you serve, more if it is quick. Perfect dishes in a row build a combo. Burnt food costs points.</p>
+          <div class="shots">
+            <figure class="square"><img src="/img/wiki/the-front-to-go.jpg" width="1000" height="746" loading="lazy" alt="Order tickets, one marked TO GO, over the back of the diner."><figcaption>A ticket marked TO GO gets bagged and run down the lane.</figcaption></figure>
+            <figure class="square"><img src="/img/wiki/the-front-booths.jpg" width="1000" height="738" loading="lazy" alt="Customers sit in red booths below the pass, with Poplin at the front."><figcaption>The pass and the booths behind it.</figcaption></figure>
+          </div>
+          <p>You are your own Mouse, dressed as in her closet. There are 12 days across three kitchens: <b>The Counter</b>, which is small and kind, <b>The Boardwalk</b>, which is long, and <b>High Tide</b>, which has a wall across the middle. A day opens once the one before has a star. All of them, and everything on the road, are on <a href="/wiki/cooking-levels">every cooking level</a>.</p>
+          <figure class="square"><img src="/img/wiki/the-front-counter.jpg" width="1000" height="738" loading="lazy" alt="Poplin behind the counter under the sign for The Front."><figcaption>The Front, a totally legitimate diner. Poplin will back that up.</figcaption></figure>
+        </section>
+        <section aria-labelledby="controls">
+          <h2 id="controls">Controls: tap, hold, throw</h2>
+          <div class="listing"><table>
+            <tr><th scope="col">Do this</th><th scope="col">And Mouse</th></tr>
+            <tr><td>Tap a station</td><td>Walks there and uses it</td></tr>
+            <tr><td>Hold on a station</td><td>Keeps working: chopping or washing</td></tr>
+            <tr><td>Tap the floor</td><td>Walks there</td></tr>
+            <tr><td>Hold on Mouse, pull back, release</td><td>Throws what she holds, to a friend or into the bin</td></tr>
+          </table></div>
+          <p>The griddle, fryer and soup kettle cook by themselves. A ring goes green when it is ready, then orange and red, then you have charcoal. A used plate comes back dirty to the rinse tub. On a delivery, tap to hop the puddles and hold to brace against the gusts. Warm food is worth more, to them and to you.</p>
+          <figure class="square"><img src="/img/wiki/the-front-kitchen.jpg" width="1000" height="1000" loading="lazy" alt="The diner kitchen with crates of ingredients, griddle, fryer, soup pot and pass."><figcaption>Fry, soup and to-go stations, with the crates down both sides.</figcaption></figure>
+        </section>
+        <section aria-labelledby="menu">
+          <h2 id="menu">The menu</h2>
+          <div class="listing"><table>
+            <tr><th scope="col">Dish</th><th scope="col">What it is</th></tr>
+            <tr><td>The Tumble Dry</td><td>Bun and patty</td></tr>
+            <tr><td>The Cheese Press</td><td>A cheeseburger</td></tr>
+            <tr><td>Spin Cycle Fries</td><td>Fries</td></tr>
+            <tr><td>The Full Load</td><td>Burger with lettuce and tomato</td></tr>
+            <tr><td>Rinse Cycle Soup</td><td>Tomato soup</td></tr>
+            <tr><td>Fluff &amp; Fold Stack</td><td>Pancakes</td></tr>
+            <tr><td>Sunny Side Spin</td><td>Fried egg on toast</td></tr>
+            <tr><td>The Delicates</td><td>Fish and fries</td></tr>
+            <tr><td>Fresh Linen Stack</td><td>Pancakes with fruit from Mouse’s garden. A special</td></tr>
+          </table></div>
+          <p>A new dish comes with a recipe card, <b>New on the menu</b>, before the shift. The recipe book at the front keeps them.</p>
+        </section>
+        <section aria-labelledby="tips">
+          <h2 id="tips">Tips: what a shift pays in Suds</h2>
+          <div class="listing"><table>
+            <tr><th scope="col">Stars</th><th scope="col">Suds</th></tr>
+            <tr><td>None</td><td class="n">15</td></tr>
+            <tr><td>One</td><td class="n">30</td></tr>
+            <tr><td>Two</td><td class="n">55</td></tr>
+            <tr><td>Three</td><td class="n">90</td></tr>
+          </table></div>
+          <p>A garden special adds 8, and each delivery that arrives warm adds 6. Leave before closing and nothing is paid. Without a connected bank, tips are three quarters. After 1,500 Suds in a day the rest of the day’s tips are halved, so a long evening still pays.</p>
+        </section>
+        <section aria-labelledby="upgrades">
+          <h2 id="upgrades">Poplin’s upgrades, and their prices</h2>
+          <div class="listing"><table>
+            <tr><th scope="col">Upgrade</th><th scope="col">Suds</th><th scope="col">What it does</th></tr>
+            <tr><td>A plate rack</td><td class="n">1200</td><td>Six plates, not four</td></tr>
+            <tr><td>A striped awning</td><td class="n">1500</td><td>Looks only</td></tr>
+            <tr><td>The quick kettle</td><td class="n">1600</td><td>Soup cooks sooner</td></tr>
+            <tr><td>A hotter griddle</td><td class="n">2000</td><td>Cooks a fifth faster, burns a fifth faster</td></tr>
+            <tr><td>The jukebox</td><td class="n">2200</td><td>Customers wait longer</td></tr>
+            <tr><td>A second griddle</td><td class="n">2400</td><td>Two patties at once</td></tr>
+            <tr><td>A booth by the window</td><td class="n">3000</td><td>One more ticket at a time, and more tips</td></tr>
+            <tr><td>The tagline in lights</td><td class="n">4000</td><td>Looks only</td></tr>
+          </table></div>
+          <figure class="square"><img src="/img/wiki/the-front-upgrades.jpg" width="1000" height="746" loading="lazy" alt="Poplin&#x27;s upgrades listed with pictures."><figcaption>Upgrades already bought say Owned.</figcaption></figure>
+        </section>
+        <section aria-labelledby="outfit">
+          <h2 id="outfit">The chef’s outfit</h2>
+          <div class="listing"><table>
+            <tr><th scope="col">Finished shifts</th><th scope="col">Piece</th></tr>
+            <tr><td class="n">10</td><td>Apron</td></tr>
+            <tr><td class="n">25</td><td>Neckerchief</td></tr>
+            <tr><td class="n">50</td><td>Toque</td></tr>
+            <tr><td class="n">100</td><td>Whites</td></tr>
+            <tr><td class="n">200</td><td>The golden set</td></tr>
+          </table></div>
+          <p>A co-op shift counts for both of you, and Mouse wears what she has earned. Three stars on day 3 also gets her the paper cook’s cap.</p>
+        </section>
+        <section aria-labelledby="coop">
+          <h2 id="coop">Cooking with a friend</h2>
+          <p><b>Cook with a friend</b> opens a lobby and shares any kitchen you have opened. You each move your own cat, you can throw things to one another, and both of you are tipped. It needs <a href="/wiki/plans-and-prices">The Family</a>.</p>
+          <p><b>Double shifts</b> are 12 levels made only for two, each opened by a star on the one before, with bigger rushes and tables for two. The later six add inspections, a moving cart, a power cut, a grease fire and a conveyor belt.</p>
+          <div class="listing"><table>
+            <tr><th scope="col">Clear Double</th><th scope="col">You both get</th></tr>
+            <tr><td class="n">1</td><td>A photo of you two, for the house</td></tr>
+            <tr><td class="n">2</td><td>The mint bow tie</td></tr>
+            <tr><td class="n">3</td><td>A neon diner sign</td></tr>
+            <tr><td class="n">4</td><td>The two-tone apron</td></tr>
+            <tr><td class="n">5</td><td>The soda fountain cap</td></tr>
+            <tr><td class="n">6</td><td>The Double shift crew badge</td></tr>
+            <tr><td class="n">7</td><td>A life ring for the wall</td></tr>
+            <tr><td class="n">8</td><td>A tide clock</td></tr>
+            <tr><td class="n">9</td><td>A ticket rail</td></tr>
+            <tr><td class="n">10</td><td>A marquee arrow</td></tr>
+            <tr><td class="n">11</td><td>The flame bow tie</td></tr>
+            <tr><td class="n">12</td><td>The Double shift legends badge</td></tr>
+          </table></div>
+        </section>
+        <section aria-labelledby="holiday">
+          <h2 id="holiday">Holiday kitchens</h2>
+          <p>Three kitchens open from December 1 to January 6: <b>Cocoa and carols</b>, where carolers come in as a group; <b>Secret Santa</b>, where some orders arrive wrapped and pay more; and <b>Cold snap</b>, where crates freeze and have to be thawed. Cook each alone or with a friend. Stars are kept for good. More in <a href="/wiki/holiday">The holiday season</a>.</p>
+        </section>
+        <section aria-labelledby="travel">
+          <h2 id="travel">Frequent Fryer</h2>
+          <p>At 18 of The Front’s 36 stars, Mouse gets a passport, and a suitcase by the door opens a map. That is <a href="/wiki/frequent-fryer">Frequent Fryer</a>.</p>
+          <figure class="square"><img src="/img/wiki/the-front-suitcase.jpg" width="1000" height="746" loading="lazy" alt="The next day&#x27;s order card, Cook with a friend, and Mouse&#x27;s suitcase."><figcaption>The suitcase counts your stars toward 18.</figcaption></figure>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
+            <div><dt>Players</dt><dd>Solo, or 2 together</dd></div>
             <div><dt>A shift</dt><dd>3 minutes</dd></div>
             <div><dt>Days</dt><dd>12, each opens with a star on the one before</dd></div>
-            <div><dt>Tips</dt><dd>15, 30, 55 or 90 Suds, for 0 to 3 stars</dd></div>
-            <div><dt>Extras</dt><dd>8 for a special, 6 for a warm delivery</dd></div>
-            <div><dt>After 1,500 in a day</dt><dd>Tips are halved</dd></div>
+            <div><dt>Tips</dt><dd>15 to 90 Suds, plus extras</dd></div>
             <div><dt>Upgrades</dt><dd>1,200 to 4,000 Suds</dd></div>
-            <div><dt>Chef’s outfit</dt><dd>Pieces at 10, 25, 50, 100 and 200 shifts</dd></div>
+            <div><dt>Kept</dt><dd>Stars, upgrades and outfit are in your iCloud backup</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li><b>Cook with a friend</b> shares any kitchen you have opened. Both of you are tipped.</li>
-            <li><b>Double shifts</b> are 12 levels made for two, with rewards you can’t get alone. The back half has inspections, a power cut and a grease fire.</li>
-            <li>Leave before closing and nothing is paid. Without a connected bank, tips are three quarters.</li>
             <li>Things burn. The bin is there for a reason.</li>
+            <li>The staff only door is mops.</li>
+            <li>The customers are your neighbors from the lane. They have opinions about your timing.</li>
           </ul>
         </section>
-        <section class="soon-sec" aria-labelledby="new50">
-          <h2 id="new50">New in 5.0</h2>
-          <ul class="notes">
-            <li>A new dish comes with a recipe card, <b>New on the menu</b>, before the shift.</li>
-          </ul>
-        </section>
-        <section class="soon-sec" aria-labelledby="soon">
-          <h2 id="soon">New in 4.0</h2>
-          <ul class="notes">
-            <li>Three <b>Holiday kitchens</b>, December 1 to January 6: Cocoa and carols, Secret Santa and Cold snap.</li>
-            <li>Cook each one alone, or with a friend.</li>
-            <li>More in <a href="/wiki/holiday">The holiday season</a>.</li>
-          </ul>
-        </section>
-        <section class="soon-sec" aria-labelledby="new41">
-          <h2 id="new41">New in 4.1</h2>
-          <ul class="notes">
-            <li><b>Frequent Fryer.</b> At 18 stars Mouse gets a passport, and a suitcase by the door opens a map. See <a href="/wiki/frequent-fryer">Frequent Fryer</a>.</li>
-          </ul>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How do you get more Suds at The Front?</summary><p>Earn more stars, deliver to-go orders warm and serve the garden special.</p></details>
+          <details><summary>Can you play the cooking game with a friend?</summary><p>Yes, any kitchen you have opened, plus 12 double shifts made for two. It needs The Family.</p></details>
+          <details><summary>How do you unlock the travel levels?</summary><p>Earn 18 stars at The Front and Poplin hands Mouse a passport.</p></details>
+          <details><summary>How long is a shift?</summary><p>Three minutes.</p></details>
         </section>
       </article>
-      <aside><img src="/img/wiki/kitchen.jpg" width="460" height="999" alt="The kitchen at The Front, with a ticket up and food on the counters"></aside>
+      <aside><img src="/img/wiki/the-front.jpg" width="690" height="1500" alt="Mouse cooks in The Front&#x27;s checkered kitchen while customers wait in the red booths."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

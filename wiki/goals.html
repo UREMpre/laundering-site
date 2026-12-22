@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Goals and the report card · Money Laundering</title>
+  <title>Savings goals and a monthly spending report card · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/goals">
-  <meta name="description" content="Save towards something, then get graded on it. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Set a savings goal or a card payoff target, see if you are ahead or behind, sweep what you kept, and get a graded report card monthly.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/goals">
-  <meta property="og:title" content="Goals and the report card">
-  <meta property="og:description" content="Save towards something, then get graded on it. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Savings goals and a monthly spending report card">
+  <meta property="og:description" content="Set a savings goal or a card payoff target, see if you are ahead or behind, sweep what you kept, and get a graded report card monthly.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/goals-settings.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="553">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Goals and the report card", "item": "https://laundering.app/wiki/goals"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/goals-settings.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Goals and the report card", "item": "https://laundering.app/wiki/goals"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/goals#article", "headline": "Savings goals and a monthly spending report card", "description": "Set a savings goal or a card payoff target, see if you are ahead or behind, sweep what you kept, and get a graded report card monthly.", "url": "https://laundering.app/wiki/goals", "mainEntityOfPage": "https://laundering.app/wiki/goals", "image": ["https://laundering.app/img/wiki/goals-settings.jpg", "https://laundering.app/img/wiki/goals-tile.jpg", "https://laundering.app/img/wiki/goals.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/goals#questions", "mainEntity": [{"@type": "Question", "name": "How does a savings goal change my daily number?", "acceptedAnswer": {"@type": "Answer", "text": "What the goal needs each month is held back first, so there is less to spread over the days."}}, {"@type": "Question", "name": "Does the app move money into savings?", "acceptedAnswer": {"@type": "Answer", "text": "No. A sweep is only a record. You make the transfer at your bank."}}, {"@type": "Question", "name": "How is the monthly report card graded?", "acceptedAnswer": {"@type": "Answer", "text": "By the share of income you kept: 20% or more is an A+, breaking even is a D, and spending more than came in is an F."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -60,36 +60,86 @@
       <article>
         <h1>Goals and the report card</h1>
         <p class="lede">Save towards something, then get graded on it.</p>
-        <div class="where"><b class="l">Where to find it</b><p>The goals card on <b>Today</b>, or Settings, <b>Calendar &amp; daily cashflow</b>, under Savings. Report cards open from <b>Activity</b>, <b>Rap Sheet</b>.</p></div>
+        <div class="where"><b class="l">Where to find it</b><p>The goals card on <b>Today</b>, or Settings, <b>Calendar &amp; daily cashflow</b>, under <b>Savings</b>. Report cards open from <b>Activity</b>, <b>Rap Sheet</b>.</p></div>
+        <ul class="parts">
+          <li><a href="#kinds">Three kinds of goal</a></li>
+          <li><a href="#pace">Ahead, on track or behind</a></li>
+          <li><a href="#sweep">Sweeping the surplus</a></li>
+          <li><a href="#card">The monthly report card</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Add a goal: an amount by a date, a balance to reach (zero works, for a card), or so much every month.</li>
-            <li>The app works out what it needs each month and takes that off your daily number.</li>
-            <li>At month end, <b>Sweep</b> what you kept into a goal.</li>
-            <li>Open the report card on the 1st. Share it <b>Full</b> or <b>Private</b>.</li>
+            <li>Tap <b>Add a goal</b>.</li>
+            <li>Pick the kind, name it and enter the amount.</li>
+            <li>Choose where it is <b>Kept in</b>: <b>Anywhere</b> or one account.</li>
+            <li>Add a date if there is one.</li>
+            <li>Tap <b>Save</b>. What it needs each month comes off your daily number.</li>
           </ol>
+          <figure><img src="/img/wiki/goals-settings.jpg" width="1000" height="553" loading="lazy" alt="The Savings goals page in Settings."><figcaption>Goals can be added from Settings, and the tile switched off there.</figcaption></figure>
+        </section>
+        <section aria-labelledby="kinds">
+          <h2 id="kinds">Three kinds of goal</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Kind</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Each month</td><td>Holds back the same amount every month, with no end</td></tr>
+              <tr><td>An amount</td><td>Counted from today, toward a total you want to save</td></tr>
+              <tr><td><b>Get it to</b></td><td>A balance to reach: up for savings, down, even to zero, for a card</td></tr>
+            </tbody>
+          </table></div>
+          <p>With an account picked, progress follows its balance straight from the bank. With <b>Anywhere</b>, what you keep counts: money in minus money spent since today.</p>
+        </section>
+        <section aria-labelledby="pace">
+          <h2 id="pace">Ahead, on track or behind</h2>
+          <p>With a date, the goal says what it needs a month and where your recent pace would land you by then, or how short you would be. The pace is your last 90 days. A goal reads <b>Done</b>, <b>Ahead</b>, <b>On track</b>, <b>Behind</b> or <b>Past its date</b>.</p>
+          <figure><img src="/img/wiki/goals-tile.jpg" width="1000" height="303" loading="lazy" alt="A savings goal with its date, progress bar and the word Behind."><figcaption>A goal that is behind says Behind.</figcaption></figure>
+        </section>
+        <section aria-labelledby="sweep">
+          <h2 id="sweep">Sweeping the surplus</h2>
+          <p>When a month ends with money kept, <b>Sweep</b> it to your goals: all to one, split evenly or by hand. It pays 100 Suds, or 30 without a bank. A sweep is a note in the app. It moves no money, so you still make the transfer at your bank.</p>
+        </section>
+        <section aria-labelledby="card">
+          <h2 id="card">The monthly report card</h2>
+          <p>It is ready on the 1st for the month before: what you kept, money out, cash at the end, what was on cards, how much you sorted, your dirtiest places, your best clean habit and how the goals moved. Share it <b>Full</b>, with amounts, or <b>Private</b>, without.</p>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Grade</th><th scope="col">Share of income kept</th></tr></thead>
+            <tbody>
+              <tr><td>A+</td><td>20% or more</td></tr>
+              <tr><td>A</td><td class="n">15%</td></tr>
+              <tr><td>B</td><td class="n">10%</td></tr>
+              <tr><td>C</td><td class="n">5%</td></tr>
+              <tr><td>D</td><td class="n">0%</td></tr>
+              <tr><td>F</td><td>Less than nothing</td></tr>
+            </tbody>
+          </table></div>
+          <p>There is a weekly one too, graded differently. See <a href="/wiki/check-ins">Check-ins</a>.</p>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
-            <div><dt>A+</dt><dd>Kept 20% of income or more</dd></div>
-            <div><dt>A</dt><dd>15%</dd></div>
-            <div><dt>B</dt><dd>10%</dd></div>
-            <div><dt>C</dt><dd>5%</dd></div>
-            <div><dt>D</dt><dd>Broke even</dd></div>
-            <div><dt>Monthly sweep</dt><dd>100 Suds (30 without a bank)</dd></div>
+            <div><dt>Goals come off</dt><dd>Before the daily number is split</dd></div>
+            <div><dt>On the rings</dt><dd>A notch on the month ring</dd></div>
+            <div><dt>Pace window</dt><dd>90 days</dd></div>
+            <div><dt>Shared</dt><dd>Goals and sweeps sync with a partner</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>A sweep is a note in the app. It moves no money: you still make the transfer at your bank.</li>
-            <li>Ahead or behind is judged on your last 90 days.</li>
+            <li>Not using goals? Hide the card. <b>Show Goals on Today</b> brings it back.</li>
+            <li>A charge paid <b>From a goal</b> does not count against your daily number. See <a href="/wiki/charges-and-rules">Categories, rules and splitting</a>.</li>
+            <li>To see when a card is paid off at your pace, use <a href="/wiki/debt-payoff">Debt payoff</a>.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How does a savings goal change my daily number?</summary><p>What the goal needs each month is held back first, so there is less to spread over the days.</p></details>
+          <details><summary>Does the app move money into savings?</summary><p>No. A sweep is only a record. You make the transfer at your bank.</p></details>
+          <details><summary>How is the monthly report card graded?</summary><p>By the share of income you kept: 20% or more is an A+, breaking even is a D, and spending more than came in is an F.</p></details>
+        </section>
       </article>
-      <aside><img src="/img/wiki/goals.jpg" width="460" height="1000" alt="Two goals on the Today tab, one ahead and one behind"></aside>
+      <aside><img src="/img/wiki/goals.jpg" width="690" height="1500" alt="Today scrolled to the day card and the Goals tile."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>

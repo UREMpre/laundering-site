@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Upcoming closings · Money Laundering</title>
+  <title>Realtor commission take-home calculator, closings · Money Laundering</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://laundering.app/wiki/closings">
-  <meta name="description" content="Paid by the deal? See what you take home before it lands. How it works in Money Laundering, step by step.">
+  <meta name="description" content="Add an upcoming closing, enter your splits, cap and fees, and see the estimated take-home on your calendar on the day the money lands.">
   <meta name="theme-color" content="#0f1020">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6831441351">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Money Laundering">
   <meta property="og:url" content="https://laundering.app/wiki/closings">
-  <meta property="og:title" content="Upcoming closings">
-  <meta property="og:description" content="Paid by the deal? See what you take home before it lands. How it works in Money Laundering, step by step.">
-  <meta property="og:image" content="https://laundering.app/card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Realtor commission take-home calculator, closings">
+  <meta property="og:description" content="Add an upcoming closing, enter your splits, cap and fees, and see the estimated take-home on your calendar on the day the money lands.">
+  <meta property="og:image" content="https://laundering.app/img/wiki/closings-totals.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="476">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://laundering.app/card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Upcoming closings", "item": "https://laundering.app/wiki/closings"}]}</script>
+  <meta name="twitter:image" content="https://laundering.app/img/wiki/closings-totals.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wiki", "item": "https://laundering.app/wiki"}, {"@type": "ListItem", "position": 2, "name": "Upcoming closings", "item": "https://laundering.app/wiki/closings"}]}, {"@type": "Article", "@id": "https://laundering.app/wiki/closings#article", "headline": "Realtor commission take-home calculator, closings", "description": "Add an upcoming closing, enter your splits, cap and fees, and see the estimated take-home on your calendar on the day the money lands.", "url": "https://laundering.app/wiki/closings", "mainEntityOfPage": "https://laundering.app/wiki/closings", "image": ["https://laundering.app/img/wiki/closings-deals.jpg", "https://laundering.app/img/wiki/closings-totals.jpg", "https://laundering.app/img/wiki/closings.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Money Laundering", "url": "https://laundering.app/", "logo": "https://laundering.app/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Money Laundering", "url": "https://laundering.app/"}, "about": {"@type": "MobileApplication", "name": "Money Laundering", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://apps.apple.com/app/id6831441351"}}, {"@type": "FAQPage", "@id": "https://laundering.app/wiki/closings#questions", "mainEntity": [{"@type": "Question", "name": "How do I estimate my take-home from a real estate closing?", "acceptedAnswer": {"@type": "Answer", "text": "Add the sale price, your side's rate, your split, cap, royalty and fees. The app works out the take-home and puts it on your calendar."}}, {"@type": "Question", "name": "Does it track my brokerage cap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter your cap, cap year start and what you have paid, and closed deals add to it."}}, {"@type": "Question", "name": "What if a deal falls through?", "acceptedAnswer": {"@type": "Answer", "text": "Turn off Count it in the forecast, or delete the closing."}}]}]}</script>
   <link rel="stylesheet" href="/wiki.css">
   <link rel="stylesheet" href="/header.css">
   <script src="/header.js" defer></script>
@@ -56,37 +56,85 @@
   <!-- /site header -->
   <main id="main" class="wrap">
     <p class="crumbs"><a href="/wiki">Wiki</a> / <a href="/wiki#money">The money side</a></p>
-    <div class="topic plain">
+    <div class="topic">
       <article>
         <h1>Upcoming closings</h1>
         <p class="lede">Paid by the deal? See what you take home before it lands.</p>
         <div class="where"><b class="l">Where to find it</b><p>Settings, <b>Upcoming closings</b>, or the closings card on the <b>Calendar</b>. Turn on <b>Real estate agent</b> under <b>How you get paid</b> first.</p></div>
+        <ul class="parts">
+          <li><a href="#splits">Every number you can enter</a></li>
+          <li><a href="#cap">The cap year</a></li>
+          <li><a href="#land">What happens when the money arrives</a></li>
+          <li><a href="#totals">The year so far</a></li>
+        </ul>
         <section aria-labelledby="how">
           <h2 id="how">How to do it</h2>
           <ol class="steps">
-            <li>Add the address, the estimated price, and whether you have the listing, the buyer or both.</li>
+            <li>Tap <b>Add closing</b> and enter the property address.</li>
+            <li>Add the estimated sale price and pick your side: listing, buyer or both.</li>
             <li>Set the closing date and the day the money lands.</li>
-            <li>Enter your splits: your side’s rate, referral fee, broker split, cap, franchise royalty, transaction fee, and the rest.</li>
-            <li>Save your usual figures in <b>My rates</b> so the next one takes seconds.</li>
+            <li>Fill in <b>Where the money goes</b>.</li>
             <li>Turn on <b>Count it in the forecast</b> when you are sure enough.</li>
+            <li>Tap <b>Add</b>.</li>
           </ol>
+        </section>
+        <section aria-labelledby="splits">
+          <h2 id="splits">Every number you can enter</h2>
+          <div class="listing"><table>
+            <thead><tr><th scope="col">Field</th><th scope="col">What it is</th></tr></thead>
+            <tbody>
+              <tr><td>Listing side, Buyer side</td><td>The commission rate on each side you have</td></tr>
+              <tr><td>Referral fee</td><td>What goes to whoever referred it</td></tr>
+              <tr><td>Your split</td><td>Your share: 70 means 70/30</td></tr>
+              <tr><td>Brokerage cap</td><td>The most the brokerage takes in a cap year. 0 means none</td></tr>
+              <tr><td>Franchise royalty, Royalty cap</td><td>The franchise's cut and where it stops</td></tr>
+              <tr><td>Transaction fee, E&amp;O, Other fees</td><td>Flat amounts off the deal</td></tr>
+              <tr><td>Team split</td><td>The team's share</td></tr>
+              <tr><td>Tax set-aside</td><td>Your own rate</td></tr>
+            </tbody>
+          </table></div>
+          <p>Save your usual figures in <b>My rates</b> and the next closing takes seconds. Each closing keeps its own copy, so one odd deal does not change the rest.</p>
+        </section>
+        <section aria-labelledby="cap">
+          <h2 id="cap">The cap year</h2>
+          <p>Tell it when your cap year starts and what you had already paid toward the cap and royalty. Closed deals add themselves after that, and the page shows how far along you are, then <b>Capped</b>.</p>
+        </section>
+        <section aria-labelledby="land">
+          <h2 id="land">What happens when the money arrives</h2>
+          <p>A closing you count sits on the <a href="/wiki/calendar">Calendar</a> as a deposit of the take-home. When your bank shows a deposit that answers it, the closing is marked landed, comes off the forecast and counts toward the cap. Matched to the wrong deposit? Tap <b>Not this one</b>.</p>
+          <p>Turn <b>Count it in the forecast</b> off if a deal might fall through. It stays in the list and off the calendar. Optimism is free, overdrafts are not.</p>
+          <figure class="square"><img src="/img/wiki/closings-deals.jpg" width="1000" height="917" loading="lazy" alt="Two upcoming closings and one already closed."><figcaption>Upcoming deals on top, the one that landed below.</figcaption></figure>
+        </section>
+        <section aria-labelledby="totals">
+          <h2 id="totals">The year so far</h2>
+          <p>The top of the page shows <b>GCI this year</b>, <b>Take-home</b> and how many closed, then what is upcoming and what it adds to the forecast.</p>
+          <figure><img src="/img/wiki/closings-totals.jpg" width="1000" height="476" loading="lazy" alt="Year to date commission, take home, closed count and cap progress."><figcaption>The year so far, with the cap bar filling.</figcaption></figure>
         </section>
         <section aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
           <dl class="facts">
+            <div><dt>Cost</dt><dd>Free, with or without a bank</dd></div>
             <div><dt>Taxes</dt><dd>A set-aside at a rate you choose</dd></div>
-            <div><dt>Caps</dt><dd>Counted across your cap year</dd></div>
-            <div><dt>When it lands</dt><dd>A matching deposit closes it for you</dd></div>
+            <div><dt>Automatic matching</dt><dd>Needs a connected bank to see the deposit</dd></div>
+            <div><dt>Shared</dt><dd>A partner's phone shows it too</dd></div>
           </dl>
         </section>
         <section aria-labelledby="notes">
           <h2 id="notes">Good to know</h2>
           <ul class="notes">
-            <li>Matched to the wrong deposit? Tap <b>Not this one</b>.</li>
-            <li>It is an estimate from your own figures. It is not tax or financial advice, and deals have feelings.</li>
+            <li>Steady commission without closings? <a href="/wiki/bills-and-income">Income that varies</a> plans with a typical month.</li>
+            <li>It is an estimate from your own figures. Your broker's statement wins arguments.</li>
+            <li>It is not tax or financial advice, and deals have feelings.</li>
           </ul>
         </section>
+        <section class="asks" aria-labelledby="ask">
+          <h2 id="ask">Questions</h2>
+          <details><summary>How do I estimate my take-home from a real estate closing?</summary><p>Add the sale price, your side's rate, your split, cap, royalty and fees. The app works out the take-home and puts it on your calendar.</p></details>
+          <details><summary>Does it track my brokerage cap?</summary><p>Yes. Enter your cap, cap year start and what you have paid, and closed deals add to it.</p></details>
+          <details><summary>What if a deal falls through?</summary><p>Turn off Count it in the forecast, or delete the closing.</p></details>
+        </section>
       </article>
+      <aside><img src="/img/wiki/closings.jpg" width="690" height="1500" alt="Upcoming closings with a realtor&#x27;s year to date figures and two deals."></aside>
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 id="rel">Related</h2>
