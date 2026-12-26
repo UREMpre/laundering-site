@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>No Spend January</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Money Laundering">
+  <meta property="og:title" content="No Spend January">
+  <meta property="og:description" content="A stamp for every day you buy nothing dirty. You in?">
+  <meta property="og:image" content="https://laundering.app/nospend/card-january.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A calendar page for January with paw prints stamped on its days">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    body { font: 17px -apple-system, system-ui, sans-serif; margin: 0; display: grid; place-items: center; min-height: 100vh; background: #e4e0d8; color: #292826; }
+    main { box-sizing: border-box; width: 100%; max-width: 24rem; padding: 2rem 1.25rem; }
+    .page { position: relative; padding: 1.5rem 1.35rem 1.4rem; border-radius: 10px; background: #f8f4ea; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 14px 30px rgba(40, 30, 10, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    .eyebrow { font: 700 11px/1 ui-serif, "New York", Georgia, serif; letter-spacing: 0.3em; color: rgba(41, 40, 38, 0.62); }
+    h1 { margin: 0.15rem 0 0; font: 700 clamp(40px, 13vw, 52px)/1.1 ui-serif, "New York", Georgia, serif; }
+    .who { margin: 0.9rem 0 0; font: 600 17px/1.3 ui-serif, "New York", Georgia, serif; }
+    .who b { font-weight: 800; }
+    .pitch { margin: 0.5rem 0 0; font: 600 19px/1.25 ui-serif, "New York", Georgia, serif; }
+    .second { margin: 0.25rem 0 0; font: 16px/1.3 ui-serif, "New York", Georgia, serif; color: rgba(41, 40, 38, 0.72); }
+    .paw { position: absolute; right: 1.1rem; top: 1.1rem; width: 64px; height: 64px; transform: rotate(-11deg); }
+    a.button { display: block; margin-top: 0.8rem; padding: 0.85rem 1.4rem; border-radius: 999px; background: #125c4a; color: #f8f4ea; text-align: center; text-decoration: none; font-weight: 700; }
+    a.button.other { background: rgba(41, 40, 38, 0.1); color: #292826; }
+    .buttons { margin-top: 1.4rem; }
+    p.again { margin: 1rem 0 0; font-weight: 600; font-size: 15px; text-align: center; }
+    p.small { font-size: 14px; color: rgba(41, 40, 38, 0.62); text-align: center; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0e0e0f; color: #ede6d8; }
+      .page { background: #201f1d; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+      .eyebrow, .second, p.small { color: rgba(237, 230, 216, 0.62); }
+      a.button { background: #8cdbbd; color: #201f1d; }
+      a.button.other { background: rgba(237, 230, 216, 0.12); color: #ede6d8; }
+      .paw path, .paw ellipse { fill: #8cdbbd; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="page">
+      <svg class="paw" viewBox="0 0 100 100" role="img" aria-label="A paw print, stamped in ink">
+        <g fill="#125c4a">
+          <path d="M50,45.5 C64,45.5 78.5,56 78.5,69 C78.5,81 72,88.5 63.5,88.5 C57,88.5 55,83.5 50,83.5 C45,83.5 43,88.5 36.5,88.5 C28,88.5 21.5,81 21.5,69 C21.5,56 36,45.5 50,45.5 Z"/>
+          <ellipse cx="18.5" cy="43" rx="8.5" ry="11.8" transform="rotate(-24 18.5 43)"/>
+          <ellipse cx="37.5" cy="22.5" rx="9" ry="12.8" transform="rotate(-8 37.5 22.5)"/>
+          <ellipse cx="62.5" cy="22.5" rx="9" ry="12.8" transform="rotate(8 62.5 22.5)"/>
+          <ellipse cx="81.5" cy="43" rx="8.5" ry="11.8" transform="rotate(24 81.5 43)"/>
+        </g>
+      </svg>
+      <div class="eyebrow">NO SPEND</div>
+      <h1>January</h1>
+      <p class="who" id="line"><b id="who">A friend</b> is in. You?</p>
+      <p class="pitch">A stamp for every day you buy nothing dirty.</p>
+      <p class="second">Needs are fine. The 11 pm cart is not.</p>
+    </div>
+    <div class="buttons">
+      <a class="button" id="get" href="https://apps.apple.com/app/id6831441351">Get Money Laundering</a>
+      <a class="button other" id="open" href="moneylaundering://nospend?m=january">I have the app</a>
+    </div>
+    <p class="again" id="again">Installed? Come back and tap the link again.</p>
+    <p class="small" id="credit" hidden></p>
+    <p class="small" id="sees">Friends who join see which days each other made. Never amounts, never shops.</p>
+    <p class="small">Nothing from this link is sent to this website: the part after the <code>#</code> stays on your phone.</p>
+  </main>
+  <script>
+    // What the link carries after the #: read here, shown here, sent nowhere.
+    //   #<username>              a friend's invite: their name (handed to the app too: who sent them, as on /r)
+    //   #g.<code>.<username>     a group's link: its code (handed to the app by the button) and whose group it is
+    //   #g.<code>.<username>.<username>   the same, shared by a member: the last name is who sent it
+    var tail = '';
+    try { tail = decodeURIComponent(location.hash.slice(1)); } catch (e) { tail = ''; }
+    var isName = function (text) { return /^[A-Za-z0-9_]{3,20}$/.test(text || ''); };
+    var parts = tail.split('.'), sender = '', invited = false;
+    if (parts[0] === 'g' && parts.length >= 2 && parts.length <= 4 && /^[a-z0-9]{6,16}$/.test(parts[1])) {
+      var maker = isName(parts[2]) && parts[2] !== 'someone' ? parts[2] : '', member = isName(parts[3]) ? parts[3] : '';
+      sender = member || maker; invited = true;
+      var line = document.getElementById('line');
+      line.textContent = '';
+      var bold = document.createElement('b');
+      bold.textContent = maker ? '@' + maker + "'s group" : 'A group';
+      line.appendChild(bold);
+      line.appendChild(document.createTextNode(' is open. You in?'));
+      document.getElementById('sees').textContent = "Members see each other's username, picture and stamped days. Never amounts, never shops. Nobody has to be friends.";
+      document.getElementById('open').href = 'moneylaundering://nospend?m=january&g=' + parts[1] + (maker ? '&n=' + maker : '') + (member ? '&s=' + member : '');
+    } else if (isName(tail)) {
+      sender = tail; invited = true;
+      document.getElementById('who').textContent = '@' + tail;
+      document.getElementById('open').href = 'moneylaundering://nospend?m=january&n=' + tail;
+    }
+    // iOS drops the link across the App Store install, so the invite is copied as the person goes to get the app, as on /r,
+    // and the app's invite card pastes it (Ledger/Data/InvitePaste.swift reads this line). Nothing is sent anywhere.
+    var get = document.getElementById('get');
+    if (sender) {
+      document.getElementById('credit').textContent = '@' + sender + ' gets credit if you subscribe.';
+      document.getElementById('credit').hidden = false;
+    }
+    if (invited && navigator.clipboard && navigator.clipboard.writeText) {
+      get.textContent = 'Copy invite & get the app';
+      document.getElementById('again').textContent = "New here? Tap Paste on the app's invite card.";
+      get.addEventListener('click', function (event) {
+        event.preventDefault();
+        var done = false;
+        var go = function () { location.href = get.href; };
+        var link = 'https://laundering.app/nospend/january#' + tail;
+        navigator.clipboard.writeText('Money Laundering No Spend invite' + (sender ? ' from @' + sender : '') + ': ' + link).then(function () {
+          get.textContent = 'Invite copied';
+          if (!done) { done = true; setTimeout(go, 500); }
+        }, function () { if (!done) { done = true; go(); } });
+        setTimeout(function () { if (!done) { done = true; go(); } }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
