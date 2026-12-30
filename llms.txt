@@ -8,6 +8,8 @@ Made by 615 Media Group, LLC. App Store: https://apps.apple.com/app/id6831441351
 - Daily spending limit: one "safe to spend today" number after bills and savings, which moves with the month.
 - Expense tracking: every bank or card charge appears in a swipe deck to be called clean (needed) or dirty (wasteful).
 - Cash flow calendar: every bill and paycheck on its day, with a balance forecast. Bill reminders and a subscription tracker.
+- Where it went: a money flow chart of a month, three months or a year, from income to every category, split clean and dirty.
+- No Spend months: a monthly challenge with a stamp for every day you buy nothing dirty, alone or in a group.
 - Savings goals: save an amount by a date or pay off a card; it works out the monthly amount.
 - Category limits: a monthly cap on groceries, eating out or any other category.
 - Debt payoff: when each card or loan is paid off at the current pace, and what an extra payment does.
@@ -15,8 +17,8 @@ Made by 615 Media Group, LLC. App Store: https://apps.apple.com/app/id6831441351
 - Monthly report card with a letter grade.
 - Couples and household budgets: share by AirDrop or a link; private iCloud backup.
 - Roasts: optional humorous comments on spending, at three levels (Chill, Default, Unhinged; Unhinged swears and is off by default).
-- Mouse, a cat who moves from an alley to nicer homes as you build good habits, and Lint Lane, an optional town with fishing (150 fish), a garden, an aquarium, shops, pool and arcade games. Play coins (Suds) are earned by using the app and can never be bought or cashed out.
-- Games in iMessage: Ship Happens (ship hunting), In the Hole (cornhole), cup pong (Racketeering), chess (Check Fraud), pool (Pocket Change), Buttons (checkers), Four on the Line, Food Fight, Flappy Feline, Purrm Press, fishing rounds and a money toss, plus stickers. No account needed to play.
+- Mouse, a cat who moves from an alley to nicer homes as you build good habits, and Lint Lane, an optional town with fishing (150 fish), a garden, an aquarium, shops, mini golf (36 holes), skiing (36 trails), a cooking game, pool and four arcade games. Play coins (Suds) are earned by using the app and can never be bought or cashed out.
+- Games in iMessage: Ship Happens (ship hunting), In the Hole (cornhole), cup pong (Racketeering), chess (Check Fraud), pool (Pocket Change), Buttons (checkers), Four on the Line, Food Fight, Flappy Feline, Purrm Press, Sunk Cost (mini golf), Tax Evasion (a maze chase), Bottom Line (a stacking puzzle), fishing rounds and a money toss, plus stickers. Seventeen games in all. No account needed to play.
 - "Just the budget" mode hides the town and games.
 
 ## Pricing
@@ -57,6 +59,7 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Check-ins, streaks and the Audit: https://laundering.app/wiki/check-ins
 - Bills, pay and income that varies: https://laundering.app/wiki/bills-and-income
 - The Calendar: https://laundering.app/wiki/calendar
+- Where it went, the money flow chart: https://laundering.app/wiki/where-it-went
 - The cash chart and your runway: https://laundering.app/wiki/cash-chart
 - The Month meter: https://laundering.app/wiki/month-meter
 - Upcoming closings: https://laundering.app/wiki/closings
@@ -67,6 +70,7 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Sharing with a partner: https://laundering.app/wiki/household
 - Friends and public shaming: https://laundering.app/wiki/friends
 - Clean Pacts: https://laundering.app/wiki/clean-pacts
+- No Spend months: https://laundering.app/wiki/no-spend-challenge
 - Privacy, iCloud backup and deleting: https://laundering.app/wiki/privacy-and-backup
 - The Family: plans and prices: https://laundering.app/wiki/plans-and-prices
 - Referrals: https://laundering.app/wiki/referrals
@@ -94,7 +98,10 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Check Fraud, chess: https://laundering.app/wiki/check-fraud
 - Ship Happens, a ship-hunting game: https://laundering.app/wiki/ship-happens
 - In the Hole, cornhole: https://laundering.app/wiki/in-the-hole
-- The arcade: Flappy Feline and Purrm Press: https://laundering.app/wiki/arcade
+- The arcade: https://laundering.app/wiki/arcade
+- Tax Evasion, a maze chase: https://laundering.app/wiki/tax-evasion
+- Bottom Line, a stacking puzzle: https://laundering.app/wiki/bottom-line
+- Sunk Cost, mini golf with 36 holes: https://laundering.app/wiki/sunk-cost
 - Heavy Duty: https://laundering.app/wiki/heavy-duty
 - Hair Ball: https://laundering.app/wiki/hair-ball
 - The Front: https://laundering.app/wiki/the-front
@@ -103,7 +110,9 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Games in Messages: https://laundering.app/wiki/messages-games
 - Food Fight: https://laundering.app/wiki/food-fight
 - Visiting friends: https://laundering.app/wiki/visiting-friends
+- Public towns: https://laundering.app/wiki/public-towns
 - Mount Washmore: https://laundering.app/wiki/mount-washmore
+- Every ski trail: https://laundering.app/wiki/ski-trails
 - Snowmen: https://laundering.app/wiki/snowmen
 - The holiday season: https://laundering.app/wiki/holiday
 - Name your town: https://laundering.app/wiki/name-your-town
@@ -117,6 +126,7 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Every fish: https://laundering.app/wiki/fish-list
 - Every bug: https://laundering.app/wiki/bug-list
 - Every cooking level: https://laundering.app/wiki/cooking-levels
+- Magnets and rewards: https://laundering.app/wiki/magnets
 - The stickers: https://laundering.app/wiki/stickers
 - Buttons: https://laundering.app/wiki/buttons
 - Four on the Line: https://laundering.app/wiki/four-on-the-line
