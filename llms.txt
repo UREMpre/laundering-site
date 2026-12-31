@@ -111,6 +111,11 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Food Fight: https://laundering.app/wiki/food-fight
 - Visiting friends: https://laundering.app/wiki/visiting-friends
 - Public towns: https://laundering.app/wiki/public-towns
+- The marina and its seven boats (coming in 5.3): https://laundering.app/wiki/marina
+- Sailing (coming in 5.3): https://laundering.app/wiki/sailing
+- Penny Pier, Shell Cay and Bluff Bay (coming in 5.3): https://laundering.app/wiki/ports
+- Cargo and trading (coming in 5.3): https://laundering.app/wiki/cargo
+- Doing up Lint Lane (coming in 5.3): https://laundering.app/wiki/town-works
 - Mount Washmore: https://laundering.app/wiki/mount-washmore
 - Every ski trail: https://laundering.app/wiki/ski-trails
 - Snowmen: https://laundering.app/wiki/snowmen
