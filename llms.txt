@@ -17,7 +17,7 @@ Made by 615 Media Group, LLC. App Store: https://apps.apple.com/app/id6831441351
 - Monthly report card with a letter grade.
 - Couples and household budgets: share by AirDrop or a link; private iCloud backup.
 - Roasts: optional humorous comments on spending, at three levels (Chill, Default, Unhinged; Unhinged swears and is off by default).
-- Mouse, a cat who moves from an alley to nicer homes as you build good habits, and Lint Lane, an optional town with fishing (150 fish), a garden, an aquarium, shops, mini golf (36 holes), skiing (36 trails), a cooking game, pool and four arcade games. Play coins (Suds) are earned by using the app and can never be bought or cashed out.
+- Mouse, a cat who moves from an alley to nicer homes as you build good habits, and Lint Lane, an optional town with fishing (210 fish), a marina with seven boats to sail to three other towns, a garden, an aquarium, shops, mini golf (36 holes), skiing (36 trails), a cooking game, pool and four arcade games. Play coins (Suds) are earned by using the app and can never be bought or cashed out.
 - Games in iMessage: Ship Happens (ship hunting), In the Hole (cornhole), cup pong (Racketeering), chess (Check Fraud), pool (Pocket Change), Buttons (checkers), Four on the Line, Food Fight, Flappy Feline, Purrm Press, Sunk Cost (mini golf), Tax Evasion (a maze chase), Bottom Line (a stacking puzzle), fishing rounds and a money toss, plus stickers. Seventeen games in all. No account needed to play.
 - "Just the budget" mode hides the town and games.
 
@@ -42,7 +42,7 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 ## Links
 - Home: https://laundering.app/
 - Wiki, how every part of the app works: https://laundering.app/wiki
-- Updates, release notes for every version (newest: 5.2.1, December 29, 2026; 5.3 is coming soon): https://laundering.app/updates
+- Updates, release notes for every version (newest: 5.3, January 2, 2027): https://laundering.app/updates
 - Privacy policy: https://laundering.app/privacy
 - Terms: https://laundering.app/terms
 - Support: support@laundering.app
@@ -111,11 +111,11 @@ A budget app for people who want YNAB- or Mint-style tracking with a daily numbe
 - Food Fight: https://laundering.app/wiki/food-fight
 - Visiting friends: https://laundering.app/wiki/visiting-friends
 - Public towns: https://laundering.app/wiki/public-towns
-- The marina and its seven boats (coming in 5.3): https://laundering.app/wiki/marina
-- Sailing (coming in 5.3): https://laundering.app/wiki/sailing
-- Penny Pier, Shell Cay and Bluff Bay (coming in 5.3): https://laundering.app/wiki/ports
-- Cargo and trading (coming in 5.3): https://laundering.app/wiki/cargo
-- Doing up Lint Lane (coming in 5.3): https://laundering.app/wiki/town-works
+- The marina and its seven boats: https://laundering.app/wiki/marina
+- Sailing: https://laundering.app/wiki/sailing
+- Penny Pier, Shell Cay and Bluff Bay: https://laundering.app/wiki/ports
+- Cargo and trading: https://laundering.app/wiki/cargo
+- Doing up Lint Lane: https://laundering.app/wiki/town-works
 - Mount Washmore: https://laundering.app/wiki/mount-washmore
 - Every ski trail: https://laundering.app/wiki/ski-trails
 - Snowmen: https://laundering.app/wiki/snowmen
